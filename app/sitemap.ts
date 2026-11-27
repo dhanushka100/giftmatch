@@ -12,5 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: "https://www.giftly.site/birthday-gift-ideas",
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
   ];
 }
