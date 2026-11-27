@@ -816,6 +816,18 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <div className="mt-10 text-center">
+  <h2 className="mb-5 text-2xl font-bold text-white">
+    Explore Our Gift Guides
+  </h2>
+
+  <a
+    href="/christmas-gift-ideas"
+    className="inline-block rounded-xl bg-green-700 px-6 py-4 font-bold text-white hover:bg-green-600"
+  >
+    🎄 Best Christmas Gift Ideas 2026 →
+  </a>
+</div>
           <h2 className="mt-12 text-3xl font-black text-white">Frequently asked questions</h2>
           <div className="mt-5 space-y-4">
             <h3 className="font-bold text-white">How does Giftly work?</h3>
