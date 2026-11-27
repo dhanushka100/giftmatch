@@ -827,6 +827,12 @@ export default function Home() {
   >
     🎄 Best Christmas Gift Ideas 2026 →
   </a>
+            <a
+  href="/gifts-for-him"
+  className="m-2 inline-block rounded-xl bg-blue-700 px-6 py-4 font-bold text-white hover:bg-blue-600"
+>
+  👨 Best Gifts for Him 2026 →
+</a>
 </div>
           <h2 className="mt-12 text-3xl font-black text-white">Frequently asked questions</h2>
           <div className="mt-5 space-y-4">
