@@ -300,7 +300,18 @@ export default function ChristmasGiftIdeas() {
         <p className="mt-6 text-sm text-green-200">
           © 2026 Giftly. All rights reserved.
         </p>
+<div className="mx-auto max-w-5xl px-6 py-8 text-center">
+  <h2 className="mb-5 text-2xl font-bold">
+    Explore Our Gift Guides
+  </h2>
 
+  <a
+    href="/christmas-gift-ideas"
+    className="inline-block rounded-xl bg-green-700 px-6 py-4 font-bold text-white hover:bg-green-600"
+  >
+    🎄 Best Christmas Gift Ideas 2026 →
+  </a>
+</div>
       </footer>
 
     </main>
