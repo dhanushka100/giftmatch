@@ -1,6 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.giftly.site/</loc>
-  </url>
-</urlset>
+import type { MetadataRoute } from 'next'
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    {
+      url: 'https://www.giftly.site/',
+      changeFrequency: 'weekly',
+      priority: 1,
+    },
+  ]
+}
