@@ -311,6 +311,12 @@ export default function ChristmasGiftIdeas() {
   >
     🎄 Best Christmas Gift Ideas 2026 →
   </a>
+  <a
+  href="/birthday-gift-ideas"
+  className="m-2 inline-block rounded-xl bg-purple-700 px-6 py-4 font-bold text-white hover:bg-purple-600"
+>
+  🎂 Best Birthday Gift Ideas 2026 →
+</a>
 </div>
       </footer>
 
