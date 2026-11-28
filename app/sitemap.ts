@@ -27,5 +27,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: "https://www.giftly.site/gifts-under-25",
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
   ];
 }
