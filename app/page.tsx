@@ -839,6 +839,12 @@ export default function Home() {
 >
   👩 Best Gifts for Her 2026 →
 </a>
+     <a
+  href="/gifts-under-25"
+  className="m-2 inline-block rounded-xl bg-amber-600 px-6 py-4 font-bold text-white hover:bg-amber-500"
+>
+  🎁 Best Gifts Under $25 →
+</a>       
 </div>
           <h2 className="mt-12 text-3xl font-black text-white">Frequently asked questions</h2>
           <div className="mt-5 space-y-4">
