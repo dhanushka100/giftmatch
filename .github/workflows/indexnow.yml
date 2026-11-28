@@ -1,0 +1,37 @@
+name: Giftly IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production')
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Submit Giftly URLs
+        run: |
+          curl --fail-with-body -X POST \
+            "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "host": "www.giftly.site",
+              "key": "0294bf0f621b4f7a90054791062976ff",
+              "keyLocation": "https://www.giftly.site/0294bf0f621b4f7a90054791062976ff.txt",
+              "urlList": [
+                "https://www.giftly.site/",
+                "https://www.giftly.site/christmas-gift-ideas",
+                "https://www.giftly.site/birthday-gift-ideas",
+                "https://www.giftly.site/gifts-for-him",
+                "https://www.giftly.site/gifts-for-her",
+                "https://www.giftly.site/gifts-under-25"
+              ]
+            }'
