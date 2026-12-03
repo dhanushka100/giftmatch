@@ -609,6 +609,11 @@ export default function Home() {
               rewards for every friend you invite. Sign in to get started.
             </p>
 
+            <a href="/christmas-gift-ideas" className="mt-6 block rounded-2xl border border-emerald-400/40 bg-emerald-950 p-5 text-left text-white transition hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-emerald-300">
+              <span className="block text-xs font-bold uppercase tracking-widest text-emerald-200">Holiday gift guide</span>
+              <span className="mt-2 block text-xl font-black">🎄 Christmas Gift Ideas 2026 →</span>
+              <span className="mt-1 block text-sm text-emerald-100">Explore gifts by recipient and budget. No sign-in required.</span>
+            </a>
             <div className="mt-8 hidden flex-col gap-3 text-sm font-bold text-purple-300 lg:flex">
               <span>✓ Personalized gift matches</span>
               <span>✓ Exclusive mystery gifts</span>
