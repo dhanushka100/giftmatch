@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ChristmasFinder from "./ChristmasFinder";
 
 export const metadata: Metadata = {
   title: "Best Christmas Gift Ideas 2026 | Giftly",
@@ -19,6 +20,9 @@ export const metadata: Metadata = {
 };
 
 const categories = [
+  { emoji: "🧸", title: "Christmas Gifts for Kids", description: "Choose age-appropriate building sets, art supplies, picture books or outdoor games. Check safety labels and avoid small parts for young children." },
+  { emoji: "💝", title: "Christmas Gifts for Couples", description: "Try a shared cooking class, a two-player board game, matching mugs or a photo book of shared memories." },
+  { emoji: "🎅", title: "Secret Santa Gifts", description: "For a $20 exchange, consider a puzzle, reusable tote, hot chocolate kit or a funny desk accessory. Check the exchange spending limit first." },
   {
     emoji: "👩",
     title: "Christmas Gifts for Her",
@@ -107,7 +111,7 @@ export default function ChristmasGiftIdeas() {
 
       <section className="bg-gradient-to-br from-green-950 via-green-800 to-red-900 px-6 py-24 text-center text-white">
 
-        <div className="mb-6 text-7xl">🎄🎁</div>
+        <div className="mb-6 text-7xl motion-safe:animate-pulse">🎄🎁</div>
 
         <p className="mb-4 font-bold text-yellow-300">
           CHRISTMAS GIFT GUIDE 2026
@@ -131,6 +135,8 @@ export default function ChristmasGiftIdeas() {
         </Link>
 
       </section>
+
+      <ChristmasFinder />
 
       <section className="mx-auto max-w-6xl px-6 py-16">
 
@@ -238,6 +244,11 @@ export default function ChristmasGiftIdeas() {
           before Christmas is unavailable.
         </p>
 
+        <div className="mt-10 rounded-2xl border border-green-200 bg-green-50 p-6">
+          <h3 className="text-xl font-bold">Shopping in the US or UK?</h3>
+          <p className="mt-3 leading-7 text-slate-700">Budget examples are in US dollars. UK shoppers should set a separate pound-sterling budget and check local prices, VAT, postage and Christmas delivery cutoffs. For last-minute orders, consider local pickup or a digital gift with clear redemption terms.</p>
+          <a className="mt-4 inline-block font-bold text-green-800 underline" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Fwww.giftly.site%2Fchristmas-gift-ideas&description=Christmas%20Gift%20Ideas%202026" target="_blank" rel="noopener noreferrer">Save this guide on Pinterest</a>
+        </div>
       </section>
 
       <section className="bg-white px-6 py-16">
@@ -292,8 +303,8 @@ export default function ChristmasGiftIdeas() {
         <div className="mt-5 flex flex-wrap justify-center gap-6 text-sm">
 
           <Link href="/">Home</Link>
-          <Link href="/privacy">Privacy Policy</Link>
-          <Link href="/terms">Terms of Service</Link>
+          <Link href="/birthday-gift-ideas">Birthday gifts</Link>
+          <Link href="/gifts-under-25">Gifts under $25</Link>
 
         </div>
 
@@ -306,10 +317,10 @@ export default function ChristmasGiftIdeas() {
   </h2>
 
   <a
-    href="/christmas-gift-ideas"
+    href="/gifts-for-him"
     className="inline-block rounded-xl bg-green-700 px-6 py-4 font-bold text-white hover:bg-green-600"
   >
-    🎄 Best Christmas Gift Ideas 2026 →
+    🎁 Best Gifts for Him →
   </a>
   <a
   href="/birthday-gift-ideas"
