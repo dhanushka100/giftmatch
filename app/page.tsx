@@ -609,6 +609,7 @@ export default function Home() {
               rewards for every friend you invite. Sign in to get started.
             </p>
 
+            <a href="/guides" className="mt-5 inline-block rounded-xl border border-pink-400/50 px-5 py-3 font-bold text-pink-200 hover:bg-pink-950">Browse free gift guides →</a>
             <a href="/christmas-gift-ideas" className="mt-6 block rounded-2xl border border-emerald-400/40 bg-emerald-950 p-5 text-left text-white transition hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-emerald-300">
               <span className="block text-xs font-bold uppercase tracking-widest text-emerald-200">Holiday gift guide</span>
               <span className="mt-2 block text-xl font-black">🎄 Christmas Gift Ideas 2026 →</span>
@@ -927,6 +928,7 @@ export default function Home() {
               isHalloween ? "text-purple-200" : "text-slate-600"
             }`}
           >
+            <a href="/guides" className="hover:text-pink-500">Gift Guides</a>
             <a href="#finder" className="hover:text-pink-500">
               Gift Finder
             </a>
