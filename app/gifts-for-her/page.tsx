@@ -26,55 +26,55 @@ export default function GiftsForHer() {
       emoji: "💄",
       title: "Beauty and Skincare Gifts",
       description:
-        "Skincare sets, makeup accessories, beauty organizers and spa gift baskets.",
+        "For someone with a regular skincare routine, pick a travel size of a product she already uses or a washable pouch for her existing kit. If you’re unsure about fragrance or shades, a compact organizer is easier to match.",
     },
     {
       emoji: "💎",
       title: "Jewelry Gifts",
       description:
-        "Personalized necklaces, bracelets, earrings and meaningful keepsakes.",
+        "Look at the metal color and length she wears most. An adjustable chain is easier to size than a ring. Check the metal composition and the return rules before engraving anything.",
     },
     {
       emoji: "❤️",
       title: "Gifts for Girlfriends",
       description:
-        "Personalized photo albums, flowers, handwritten letters and shared experiences.",
+        "Use a photo and a handwritten note to tell the story of a moment you shared. For an outing, choose a place you’ve both talked about and suggest two dates so she can pick one.",
     },
     {
       emoji: "🌹",
       title: "Gifts for Wives",
       description:
-        "Elegant accessories, relaxing spa experiences, personalized gifts and romantic surprises.",
+        "Give time for an interest she already enjoys. A craft workshop or an afternoon at a museum can work well. Check travel time and whether tickets or supplies are included.",
     },
     {
       emoji: "👩",
       title: "Gifts for Moms",
       description:
-        "Family photo frames, gardening accessories, cozy blankets and cooking tools.",
+        "For someone who asks for family photos, print one in a frame she can display right away. For a gardening hobby, choose something suited to the space she has, such as small plant labels for balcony pots.",
     },
     {
       emoji: "👜",
       title: "Fashion Gifts",
       description:
-        "Handbags, scarves, sunglasses and stylish everyday accessories.",
+        "Choose colors and materials she already wears. A scarf is often easier to fit than clothing. For a bag, check the strap length and whether it fits her everyday essentials.",
     },
     {
       emoji: "🎁",
       title: "Gifts for Her Under $25",
       description:
-        "Candles, notebooks, mugs, chocolates and affordable personalized accessories.",
+        "Match one small thing to a habit, such as a notebook in the paper style she likes or a small dish for jewelry by the sink. Leave room in the budget for delivery and wrapping.",
     },
     {
       emoji: "🎧",
       title: "Tech Gifts for Her",
       description:
-        "Wireless earbuds, portable chargers, phone accessories and reading lights.",
+        "A clip-on reading light can help someone who reads in bed, while a small power bank suits a commuter. Confirm its charging connector and whether it comes with the cable she needs.",
     },
     {
       emoji: "⚡",
       title: "Last-Minute Gifts for Her",
       description:
-        "Digital gift cards, online subscriptions, flowers and experience gifts.",
+        "Choose flowers with local pickup or a digital voucher for a shop she uses. Check the delivery time, expiry and location restrictions, then send it with a note about what you’d pick there.",
     },
   ];
 
@@ -156,13 +156,6 @@ export default function GiftsForHer() {
               <p className="mt-3 leading-7 text-purple-200">
                 {gift.description}
               </p>
-
-              <Link
-                href="/"
-                className="mt-5 inline-block font-bold text-pink-400"
-              >
-                Explore Gift Finder →
-              </Link>
             </article>
           ))}
         </div>
@@ -253,6 +246,7 @@ export default function GiftsForHer() {
 
         <div className="flex flex-wrap justify-center gap-5">
           <Link href="/">Home</Link>
+          <Link href="/blog">Giftly Journal</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Service</Link>
         </div>

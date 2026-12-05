@@ -1,6 +1,8 @@
 "use client";
 
+import type { User } from "@supabase/supabase-js";
 import { useEffect, useMemo, useState } from "react";
+import { ResetPasswordForm } from "./_components/reset-password-form";
 import { supabase } from "@/lib/supabase";
 
 type Gift = {
@@ -42,7 +44,7 @@ const budgets = [
   { label: "$25 - $50", min: 25, max: 50 },
   { label: "$50 - $100", min: 50, max: 100 },
   { label: "$100 - $250", min: 100, max: 250 },
-  { label: "$250+", min: 250, max: 1000 },
+  { label: "$250+", min: 250, max: Infinity },
 ];
 
 const interestOptions = [
@@ -104,27 +106,8 @@ const referralRewards = [
 export default function Home() {
   const [gifts, setGifts] = useState<Gift[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
-
-  useEffect(() => {
-    async function loadGifts() {
-      const { data, error } = await supabase
-        .from("products")
-        .select(
-          "name, description, price, image_url, affiliate_url, interests, age_range"
-        );
-
-      if (error) {
-        console.error("Error loading products:", error);
-        setProductsLoading(false);
-        return;
-      }
-
-      setGifts(data || []);
-      setProductsLoading(false);
-    }
-
-    loadGifts();
-  }, []);
+  const [productsError, setProductsError] = useState(false);
+  const [catalogRetry, setCatalogRetry] = useState(0);
 
   const [recipient, setRecipient] = useState("");
   const [occasion, setOccasion] = useState("");
@@ -141,7 +124,8 @@ export default function Home() {
   const [claimedRewards, setClaimedRewards] = useState<number[]>([]);
   const [referralId, setReferralId] = useState("");
 
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [recoveryUserId, setRecoveryUserId] = useState<string | null>(null);
   const [checkingSession, setCheckingSession] = useState(true);
   const [authMode, setAuthMode] = useState<"login" | "signup" | "forgot">(
     "signup"
@@ -158,6 +142,37 @@ export default function Home() {
 
   // Whether the current session is an anonymous / guest session.
   const isGuest = Boolean(user?.is_anonymous);
+  const userId = user?.id;
+
+  useEffect(() => {
+    if (!userId) return;
+    const request = new AbortController();
+
+    async function loadGifts() {
+      setProductsLoading(true);
+      setProductsError(false);
+      const { data, error } = await supabase
+        .from("products")
+        .select("name, description, price, image_url, affiliate_url, interests, age_range")
+        .abortSignal(request.signal);
+
+      if (request.signal.aborted) return;
+      const availableGifts = (data ?? []).flatMap((gift) => {
+        const price = typeof gift.price === "string" && gift.price.trim()
+          ? Number(gift.price)
+          : gift.price;
+        return typeof price === "number" && Number.isFinite(price) && price >= 0
+          ? [{ ...gift, price }]
+          : [];
+      });
+      setGifts(availableGifts);
+      setProductsError(Boolean(error));
+      setProductsLoading(false);
+    }
+
+    void loadGifts();
+    return () => request.abort();
+  }, [userId, isGuest, catalogRetry]);
 
   const selectedBudget = budgets.find((b) => b.label === budget);
   const isHalloween = occasion === "Halloween";
@@ -201,144 +216,84 @@ export default function Home() {
     }
   }
 
-  /*
-   * REAL REFERRAL / AUTH SYSTEM
-   */
   useEffect(() => {
-    let mounted = true;
-
-    async function loadUserData(currentUser: any) {
-      if (!currentUser || !mounted) return;
-
-      setUser(currentUser);
-
-      // Guest (anonymous) users don't have a profile row / referral code —
-      // skip the referral lookups for them entirely.
-      if (currentUser.is_anonymous) {
-        setReferralId("");
-        setReferrals(0);
-        setClaimedRewards([]);
-        return;
-      }
-
-      const { data: profile, error: profileError } = await supabase
-        .from("profiles")
-        .select("referral_code")
-        .eq("id", currentUser.id)
-        .maybeSingle();
-
-      if (!profileError && profile?.referral_code) {
-        setReferralId(profile.referral_code);
-      }
-
-      const { data: count, error: countError } = await supabase.rpc(
-        "get_my_referral_count"
-      );
-
-      if (!countError && typeof count === "number") {
-        setReferrals(count);
-      }
-
-      const { data: claims, error: claimsError } = await supabase.rpc(
-        "get_my_claimed_rewards"
-      );
-
-      if (!claimsError && claims) {
-        setClaimedRewards(
-          claims.map((claim: { reward_referrals: number }) =>
-            Number(claim.reward_referrals)
-          )
-        );
-      }
+    const storageKey = "giftmatch_pending_referral";
+    const ref = new URLSearchParams(window.location.search).get("ref");
+    const referralCode = ref?.trim().toUpperCase();
+    if (referralCode) {
+      localStorage.setItem(storageKey, referralCode);
+      setReferralRequired(true);
+      setAuthMode("signup");
     }
 
-    async function initialize() {
-      const params = new URLSearchParams(window.location.search);
-      const ref = params.get("ref");
+    let timer: number | undefined;
+    let profileId: string | undefined;
+    let revision = 0;
 
-      let cleanRef = "";
-
-      if (ref) {
-        cleanRef = ref.trim().toUpperCase();
-
-        localStorage.setItem("giftmatch_pending_referral", cleanRef);
-
-        setReferralRequired(true);
-        setAuthMode("signup");
-      }
-
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-
-      if (session?.user) {
-        if (cleanRef && !session.user.is_anonymous) {
-          const { error: referralError } = await supabase.rpc(
-            "register_referral",
-            {
-              ref_code: cleanRef,
-            }
-          );
-
-          if (!referralError) {
-            localStorage.removeItem("giftmatch_pending_referral");
-          }
-        }
-
-        await loadUserData(session.user);
-
-        if (cleanRef) {
-          setReferralRequired(false);
+    async function loadProfile(id: string, currentRevision: number) {
+      const pendingReferral = localStorage.getItem(storageKey);
+      if (pendingReferral) {
+        const { error } = await supabase.rpc("register_referral", {
+          ref_code: pendingReferral,
+        });
+        if (!error && revision === currentRevision &&
+            localStorage.getItem(storageKey) === pendingReferral) {
+          localStorage.removeItem(storageKey);
         }
       }
 
-      if (mounted) {
-        setCheckingSession(false);
-      }
-    }
+      if (revision !== currentRevision) return;
+      const [profile, count, claims] = await Promise.all([
+        supabase.from("profiles").select("referral_code").eq("id", id).maybeSingle(),
+        supabase.rpc("get_my_referral_count"),
+        supabase.rpc("get_my_claimed_rewards"),
+      ]);
 
-    initialize();
+      if (revision !== currentRevision) return;
+      setReferralId(profile.data?.referral_code ?? "");
+      setReferrals(typeof count.data === "number" ? count.data : 0);
+      setClaimedRewards(
+        (Array.isArray(claims.data) ? claims.data : []).map((claim: { reward_referrals: number }) =>
+          Number(claim.reward_referrals)
+        )
+      );
+    }
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, session) => {
-      if (!mounted) return;
-
-      if (session?.user) {
-        setUser(session.user);
-
-        const pendingReferral = localStorage.getItem(
-          "giftmatch_pending_referral"
-        );
-
-        if (pendingReferral && !session.user.is_anonymous) {
-          const { error: referralError } = await supabase.rpc(
-            "register_referral",
-            {
-              ref_code: pendingReferral,
-            }
-          );
-
-          if (!referralError) {
-            localStorage.removeItem("giftmatch_pending_referral");
-          }
-        }
-
-        await loadUserData(session.user);
-
-        setReferralRequired(false);
-      } else {
-        setUser(null);
-        setReferralId("");
-        setReferrals(0);
-        setClaimedRewards([]);
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      const currentUser = session?.user ?? null;
+      setUser(currentUser);
+      setCheckingSession(false);
+      if (currentUser) setReferralRequired(false);
+      if (event === "PASSWORD_RECOVERY" && currentUser) {
+        setRecoveryUserId(currentUser.id);
+      } else if (!currentUser) {
+        setRecoveryUserId(null);
       }
 
-      setCheckingSession(false);
+      const nextProfileId = currentUser && !currentUser.is_anonymous
+        ? currentUser.id
+        : undefined;
+      if (nextProfileId === profileId) return;
+
+      profileId = nextProfileId;
+      const currentRevision = ++revision;
+      window.clearTimeout(timer);
+      setReferralId("");
+      setReferrals(0);
+      setClaimedRewards([]);
+      if (nextProfileId) {
+        // The auth callback must finish before another Supabase request runs.
+        timer = window.setTimeout(() => {
+          void loadProfile(nextProfileId, currentRevision);
+        }, 0);
+      }
     });
 
     return () => {
-      mounted = false;
+      revision++;
+      window.clearTimeout(timer);
       subscription.unsubscribe();
     };
   }, []);
@@ -526,10 +481,6 @@ export default function Home() {
     setGuestLoading(false);
   }
 
-  // Sends a password-reset email via Supabase. The link Supabase
-  // sends takes the user to redirectTo with a recovery token in the URL;
-  // wire that route up to show a "set new password" form using
-  // supabase.auth.updateUser({ password }).
   async function handleForgotPassword() {
     if (!email) {
       setAuthMessage("Enter your email address first.");
@@ -546,7 +497,7 @@ export default function Home() {
     if (error) {
       setAuthMessage(error.message);
     } else {
-      setAuthMessage("Check your email for a password reset link.");
+      setAuthMessage("If an account exists for that email, you’ll receive a password reset link.");
     }
 
     setAuthLoading(false);
@@ -587,13 +538,25 @@ export default function Home() {
   /* ------------------------------------------------------------------ */
   /* GATE: no user yet → the login/signup page is the entire experience  */
   /* ------------------------------------------------------------------ */
+  if (recoveryUserId && recoveryUserId === userId) {
+    return <ResetPasswordForm recoveryUserId={recoveryUserId} />;
+  }
+
   if (!user || checkingSession) {
     return (
       <main className="relative min-h-screen overflow-hidden bg-[#0d0a14] text-slate-100">
         {/* decorative background */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(236,72,153,.18),transparent_35%),radial-gradient(circle_at_85%_25%,rgba(124,58,237,.22),transparent_35%),radial-gradient(circle_at_50%_90%,rgba(249,115,22,.12),transparent_40%)]" />
 
-        <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center gap-12 px-5 py-16 lg:flex-row lg:items-stretch lg:gap-16">
+        <nav aria-label="Public gift guides" className="relative mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-3 border-b border-purple-900/60 px-5 py-5 text-sm font-semibold">
+          <a href="/blog" className="underline underline-offset-4">Giftly Journal</a>
+          <a href="/christmas-gift-ideas" className="underline underline-offset-4">Christmas gifts</a>
+          <a href="/birthday-gift-ideas" className="underline underline-offset-4">Birthday gifts</a>
+          <a href="/gifts-under-25" className="underline underline-offset-4">Gifts under $25</a>
+          <a href="#gift-finder-access" className="underline underline-offset-4">Gift Finder</a>
+        </nav>
+
+        <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-center gap-10 px-5 py-12 lg:flex-row lg:items-stretch lg:gap-16">
           {/* Left: brand panel */}
           <div className="flex max-w-md flex-1 flex-col justify-center text-center lg:text-left">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-purple-600 text-3xl shadow-xl lg:mx-0">
@@ -605,8 +568,8 @@ export default function Home() {
             </h1>
 
             <p className="mt-5 text-base leading-7 text-purple-200 md:text-lg">
-              Find thoughtful gifts, unlock mystery surprises, and earn
-              rewards for every friend you invite. Sign in to get started.
+              Browse gift ideas by occasion and budget, or use the Gift Finder
+              to narrow down your choices by age and interests.
             </p>
 
             <a href="/blog" className="mt-6 block rounded-2xl border border-pink-400/40 bg-[#25152a] p-5 text-left text-white hover:bg-[#38203f]"><span className="block text-xs font-bold uppercase tracking-widest text-pink-200">The Giftly Journal</span><span className="mt-2 block text-xl font-black">Explore gift guides & DIY ideas →</span><span className="mt-1 block text-sm text-pink-100">Read our free blog without signing in.</span></a>
@@ -623,7 +586,7 @@ export default function Home() {
           </div>
 
           {/* Right: auth card */}
-          <div className="w-full max-w-md flex-1">
+          <div id="gift-finder-access" className="w-full max-w-md flex-1 scroll-mt-6">
             <div className="rounded-3xl border border-purple-900/50 bg-[#15101d]/90 p-7 shadow-2xl backdrop-blur md:p-9">
               <div className="text-center">
                 <h2 className="text-2xl font-black text-white md:text-3xl">
@@ -645,28 +608,42 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="mt-7 space-y-4">
-                <input
-                  type="email"
-                  placeholder="Email address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-purple-900/60 bg-[#0f0b17] px-4 py-3 text-white placeholder:text-slate-500 outline-none focus:border-pink-500"
-                />
+              <form className="mt-7 space-y-4" onSubmit={(event) => {
+                event.preventDefault();
+                if (checkingSession || authLoading || guestLoading) return;
+                if (authMode === "forgot") void handleForgotPassword();
+                else void handleAuth();
+              }}>
+                <label className="block">
+                  <span className="mb-1 block text-sm text-purple-200">Email address</span>
+                  <input
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full rounded-xl border border-purple-900/60 bg-[#0f0b17] px-4 py-3 text-white outline-none focus:border-pink-500"
+                  />
+                </label>
 
                 {authMode !== "forgot" && (
-                  <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-xl border border-purple-900/60 bg-[#0f0b17] px-4 py-3 text-white placeholder:text-slate-500 outline-none focus:border-pink-500"
-                  />
+                  <label className="block">
+                    <span className="mb-1 block text-sm text-purple-200">Password</span>
+                    <input
+                      type="password"
+                      autoComplete={authMode === "signup" ? "new-password" : "current-password"}
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="w-full rounded-xl border border-purple-900/60 bg-[#0f0b17] px-4 py-3 text-white outline-none focus:border-pink-500"
+                    />
+                  </label>
                 )}
 
                 {authMode === "login" && (
                   <div className="text-right">
                     <button
+                      type="button"
                       onClick={() => {
                         setAuthMode("forgot");
                         setAuthMessage("");
@@ -712,15 +689,13 @@ export default function Home() {
                 )}
 
                 {authMessage && (
-                  <div className="rounded-xl bg-purple-950/50 p-3 text-sm text-purple-200">
+                  <div role="status" className="rounded-xl bg-purple-950/50 p-3 text-sm text-purple-200">
                     {authMessage}
                   </div>
                 )}
 
                 <button
-                  onClick={
-                    authMode === "forgot" ? handleForgotPassword : handleAuth
-                  }
+                  type="submit"
                   disabled={
                     checkingSession || authLoading ||
                     guestLoading ||
@@ -749,6 +724,7 @@ export default function Home() {
                     </div>
 
                     <button
+                      type="button"
                       onClick={handleGuestLogin}
                       disabled={checkingSession || authLoading || guestLoading}
                       className="w-full rounded-xl border-2 border-purple-800 bg-transparent py-4 font-black text-purple-200 transition hover:border-pink-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
@@ -757,7 +733,7 @@ export default function Home() {
                     </button>
                   </>
                 )}
-              </div>
+              </form>
 
               <div className="mt-6 text-center text-sm text-purple-300">
                 {authMode === "signup" ? (
@@ -2141,8 +2117,19 @@ export default function Home() {
             </div>
 
             {productsLoading ? (
-              <div className="text-center py-10 font-bold text-slate-400">
-                Loading gifts from Supabase...
+              <p role="status" className="py-10 text-center font-bold text-slate-500">
+                Loading gift ideas…
+              </p>
+            ) : productsError ? (
+              <div className="mx-auto max-w-md rounded-2xl border border-slate-300 p-6 text-center" role="status">
+                <p>Gift ideas could not load. Try again in a moment.</p>
+                <button
+                  type="button"
+                  className="mt-3 font-bold underline"
+                  onClick={() => setCatalogRetry((count) => count + 1)}
+                >
+                  Retry
+                </button>
               </div>
             ) : recommendations.length > 0 ? (
               <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
@@ -2167,6 +2154,7 @@ export default function Home() {
                         <img
                           src={gift.image_url}
                           alt={gift.name}
+                          loading="lazy"
                           className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                         />
 
@@ -2223,18 +2211,20 @@ export default function Home() {
                           </div>
                         )}
 
-                        <button
-                          onClick={() =>
-                            window.open(gift.affiliate_url, "_blank")
-                          }
-                          className={`mt-5 w-full rounded-xl py-3.5 font-black text-white transition ${
-                            isHalloween
-                              ? "bg-orange-600 hover:bg-orange-500"
-                              : "bg-slate-900 hover:bg-pink-600"
-                          }`}
-                        >
-                          🛒 View Gift →
-                        </button>
+                        {/^https?:\/\//i.test(gift.affiliate_url) && (
+                          <a
+                            href={gift.affiliate_url}
+                            target="_blank"
+                            rel="sponsored noopener noreferrer"
+                            className={`mt-5 block w-full rounded-xl py-3.5 text-center font-black text-white transition ${
+                              isHalloween
+                                ? "bg-orange-600 hover:bg-orange-500"
+                                : "bg-slate-900 hover:bg-pink-600"
+                            }`}
+                          >
+                            🛒 View Gift →
+                          </a>
+                        )}
                       </div>
                     </div>
                   );

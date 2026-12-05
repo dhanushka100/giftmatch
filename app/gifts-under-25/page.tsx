@@ -26,55 +26,55 @@ export default function GiftsUnder25() {
       emoji: "🎮",
       title: "Gaming Gifts Under $25",
       description:
-        "Mouse pads, controller grips, gaming posters and small gaming accessories.",
+        "Pick a mouse mat sized to the recipient’s desk or thumbstick covers for a controller they already own. Check the exact controller model. A platform gift card works when you know the store but aren’t sure about the hardware.",
     },
     {
       emoji: "🎧",
       title: "Tech Gifts Under $25",
       description:
-        "Phone stands, charging cables, cable organizers and screen cleaning kits.",
+        "A foldable phone stand is useful for video calls. Check that it holds the phone in its case. For a charging cable, confirm both connector ends and how far it needs to reach.",
     },
     {
       emoji: "👨",
       title: "Gifts for Him Under $25",
       description:
-        "Keychains, coffee mugs, socks, notebooks and practical everyday accessories.",
+        "Choose an everyday upgrade with a clear use, such as a small cable pouch for a commuter. A secondhand book on a favorite subject and a handwritten note are also easy to fit into the budget.",
     },
     {
       emoji: "👩",
       title: "Gifts for Her Under $25",
       description:
-        "Scented candles, jewelry organizers, chocolates and creative accessories.",
+        "Start with one useful thing, such as a jewelry dish that fits on a narrow shelf or a notebook with paper she likes. A note adds a personal touch when engraving would take you over budget.",
     },
     {
       emoji: "🎄",
       title: "Christmas Gifts Under $25",
       description:
-        "Christmas ornaments, cozy socks, festive mugs and small Secret Santa gifts.",
+        "For a gift swap, pair a reusable mug with a cocoa packet. Count wrapping and delivery in the total, and check the food label for dietary restrictions.",
     },
     {
       emoji: "🎂",
       title: "Birthday Gifts Under $25",
       description:
-        "Books, photo frames, personalized cards and small hobby kits.",
+        "Print a favorite photo and pick a simple frame that stands on its own. A basic frame leaves room for the print and a card. Choose a lightweight frame if you need to mail it.",
     },
     {
       emoji: "🎨",
       title: "Creative Gifts Under $25",
       description:
-        "Sketchbooks, watercolor sets, craft supplies and DIY projects.",
+        "Pair a small watercolor pad with colors the recipient is likely to use. Check whether the kit includes a brush. For someone who already paints, replace a material they regularly run out of.",
     },
     {
       emoji: "☕",
       title: "Gifts for Coffee Lovers",
       description:
-        "Coffee mugs, reusable cups, coffee samples and drink accessories.",
+        "Pick a small bag of coffee suited to their brewer. Find out if they need whole beans or a particular grind. If you don’t know, a small sample pack gives them a few options to try.",
     },
     {
       emoji: "⚡",
       title: "Last-Minute Gifts Under $25",
       description:
-        "Digital gift cards, homemade treats and small subscription gifts.",
+        "A digital voucher from a local bakery or bookstore can arrive the same day. Confirm where it can be redeemed and when it will be sent.",
     },
   ];
 
@@ -161,13 +161,6 @@ export default function GiftsUnder25() {
               <p className="mt-3 leading-7 text-purple-200">
                 {gift.description}
               </p>
-
-              <Link
-                href="/"
-                className="mt-5 inline-block font-bold text-green-400"
-              >
-                Explore Gift Finder →
-              </Link>
             </article>
           ))}
         </div>
@@ -264,6 +257,7 @@ export default function GiftsUnder25() {
 
         <div className="flex flex-wrap justify-center gap-5">
           <Link href="/">Home</Link>
+          <Link href="/blog">Giftly Journal</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Service</Link>
         </div>
