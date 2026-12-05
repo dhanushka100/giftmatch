@@ -53,7 +53,7 @@ export default function TermsPage() {
       <section>
         <h2>Referral rewards</h2>
         <p>
-          Share your Giftly referral link with people who want to receive it.
+          Share your Giftly referral link only with people who want to receive it. Do not use Pinterest to distribute Giftly referral links, send unsolicited messages, or post repetitive promotional links.
           Your account shows the referral count Giftly has recorded and the
           reward milestones available to claim. A milestone becomes eligible to
           claim once the required number of referrals is recorded for your
