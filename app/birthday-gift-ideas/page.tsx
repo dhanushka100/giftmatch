@@ -26,37 +26,37 @@ export default function BirthdayGiftIdeas() {
       title: "Birthday Gifts for Him",
       emoji: "👨",
       description:
-        "Gaming accessories, wallets, headphones, watches and practical tech gadgets.",
+        "Start with something he does each week. A compact phone stand can help with work calls, or a gift card can suit his gaming platform. For device accessories, check the model before ordering.",
     },
     {
       title: "Birthday Gifts for Her",
       emoji: "👩",
       description:
-        "Personalized jewelry, skincare sets, candles, handbags and creative hobby kits.",
+        "If she’s mentioned wanting to learn a craft, choose a starter kit with everything needed for one project. For a keepsake, print a photo from an experience you shared and write a note about that day.",
     },
     {
       title: "Birthday Gifts for Friends",
       emoji: "🎉",
       description:
-        "Funny mugs, books, board games, photo albums and personalized accessories.",
+        "Choose something to share, such as a short board game for your next gathering or a voucher to a café you both like. Match the game to the usual group size and the time you’ll have together.",
     },
     {
       title: "Birthday Gifts for Parents",
       emoji: "❤️",
       description:
-        "Gardening tools, kitchen accessories, family photo frames and meaningful keepsakes.",
+        "Think of a small project you can finish for them. Print and frame a family photo, put together a windowsill planter or arrange a visit. Check whether they have space to store or use a physical gift.",
     },
     {
       title: "Birthday Gifts Under $25",
       emoji: "🎁",
       description:
-        "Affordable notebooks, chocolates, mugs, books and small personalized gifts.",
+        "Pair a book from a secondhand shop with a bookmark and a note about why you picked it. For a mailed gift, reserve part of the budget for postage and packaging.",
     },
     {
       title: "Last-Minute Birthday Gifts",
       emoji: "⚡",
       description:
-        "Digital gift cards, subscriptions, homemade treats and experience gifts.",
+        "Try a local pickup or a digital voucher for a place close to the recipient. Check opening hours and the redemption terms before paying, and include a concrete idea for how they can use it.",
     },
   ];
 
@@ -118,13 +118,6 @@ export default function BirthdayGiftIdeas() {
               <p className="mt-3 leading-7 text-purple-200">
                 {gift.description}
               </p>
-
-              <Link
-                href="/"
-                className="mt-5 inline-block font-bold text-purple-400"
-              >
-                Explore Gift Finder →
-              </Link>
             </article>
           ))}
         </div>
@@ -218,6 +211,7 @@ export default function BirthdayGiftIdeas() {
 
         <div className="flex justify-center gap-5">
           <Link href="/">Home</Link>
+          <Link href="/blog">Giftly Journal</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Service</Link>
         </div>

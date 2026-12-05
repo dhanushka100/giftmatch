@@ -26,55 +26,55 @@ export default function GiftsForHim() {
       emoji: "🎮",
       title: "Gaming Gifts",
       description:
-        "Gaming mice, mouse pads, controllers, headsets and gaming gift cards.",
+        "For someone who games on a console, a gift card for their existing platform is easy to use. For a PC player, a larger mouse mat can be more useful than a new mouse. Check desk width and platform compatibility first.",
     },
     {
       emoji: "🎧",
       title: "Tech Gifts",
       description:
-        "Wireless earbuds, portable chargers, Bluetooth speakers and phone accessories.",
+        "A commuter might use a compact power bank, while someone at a shared desk may get more use from a charging stand. Match the charging connector and check whether the device needs a cable or power adapter that is sold separately.",
     },
     {
       emoji: "❤️",
       title: "Gifts for Boyfriends",
       description:
-        "Personalized bracelets, photo albums, matching accessories and memorable experiences.",
+        "Build a small photo album around one trip or memorable day and caption the photos with details you both remember. If you choose tickets instead, check travel time and whether the date can be moved.",
     },
     {
       emoji: "⌚",
       title: "Gifts for Husbands",
       description:
-        "Watches, wallets, grooming kits and accessories related to his favorite hobbies.",
+        "Replace something he uses every day, such as a wallet with a broken clasp, using the old item as a guide for size and features. For a hobby tool, check his kit first so the gift fills a gap.",
     },
     {
       emoji: "👨",
       title: "Gifts for Dads",
       description:
-        "Gardening tools, coffee mugs, cooking accessories and practical everyday gifts.",
+        "For a gardener, choose a tool sized for the plants he tends and a handle he can grip comfortably. For a coffee drinker, a small bag of beans suited to his brewer is useful even if he already has a favorite mug.",
     },
     {
       emoji: "🏋️",
       title: "Fitness Gifts",
       description:
-        "Water bottles, resistance bands, gym bags and workout accessories.",
+        "Start with his routine. A bottle that fits his bike cage helps on rides, while a washable gym bag makes more sense for indoor training. For resistance bands, look for a familiar resistance range and clear instructions.",
     },
     {
       emoji: "🎁",
       title: "Gifts for Him Under $25",
       description:
-        "Books, keychains, socks, notebooks and affordable personalized gifts.",
+        "Pair a small item with a reason you picked it. A used copy of a book by a favorite author and a bookmark can fit the budget. Allow room for delivery before choosing personalization.",
     },
     {
       emoji: "💎",
       title: "Luxury Gifts for Him",
       description:
-        "Premium headphones, quality watches, leather accessories and special experiences.",
+        "Spend extra only on a feature he’ll use, such as replaceable headphone ear cushions or an adjustable watch strap. For a premium experience, read the booking restrictions and exchange terms before paying.",
     },
     {
       emoji: "⚡",
       title: "Last-Minute Gifts for Him",
       description:
-        "Digital gift cards, online subscriptions and tickets to future events.",
+        "Choose a digital gift card for a shop he already uses or offer to pay for a meal you can book together. Check the country and currency on a digital card, then send it with a note about what he could use it for.",
     },
   ];
 
@@ -155,13 +155,6 @@ export default function GiftsForHim() {
               <p className="mt-3 leading-7 text-purple-200">
                 {gift.description}
               </p>
-
-              <Link
-                href="/"
-                className="mt-5 inline-block font-bold text-purple-400"
-              >
-                Explore Gift Finder →
-              </Link>
             </article>
           ))}
         </div>
@@ -245,6 +238,7 @@ export default function GiftsForHim() {
 
         <div className="flex justify-center gap-5">
           <Link href="/">Home</Link>
+          <Link href="/blog">Giftly Journal</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Service</Link>
         </div>

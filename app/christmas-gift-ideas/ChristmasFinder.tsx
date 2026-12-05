@@ -31,14 +31,18 @@ export default function ChristmasFinder() {
       const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
       setDays(Math.ceil((Date.UTC(2026, 11, 25) - today) / 86400000));
     };
-    const timer = window.setInterval(tick, 1000);
-    return () => window.clearInterval(timer);
+    const initial = window.setTimeout(tick, 0);
+    const timer = window.setInterval(tick, 60000);
+    return () => {
+      window.clearTimeout(initial);
+      window.clearInterval(timer);
+    };
   }, []);
   const matches = gifts.filter((gift) => (recipient === "All" || gift[1] === recipient) && gift[2] <= Number(budget));
   return (
     <section aria-labelledby="christmas-finder-title" className="mx-auto max-w-6xl px-6 py-12">
       <div className="mb-8 rounded-2xl bg-red-900 p-5 text-center text-white">
-        {days === null ? "Christmas Day · December 25, 2026" : days > 0 ? days + " days until Christmas!" : days === 0 ? "Merry Christmas!" : "Christmas 2026 gift guide"}
+        {days === null ? "Christmas Day · December 25, 2026" : days > 0 ? days + (days === 1 ? " day until Christmas!" : " days until Christmas!") : days === 0 ? "Merry Christmas!" : "Christmas 2026 gift guide"}
       </div>
       <h2 id="christmas-finder-title" className="text-3xl font-black text-green-950">Find a Christmas gift by budget</h2>
       <p className="mt-3 text-slate-600">Browse thoughtful ideas without signing in. Budget bands are illustrative US dollar targets, not verified retailer prices.</p>
@@ -54,7 +58,7 @@ export default function ChristmasFinder() {
           </select>
         </label>
       </div>
-      <p className="mt-5 text-sm text-slate-600" role="status">{matches.length} gift ideas</p>
+      <p className="mt-5 text-sm text-slate-600" role="status">{matches.length} {matches.length === 1 ? "gift idea" : "gift ideas"}</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {matches.map(([name, who, cap, tip]) => <article key={name} className="rounded-2xl border border-green-200 bg-white p-5">
           <p className="text-sm font-semibold text-green-800">{who} · Target under ${cap}</p>
