@@ -32,6 +32,10 @@ export const metadata: Metadata = {
     follow: true,
   },
 
+  other: {
+    "p:domain_verify": "479292cedbf24bef0a68ffd954d0d23d",
+  },
+
   openGraph: {
     title: "Giftly - Find the Perfect Gift for Anyone",
     description:
