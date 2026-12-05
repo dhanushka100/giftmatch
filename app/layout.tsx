@@ -33,6 +33,7 @@ export const metadata: Metadata = {
   },
 
   other: {
+    "google-adsense-account": "ca-pub-6758406279755570",
     "p:domain_verify": "479292cedbf24bef0a68ffd954d0d23d",
   },
 
