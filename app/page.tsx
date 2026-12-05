@@ -580,8 +580,8 @@ export default function Home() {
             </a>
             <div className="mt-8 hidden flex-col gap-3 text-sm font-bold text-purple-300 lg:flex">
               <span>✓ Personalized gift matches</span>
-              <span>✓ Exclusive mystery gifts</span>
-              <span>✓ Referral rewards for every invite</span>
+              <span>✓ Free public gift guides</span>
+              <span>✓ Browse by occasion and budget</span>
             </div>
           </div>
 
@@ -601,7 +601,7 @@ export default function Home() {
                   {authMode === "forgot"
                     ? "Enter your email and we'll send you a reset link."
                     : referralRequired
-                    ? "Sign up to activate your referral reward."
+                    ? "A referral link brought you here. You can read our guides without signing up."
                     : authMode === "signup"
                     ? "Sign up to start finding perfect gifts."
                     : "Login to continue to Giftly."}
@@ -833,12 +833,12 @@ export default function Home() {
             <h3 className="font-bold text-white">How does Giftly work?</h3>
             <p>Choose a recipient, occasion and budget. Giftly filters products by price and ranks them using your selected interests and age preferences.</p>
             <h3 className="font-bold text-white">Do I need an account to find gifts?</h3>
-            <p>You can select Continue as Guest to use the gift finder without creating an email account. Referral rewards require a full account.</p>
+            <p>You can select Continue as Guest to use the gift finder without creating an email account. </p>
             <h3 className="font-bold text-white">Can I find gifts on a small budget?</h3>
             <p>Yes. Select the Under $25 budget option to explore available products in that price range.</p>
           </div>
-          <p className="mt-8 text-sm">Some product links may be affiliate links.</p>
-          <div className="mt-5 flex gap-5 text-sm underline"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
+          <p className="mt-8 text-sm">Some product links are affiliate links. Giftly may earn a commission on qualifying purchases. Giftly does not sell or ship retailer products; check current prices and availability with the retailer.</p>
+          <div className="mt-5 flex gap-5 text-sm underline"><a href="/about">About Giftly</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
         </section>
       </main>
     );
@@ -1363,7 +1363,7 @@ export default function Home() {
                 isHalloween ? "text-white" : ""
               }`}
             >
-              Invite friends. Unlock mystery gifts.
+              Referral reward milestones
             </h2>
 
             <p
@@ -1371,8 +1371,7 @@ export default function Home() {
                 isHalloween ? "text-purple-300" : "text-slate-500"
               }`}
             >
-              Share your Giftly link and unlock bigger mystery rewards as
-              your referral count grows.
+              Share your referral link only with people who want to receive it. Do not post unsolicited links or use referral links on Pinterest. Rewards are subject to the referral terms.
             </p>
           </div>
 
@@ -2211,7 +2210,9 @@ export default function Home() {
                           </div>
                         )}
 
-                        {/^https?:\/\//i.test(gift.affiliate_url) && (
+                        {/^https:\/\//i.test(gift.affiliate_url) && (
+                          <>
+                          <p className="mt-4 text-xs text-slate-500">Affiliate link: Giftly may earn a commission on qualifying purchases. Check the retailer for current price and availability.</p>
                           <a
                             href={gift.affiliate_url}
                             target="_blank"
@@ -2222,8 +2223,9 @@ export default function Home() {
                                 : "bg-slate-900 hover:bg-pink-600"
                             }`}
                           >
-                            🛒 View Gift →
+                            🛒 View at retailer →
                           </a>
+                          </>
                         )}
                       </div>
                     </div>
@@ -2374,7 +2376,8 @@ export default function Home() {
               </div>
 
               <div>
-                <div className="mb-3 font-bold text-white">Legal</div>
+                <div className="mb-3 font-bold text-white">About &amp; legal</div>
+                <a href="/about" className="block hover:text-pink-400">About Giftly</a>
 
                 <a href="/privacy" className="block hover:text-pink-400">
                   Privacy Policy
