@@ -3,6 +3,7 @@ import { articles } from "./blog/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    ...["about", "privacy", "terms"].map((path) => ({ url: "https://www.giftly.site/" + path, changeFrequency: "monthly" as const, priority: 0.5 })),
     { url: "https://www.giftly.site/blog", changeFrequency: "weekly", priority: 0.9 },
     ...articles.map((article) => ({ url: "https://www.giftly.site/blog/" + article.slug, changeFrequency: "monthly" as const, priority: 0.8 })),
     {
