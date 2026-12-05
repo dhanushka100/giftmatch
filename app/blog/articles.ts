@@ -1,4 +1,142 @@
-export const articles = [
+type Article = {
+  slug: string;
+  category: "Holiday gifts" | "DIY gifts" | "Birthday gifts" | "Gift wrapping";
+  title: string;
+  description: string;
+  intro?: string;
+  sections: readonly {
+    heading: string;
+    body: string | readonly string[];
+    items?: readonly string[];
+  }[];
+  related?: readonly { href: `/${string}`; label: string }[];
+};
+
+export const christmasArticles: readonly Article[] = [
+  {
+    slug: "christmas-gifts-that-feel-expensive",
+    category: "Holiday gifts",
+    title: "Christmas Gifts That Feel Expensive but Aren’t",
+    description: "Find Christmas gifts that feel special on a modest budget, from well-made kitchen tools to vintage finds you can check in person.",
+    intro: "Think of the nicest thing in a kitchen drawer. It might be the little wooden spoon that feels right in your hand or the measuring spoons that actually fit through the neck of a spice jar. Those are good clues for Christmas shopping. Pick something small enough to fit your budget, then pay attention to the detail its owner will notice every time they reach for it.",
+    sections: [
+      {
+        heading: "Upgrade one thing they reach for every week",
+        body: [
+          "For a friend who bakes, look for a stainless steel bench scraper with a comfortable handle and easy-to-read markings. Think about what they make. A wide blade is useful for lifting chopped nuts off a cutting board or dividing bread dough. If they mostly bake cookies, a sturdy cookie scoop might earn its drawer space faster.",
+          "For someone who sets the table even for takeout, try two washable cloth napkins in a color that works with their dishes. Check how the corners are stitched and how the fabric feels when you fold it. Two is a natural number for someone who usually sets two places.",
+        ],
+      },
+      {
+        heading: "Look for one good piece at a secondhand shop",
+        body: [
+          "A small brass picture stand makes sense for someone who keeps postcards on the fridge. A vintage bud vase suits the friend who brings home one stem at a time. Set either piece on a flat surface to see if it wobbles. Check the vase rim for chips and, if the shop allows it, ask whether you can check that it holds water.",
+          "For someone who spends Saturdays looking at maps, try a used field guide for their part of the country. Flip through for clean pages, readable illustrations, and local coverage. Tuck a paper bookmark into a page about a bird or trail they’ve mentioned. That little bit of homework does as much for the gift as the condition of the cover.",
+        ],
+      },
+      {
+        heading: "Pick the good version of something they already buy",
+        body: "A single pantry item can feel like a treat when it fits the way they eat. Look at the jars or bottles they already use, or remember what they tend to order. Set a spending limit before you browse, then compare the actual size and total cost of your options.",
+        items: [
+          "For the friend who puts heat on everything, try a jar of chile crisp with the kind of crunch and heat they like. Check the ingredients against any dietary needs.",
+          "For the chocolate baker, look at the percentage and format their favorite recipe calls for before picking a bar or bag of baking wafers.",
+          "For the coworker who makes iced tea by the pitcher, choose a tea in a flavor they already enjoy and write down how you’d serve it.",
+        ],
+      },
+      {
+        heading: "Wrap it so the good detail is easy to see",
+        body: "Fold the napkins together so the finished edges show when the paper opens. Keep a jar upright in a small box with paper tucked around it. Add a note that names the detail you chose, like “These fit the little spice jars you use for your Sunday baking.” One line gives the recipient a reason to pick the gift up and try it.",
+      },
+    ],
+    related: [
+      { href: "/blog/easy-gift-wrapping-ideas", label: "Easy ways to wrap a small or awkwardly shaped gift" },
+      { href: "/blog/thoughtful-christmas-gifts-under-25", label: "Thoughtful Christmas gifts for a set budget" },
+      { href: "/blog/gifts-for-someone-who-doesnt-want-anything", label: "Gift ideas for someone who says they don’t want anything" },
+    ],
+  },
+  {
+    slug: "gifts-for-someone-who-doesnt-want-anything",
+    category: "Holiday gifts",
+    title: "What to Buy Someone Who Says They Don’t Want Anything",
+    description: "Take “I don’t want anything” seriously and find a Christmas gesture that fits, from a simple note to a visit they’d actually enjoy.",
+    intro: "When someone says they don’t want anything for Christmas, take them at their word first. You can ask one easy follow-up if you’re close enough. “Would you rather skip gifts this year, or would you be up for doing something together?” Their answer can save you a shopping trip and spare them the awkwardness of opening a gift they asked you to skip.",
+    sections: [
+      {
+        heading: "If they mean it, let the gift exchange go",
+        body: [
+          "Say, “Sounds good. I’m looking forward to seeing you.” If you want to mark the day, call them or write a short note with a specific thank-you. You could tell an aunt that you still make the soup she taught you to cook. Put the memory in the card and leave it there.",
+          "Carry that agreement through to the gathering. If everyone else is exchanging presents, you can quietly check with the host ahead of time about when the gifts will come out. Respecting the request may be the part your recipient appreciates most.",
+        ],
+      },
+      {
+        heading: "If their house is already full, keep it small",
+        body: [
+          "Follow a preference they’ve already volunteered. If your dad talks about the rye bread he used to get across town, ask if he’d like you to bring a loaf next time you visit. If a neighbor always orders the same pastry, you might offer one when you’re already stopping at the bakery. A small amount keeps it easy to enjoy.",
+          "For someone who has talked about a particular cause, ask if they’d be comfortable with a donation in their honor. Let them choose whether there’s a receipt or acknowledgment to share, and use your own contact details unless they ask otherwise.",
+        ],
+      },
+      {
+        heading: "If they miss seeing you, suggest an ordinary afternoon",
+        body: [
+          "Think about the visit they keep bringing up. It might be a walk on the river path, a matinee, or an hour at the garden center. Give them a real invitation they can accept or decline. “Want to get breakfast at the diner in January? I can do the 9th or the 16th, and I’ll pick you up if that helps.”",
+          "For something that needs tickets, agree on a date and check practical details like access and transportation before paying. For a casual visit, a calendar reminder on your own phone is plenty. You can handle the follow-up yourself.",
+        ],
+      },
+      {
+        heading: "If they’re stretched thin, offer one specific favor",
+        body: "“Let me know if you need anything” puts the next step on them. Try an offer with a clear time and an easy way to decline. “I’ll be near your place Sunday. Would it help if I took those donation boxes over?” Let them decide which boxes are ready. If the answer is no, wish them a merry Christmas and keep the rest of the visit easy.",
+      },
+    ],
+    related: [
+      { href: "/blog/christmas-gifts-that-feel-expensive", label: "How to choose one small, well-made gift" },
+      { href: "/christmas-gift-ideas", label: "Giftly’s Christmas gift guide" },
+    ],
+  },
+  {
+    slug: "last-minute-christmas-gifts",
+    category: "Holiday gifts",
+    title: "Forgot to Buy a Christmas Gift? Here Are Some Good Ideas",
+    description: "Find a last-minute Christmas gift by how much time you have, from confirmed local pickup to a digital gift or a January plan.",
+    intro: "It’s Christmas Eve and you’ve just realized there’s one name left on your list. Before you open another shopping tab, work backward from the moment you’ll see them. A pickup order, an email you can send yourself, and a plan for January all solve different versions of the same problem.",
+    sections: [
+      {
+        heading: "A few hours left? Use one confirmed stop",
+        body: [
+          "Think of a place you’re already passing. A bakery can make sense for a host who’d enjoy breakfast after the guests have gone home. A hobby shop might have the exact sketchbook your sister likes. For pickup, wait for a ready-to-collect message before setting out and confirm the store’s holiday hours. If you’re bringing food, check what works for the household and keep the ingredient label with the gift.",
+          "A recent photo is another option when you can get to a photo counter. Pick one with a story, check that the crop keeps everyone in frame, and order only after the counter confirms when it will be ready. Slip it into a card and write a sentence about the day it was taken.",
+        ],
+      },
+      {
+        heading: "Half an hour left? Send something they can open from home",
+        body: [
+          "Pick a digital gift card from a place you know they use, like their neighborhood bookstore or the restaurant they always choose for lunch. Check that it works at their location and see when the seller says it will arrive. If the checkout lets you send it to yourself and forward it, that gives you a chance to confirm it landed and add your own note.",
+          "Someone who’d enjoy an event may prefer an invitation. If you haven’t checked their schedule, offer two dates and buy the tickets after they choose. Say what you’ll cover so they know what you’re offering. “I’d love to take you to the afternoon show and get coffee afterward. Would either of these Saturdays work?”",
+        ],
+      },
+      {
+        heading: "Already at the gathering? Give them a plan you can keep",
+        body: "Write down what you’ll do together and when you’ll follow up. An invitation to make your family’s dumpling recipe on a January Sunday is a gift you can describe in a card right now. Tell them you’ll bring the ingredients and text them with dates. A text works if you’re out of cards.",
+        items: [
+          "For a host, offer dinner at your place after the holiday and name a dish they like.",
+          "For a friend who’s been meaning to go to the used-book sale, offer a ride and an afternoon together.",
+          "For a relative who lives far away, send an invitation to a video call to talk through a recipe or look at family photos together.",
+        ],
+      },
+      {
+        heading: "If the gift is already on its way, say so",
+        body: "Give them a card with one clue about what you picked and tell them you’ll send an update when you have a delivery date. You can keep the message simple. “I found something for your garden. It’s still on the way, and I’ll let you know when it’s here.” Then let the conversation move on to Christmas dinner.",
+      },
+    ],
+    related: [
+      { href: "/christmas-gift-ideas", label: "Browse the Christmas gift guide by recipient and budget" },
+      { href: "/blog/easy-gift-wrapping-ideas", label: "Quick gift wrapping with supplies you have at home" },
+      { href: "/blog/gifts-for-someone-who-doesnt-want-anything", label: "What to do when someone asks to skip gifts" },
+    ],
+  },
+];
+
+export const articles: readonly Article[] = [
+  ...christmasArticles,
   { slug: "thoughtful-christmas-gifts-under-25", category: "Holiday gifts", title: "Thoughtful Christmas Gifts Under $25", description: "Practical and personal holiday gift ideas for a small budget, plus a simple shopping checklist.", sections: [
     { heading: "Start with their everyday routine", body: "A useful gift is often something that solves a small recurring problem. For a commuter, consider a reusable travel mug or a compact cable organizer. For a reader, a book light or a paperback from their wish list can be more thoughtful than a generic gift set. Check the recipient’s preferences before choosing colors, sizes or scents." },
     { heading: "Build a small, personal gift", body: "Combine a favorite snack with a handwritten note, or pair a recipe card with a small kitchen accessory. Set aside part of your budget for packaging and sales tax. A reusable bag or a piece of kraft paper can look polished without adding much cost." },
@@ -23,4 +161,4 @@ export const articles = [
     { heading: "Make a simple tag", body: "Cut a tag from sturdy scrap card, punch a hole and attach it with string. A handwritten name and a short message are enough. Keep loose decorations away from gifts intended for young children or pets." },
     { heading: "Reuse after the celebration", body: "Save undamaged bags, ribbons and boxes for future gifts. Separate decorative materials according to local recycling guidance, since coated paper, glitter and mixed materials may not be accepted." }
   ] }
-] as const;
+];

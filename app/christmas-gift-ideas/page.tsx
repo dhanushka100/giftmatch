@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { christmasArticles } from "../blog/articles";
 import ChristmasFinder from "./ChristmasFinder";
 
 export const metadata: Metadata = {
@@ -243,6 +244,19 @@ export default function ChristmasGiftIdeas() {
           These can be thoughtful alternatives when delivery
           before Christmas is unavailable.
         </p>
+
+        <div className="mt-8 rounded-2xl border border-green-200 bg-green-50 p-6">
+          <h3 className="text-xl font-bold">More Christmas gift guides</h3>
+          <ul className="mt-3 space-y-2">
+            {christmasArticles.map(({ slug, title }) => (
+              <li key={slug}>
+                <Link className="font-semibold text-green-800 underline" href={"/blog/" + slug}>
+                  {title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="mt-10 rounded-2xl border border-green-200 bg-green-50 p-6">
           <h3 className="text-xl font-bold">Shopping in the US or UK?</h3>
