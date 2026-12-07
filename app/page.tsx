@@ -840,7 +840,7 @@ export default function Home() {
             <p>Yes. Select the Under $25 budget option to explore available products in that price range.</p>
           </div>
           <p className="mt-8 text-sm">Some product links are affiliate links. Giftly may earn a commission on qualifying purchases. Giftly does not sell or ship retailer products; check current prices and availability with the retailer.</p>
-          <div className="mt-5 flex gap-5 text-sm underline"><a href="/about">About Giftly</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
+          <div className="mt-5 flex flex-wrap gap-5 text-sm underline"><a href="/about">About Giftly</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
         </section>
       </main>
     );
@@ -2380,6 +2380,7 @@ export default function Home() {
               <div>
                 <div className="mb-3 font-bold text-white">About &amp; legal</div>
                 <a href="/about" className="block hover:text-pink-400">About Giftly</a>
+                <a href="/contact" className="mt-2 block hover:text-pink-400">Contact Giftly</a>
 
                 <a href="/privacy" className="block hover:text-pink-400">
                   Privacy Policy
