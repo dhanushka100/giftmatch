@@ -50,5 +50,5 @@ export default async function Article({params}: Props) {
      ))}
    </ul>
  </section>
- <footer className="flex gap-5 border-t border-orange-200 py-5 text-sm"><Link href="/blog">All articles</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></footer></div></main>;
+ <footer className="flex flex-wrap gap-5 border-t border-orange-200 py-5 text-sm"><Link href="/blog">All articles</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></footer></div></main>;
 }
