@@ -136,6 +136,87 @@ export const christmasArticles: readonly Article[] = [
 ];
 
 export const articles: readonly Article[] = [
+{
+  "slug": "secret-santa-gifts-for-coworkers",
+  "category": "Holiday gifts",
+  "title": "Secret Santa Gifts for Coworkers on a Small Budget",
+  "description": "Choose office-friendly Secret Santa gifts without overspending or making the recipient uncomfortable.",
+  "intro": "An office gift exchange is not the place to guess someone’s clothing size or buy an elaborate joke. Start with the agreed spending limit, the recipient’s everyday habits and the rules of the exchange.",
+  "sections": [
+    {
+      "heading": "Start with the office rules",
+      "body": "Check whether the limit includes tax, whether food is allowed, and whether gifts need to be anonymous. If the limit is $20, leave room for wrapping and sales tax rather than spending the entire amount on the item. A thoughtful note can make a modest gift feel finished without adding much cost."
+    },
+    {
+      "heading": "Pick something useful at work",
+      "body": "A small desk item is a better fit when you have seen the person use something similar. Look for a notebook that opens flat, a pen with a comfortable grip, or a reusable cable organizer for someone who regularly carries chargers. Avoid large desk decorations when you do not know how much space they have.",
+      "items": [
+        "For a tea drinker, choose a flavor they have mentioned and check the ingredients.",
+        "For a reader, a simple bookmark and a bookstore gift card can work within the agreed limit.",
+        "For a remote coworker, consider a digital gift card if the organizer permits it."
+      ]
+    },
+    {
+      "heading": "Avoid awkward assumptions",
+      "body": "Skip scented products if you do not know the recipient’s preferences. Food allergies, dietary practices and workplace alcohol rules can make apparently ordinary gifts unsuitable. A joke gift should never rely on someone’s appearance, age or personal relationships. If you are unsure, a neutral consumable or a practical item is a reasonable choice."
+    },
+    {
+      "heading": "Make it ready for the exchange",
+      "body": "Remove or cover the price tag, retain the receipt where possible, and wrap the gift in a way that does not reveal the contents. Follow the organizer’s labeling instructions. If you are exchanging gifts remotely, confirm the delivery deadline and use the approved process for addresses rather than requesting a colleague’s home address publicly."
+    }
+  ],
+  "related": [
+    {
+      "href": "/gifts-under-25",
+      "label": "Gift ideas under $25"
+    },
+    {
+      "href": "/blog/easy-gift-wrapping-ideas",
+      "label": "Simple wrapping ideas"
+    }
+  ]
+},
+{
+  "slug": "thoughtful-gifts-for-long-distance-friends",
+  "category": "Birthday gifts",
+  "title": "Thoughtful Gifts for Long-Distance Friends",
+  "description": "Find gifts that make sense across time zones, shipping distances and different budgets.",
+  "intro": "When a friend lives far away, a gift can be less about the object and more about making time for the friendship. Choose something that arrives easily, fits their routine and reminds them of a specific memory you share.",
+  "sections": [
+    {
+      "heading": "Choose a gift that travels well",
+      "body": "Flat, lightweight items such as a handwritten letter, a small print or a set of recipe cards are easier to package than fragile glass. Check postal restrictions and delivery estimates before buying. If you are shipping internationally, compare the complete cost including postage, possible customs charges and tracking. A locally delivered gift may be more practical."
+    },
+    {
+      "heading": "Make a digital gift personal",
+      "body": "A digital bookstore voucher, an audiobook gift or a streaming rental can be useful if it works in the recipient’s country. Check regional restrictions before paying. Add a message explaining why you chose it, such as a book that reminds you of a conversation you had together. Do not purchase a recurring subscription unless the recipient wants one."
+    },
+    {
+      "heading": "Give an experience you can share",
+      "body": "Plan a video call around an activity rather than sending another item. You might cook the same recipe, watch a film you can both access, or spend half an hour exchanging photos from your week. Offer a few possible dates and let your friend choose a time that works in their time zone. The gift should not create an obligation to spend more money.",
+      "items": [
+        "Send a short playlist with a note about the songs that remind you of shared memories.",
+        "Write a recipe card for a meal you used to eat together.",
+        "Put together a small photo collection using images you have permission to share."
+      ]
+    },
+    {
+      "heading": "Handle timing and delivery kindly",
+      "body": "If the gift will arrive after a birthday, send a note on the day rather than rushing into an expensive shipping option. Ask before arranging deliveries that require a signature or reveal someone’s address. For food gifts, check dietary preferences and choose a seller close to the recipient when freshness matters. The most useful gift is one that fits their actual life."
+    }
+  ],
+  "related": [
+    {
+      "href": "/birthday-gift-ideas",
+      "label": "Explore birthday gift ideas"
+    },
+    {
+      "href": "/blog/last-minute-birthday-gifts",
+      "label": "Last-minute birthday ideas"
+    }
+  ]
+},
+
   ...christmasArticles,
   { slug: "thoughtful-christmas-gifts-under-25", category: "Holiday gifts", title: "Thoughtful Christmas Gifts Under $25", description: "Practical and personal holiday gift ideas for a small budget, plus a simple shopping checklist.", sections: [
     { heading: "Start with their everyday routine", body: "A useful gift is often something that solves a small recurring problem. For a commuter, consider a reusable travel mug or a compact cable organizer. For a reader, a book light or a paperback from their wish list can be more thoughtful than a generic gift set. Check the recipient’s preferences before choosing colors, sizes or scents." },
