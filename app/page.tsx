@@ -1,16 +1,21 @@
 "use client";
 
 import type { User } from "@supabase/supabase-js";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { GiftAffiliateLink } from "./_components/gift-affiliate-link";
+import { GiftShare } from "./_components/gift-share";
 import { ResetPasswordForm } from "./_components/reset-password-form";
+import { giftImageUrl, giftPath, httpsUrl } from "@/lib/gifts";
 import { supabase } from "@/lib/supabase";
 
 type Gift = {
+  id: string;
   name: string;
-  image_url: string;
+  image_url: string | null;
   price: number;
   description: string;
-  affiliate_url: string;
+  affiliate_url: string | null;
   interests?: string[];
   age_range?: string;
 };
@@ -153,7 +158,7 @@ export default function Home() {
       setProductsError(false);
       const { data, error } = await supabase
         .from("products")
-        .select("name, description, price, image_url, affiliate_url, interests, age_range")
+        .select("id::text, name, description, price, image_url, affiliate_url, interests, age_range")
         .abortSignal(request.signal);
 
       if (request.signal.aborted) return;
@@ -162,7 +167,12 @@ export default function Home() {
           ? Number(gift.price)
           : gift.price;
         return typeof price === "number" && Number.isFinite(price) && price >= 0
-          ? [{ ...gift, price }]
+          ? [{
+              ...gift,
+              name: gift.name?.trim() || "Gift idea",
+              image_url: giftImageUrl(gift.image_url),
+              price,
+            }]
           : [];
       });
       setGifts(availableGifts);
@@ -2144,7 +2154,7 @@ export default function Home() {
 
                   return (
                     <div
-                      key={gift.name}
+                      key={gift.id}
                       className={`group overflow-hidden rounded-3xl border shadow-lg transition hover:-translate-y-2 hover:shadow-2xl ${
                         isHalloween
                           ? "border-purple-900/50 bg-[#15101d]"
@@ -2152,12 +2162,17 @@ export default function Home() {
                       }`}
                     >
                       <div className="relative h-64 overflow-hidden bg-slate-100">
-                        <img
-                          src={gift.image_url}
-                          alt={gift.name}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                        />
+                        {gift.image_url ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={gift.image_url}
+                            alt={gift.name}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                          />
+                        ) : (
+                          <div className="grid h-full place-items-center text-6xl" aria-hidden="true">🎁</div>
+                        )}
 
                         <div
                           className={`absolute left-4 top-4 rounded-full px-3 py-1.5 text-xs font-black ${
@@ -2184,7 +2199,9 @@ export default function Home() {
                             isHalloween ? "text-white" : ""
                           }`}
                         >
-                          {gift.name}
+                          <Link href={giftPath(gift.id)} prefetch={false} className="hover:underline">
+                            {gift.name}
+                          </Link>
                         </h3>
 
                         <p
@@ -2212,23 +2229,24 @@ export default function Home() {
                           </div>
                         )}
 
-                        {/^https:\/\//i.test(gift.affiliate_url) && (
+                        {httpsUrl(gift.affiliate_url) && (
                           <>
-                          <p className="mt-4 text-xs text-slate-500">Affiliate link: Giftly may earn a commission on qualifying purchases. Check the retailer for current price and availability.</p>
-                          <a
-                            href={gift.affiliate_url}
-                            target="_blank"
-                            rel="sponsored noopener noreferrer"
-                            className={`mt-5 block w-full rounded-xl py-3.5 text-center font-black text-white transition ${
-                              isHalloween
-                                ? "bg-orange-600 hover:bg-orange-500"
-                                : "bg-slate-900 hover:bg-pink-600"
-                            }`}
-                          >
-                            🛒 View at retailer →
-                          </a>
+                            <p className={`mt-4 text-xs ${isHalloween ? "text-purple-300" : "text-slate-500"}`}>
+                              Giftly may earn a commission on qualifying purchases. Check the retailer for current price and availability.
+                            </p>
+                            <GiftAffiliateLink
+                              id={gift.id}
+                              url={gift.affiliate_url}
+                              source="gift_finder"
+                              className={`mt-5 block w-full rounded-xl py-3.5 text-center font-black text-white transition ${
+                                isHalloween
+                                  ? "bg-orange-600 hover:bg-orange-500"
+                                  : "bg-slate-900 hover:bg-pink-600"
+                              }`}
+                            />
                           </>
                         )}
+                        <div className="mt-3"><GiftShare id={gift.id} name={gift.name} /></div>
                       </div>
                     </div>
                   );
