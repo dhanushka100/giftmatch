@@ -1,16 +1,11 @@
-"use client";
-
-import { track } from "@vercel/analytics";
 import { httpsUrl } from "@/lib/gifts";
 
 type Props = {
-  id: string;
   url: string | null;
-  source: "gift_finder" | "gift_page";
   className: string;
 };
 
-export function GiftAffiliateLink({ id, url, source, className }: Props) {
+export function GiftAffiliateLink({ url, className }: Props) {
   const destination = httpsUrl(url);
   if (!destination || !url) return null;
 
@@ -24,7 +19,6 @@ export function GiftAffiliateLink({ id, url, source, className }: Props) {
       target="_blank"
       rel="sponsored noopener noreferrer"
       className={className}
-      onClick={() => track("affiliate_click", { gift_id: id, source })}
     >
       {isAmazon ? "View on Amazon" : "View at retailer"}
     </a>
