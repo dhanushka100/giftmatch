@@ -100,9 +100,7 @@ export default async function GiftPage({ params }: Props) {
                   Giftly may earn a commission on qualifying purchases. Check the retailer for current price and availability.
                 </p>
                 <GiftAffiliateLink
-                  id={id}
                   url={gift.affiliateUrl}
-                  source="gift_page"
                   className="inline-block rounded-xl bg-slate-900 px-6 py-3.5 font-bold text-white hover:bg-rose-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700"
                 />
               </div>

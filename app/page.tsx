@@ -2235,9 +2235,7 @@ export default function Home() {
                               Giftly may earn a commission on qualifying purchases. Check the retailer for current price and availability.
                             </p>
                             <GiftAffiliateLink
-                              id={gift.id}
                               url={gift.affiliate_url}
-                              source="gift_finder"
                               className={`mt-5 block w-full rounded-xl py-3.5 text-center font-black text-white transition ${
                                 isHalloween
                                   ? "bg-orange-600 hover:bg-orange-500"
