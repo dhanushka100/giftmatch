@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AdsterraNativeBanner } from "../_components/adsterra-native-banner";
 import { articles } from "./articles";
 
 const covers = {
@@ -40,7 +39,6 @@ export default function Blog() {
    })}
   </div>
  </section>
- <AdsterraNativeBanner />
  <section className="my-10 rounded-3xl bg-[#f5e5dd] p-7"><h2 className="text-2xl font-bold">Explore more gift ideas</h2><div className="mt-4 flex flex-wrap gap-4 underline">{[["Christmas","/christmas-gift-ideas"],["Birthday","/birthday-gift-ideas"],["Under $25","/gifts-under-25"],["For him","/gifts-for-him"],["For her","/gifts-for-her"]].map(([name,url])=><Link key={url} href={url}>{name}</Link>)}</div></section>
  <footer className="flex flex-wrap gap-5 border-t border-orange-200 py-6 text-sm"><Link href="/">Giftly</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></footer>
  </div></main>;
