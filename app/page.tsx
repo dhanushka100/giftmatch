@@ -2,7 +2,8 @@
 
 import type { User } from "@supabase/supabase-js";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { AdsterraNativeBanner } from "./_components/adsterra-native-banner";
 import { GiftAffiliateLink } from "./_components/gift-affiliate-link";
 import { GiftShare } from "./_components/gift-share";
 import { ResetPasswordForm } from "./_components/reset-password-form";
@@ -116,36 +117,13 @@ function HomeJournal({
   dark: boolean;
   loadAd?: boolean;
 }) {
-  const adContainer = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const container = adContainer.current;
-    if (!loadAd || !container) return;
-
-    // The banner initializes against the slot in the current homepage view.
-    const script = document.createElement("script");
-    script.async = true;
-    script.fetchPriority = "high";
-    script.setAttribute("data-cfasync", "false");
-    script.src = "https://bauval.org/21/496bbae0bec75ffd82837624aff97f93";
-    container.after(script);
-
-    return () => script.remove();
-  }, [loadAd]);
-
   return (
     <>
-      <aside
-        aria-label="Advertisement"
-        className={`group overflow-hidden has-[>div:not(:empty)]:mb-8 ${
-          dark ? "text-purple-200" : "text-slate-600"
-        }`}
-      >
-        <p className="mb-3 text-center text-sm group-has-[>div:empty]:hidden">
-          Advertisement
-        </p>
-        <div id="container-496bbae0bec75ffd82837624aff97f93" ref={adContainer} />
-      </aside>
+      <AdsterraNativeBanner
+        dark={dark}
+        enabled={loadAd}
+        className="has-[>div:not(:empty)]:mb-8"
+      />
 
       <section aria-labelledby="latest-blog-articles">
         <h2 id="latest-blog-articles" className="text-3xl font-black">

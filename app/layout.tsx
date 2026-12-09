@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import { SiteAdsterraBanner } from "./_components/site-adsterra-banner";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.giftly.site"),
@@ -64,6 +65,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
+        <SiteAdsterraBanner />
         <Analytics />
       </body>
     </html>
