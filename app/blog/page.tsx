@@ -2,6 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { articles } from "./articles";
 
+const nativeBannerDocument = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/496bbae0bec75ffd82837624aff97f93"></script>
+  <div id="container-496bbae0bec75ffd82837624aff97f93"></div>
+</body>
+</html>`;
+
 const covers = {
   "Holiday gifts": { background: "bg-[#f3dbe0]", emoji: "🎄" },
   "DIY gifts": { background: "bg-[#f4e1c7]", emoji: "🧺" },
@@ -39,6 +52,16 @@ export default function Blog() {
    })}
   </div>
  </section>
+ <aside aria-label="Advertisement" className="my-10 border-y border-orange-200 py-5">
+   <p className="mb-3 text-center text-sm text-stone-600">Advertisement</p>
+   <iframe
+     title="Adsterra Native Banner"
+     sandbox="allow-scripts"
+     loading="lazy"
+     srcDoc={nativeBannerDocument}
+     className="block h-[480px] w-full border-0 sm:h-80"
+   />
+ </aside>
  <section className="my-10 rounded-3xl bg-[#f5e5dd] p-7"><h2 className="text-2xl font-bold">Explore more gift ideas</h2><div className="mt-4 flex flex-wrap gap-4 underline">{[["Christmas","/christmas-gift-ideas"],["Birthday","/birthday-gift-ideas"],["Under $25","/gifts-under-25"],["For him","/gifts-for-him"],["For her","/gifts-for-her"]].map(([name,url])=><Link key={url} href={url}>{name}</Link>)}</div></section>
  <footer className="flex flex-wrap gap-5 border-t border-orange-200 py-6 text-sm"><Link href="/">Giftly</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></footer>
  </div></main>;
