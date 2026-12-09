@@ -2,10 +2,11 @@
 
 import type { User } from "@supabase/supabase-js";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { GiftAffiliateLink } from "./_components/gift-affiliate-link";
 import { GiftShare } from "./_components/gift-share";
 import { ResetPasswordForm } from "./_components/reset-password-form";
+import { articles } from "./blog/articles";
 import { giftImageUrl, giftPath, httpsUrl } from "@/lib/gifts";
 import { supabase } from "@/lib/supabase";
 
@@ -107,6 +108,69 @@ const referralRewards = [
   { referrals: 10, reward: "$10 Mystery Gift", emoji: "🎀" },
   { referrals: 25, reward: "$25 Premium Mystery Gift", emoji: "👑" },
 ];
+
+function HomeJournal({
+  dark,
+  loadAd = true,
+}: {
+  dark: boolean;
+  loadAd?: boolean;
+}) {
+  const adContainer = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = adContainer.current;
+    if (!loadAd || !container) return;
+
+    // The banner initializes against the slot in the current homepage view.
+    const script = document.createElement("script");
+    script.async = true;
+    script.fetchPriority = "high";
+    script.setAttribute("data-cfasync", "false");
+    script.src = "https://bauval.org/21/496bbae0bec75ffd82837624aff97f93";
+    container.after(script);
+
+    return () => script.remove();
+  }, [loadAd]);
+
+  return (
+    <>
+      <aside
+        aria-label="Advertisement"
+        className={`group overflow-hidden has-[>div:not(:empty)]:mb-8 ${
+          dark ? "text-purple-200" : "text-slate-600"
+        }`}
+      >
+        <p className="mb-3 text-center text-sm group-has-[>div:empty]:hidden">
+          Advertisement
+        </p>
+        <div id="container-496bbae0bec75ffd82837624aff97f93" ref={adContainer} />
+      </aside>
+
+      <section aria-labelledby="latest-blog-articles">
+        <h2 id="latest-blog-articles" className="text-3xl font-black">
+          Latest Blog Articles
+        </h2>
+        <ul className="mt-5 grid gap-4 md:grid-cols-3">
+          {articles.slice(0, 3).map((article) => (
+            <li key={article.slug}>
+              <Link
+                href={`/blog/${article.slug}`}
+                className={`block h-full rounded-2xl border p-5 font-bold underline-offset-4 hover:underline focus-visible:underline ${
+                  dark
+                    ? "border-purple-900/50 bg-[#15101d] text-white"
+                    : "border-pink-100 bg-white text-slate-900"
+                }`}
+              >
+                {article.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}
 
 export default function Home() {
   const [gifts, setGifts] = useState<Gift[]>([]);
@@ -840,6 +904,9 @@ export default function Home() {
   🎁 Best Gifts Under $25 →
 </a>       
 </div>
+          <div className="mt-12">
+            <HomeJournal dark loadAd={!checkingSession} />
+          </div>
           <h2 className="mt-12 text-3xl font-black text-white">Frequently asked questions</h2>
           <div className="mt-5 space-y-4">
             <h3 className="font-bold text-white">How does Giftly work?</h3>
@@ -2266,6 +2333,10 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      <div className="mx-auto max-w-6xl px-5 pb-12">
+        <HomeJournal dark={isHalloween} />
+      </div>
 
       {/* HOW IT WORKS */}
       <section
