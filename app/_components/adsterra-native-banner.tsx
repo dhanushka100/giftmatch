@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-export const adsterraScriptUrl = "https://bauval.org/21/496bbae0bec75ffd82837624aff97f93";
-export const adsterraContainerId = "container-496bbae0bec75ffd82837624aff97f93";
+const adsterraScriptUrl = "https://bauval.org/21/496bbae0bec75ffd82837624aff97f93";
+const adsterraContainerId = "container-496bbae0bec75ffd82837624aff97f93";
 
 export function AdsterraNativeBanner({
   className = "",
