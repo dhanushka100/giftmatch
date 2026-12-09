@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AdsterraNativeBanner } from "./_components/adsterra-native-banner";
 import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
@@ -64,6 +65,9 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
+        <div className="mx-auto max-w-6xl px-5 sm:px-10">
+          <AdsterraNativeBanner />
+        </div>
         <Analytics />
       </body>
     </html>
