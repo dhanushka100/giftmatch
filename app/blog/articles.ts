@@ -1,6 +1,6 @@
 type Article = {
   slug: string;
-  category: "Holiday gifts" | "DIY gifts" | "Birthday gifts" | "Gift wrapping";
+  category: "Holiday gifts" | "DIY gifts" | "Birthday gifts" | "Gift wrapping" | "Housewarming gifts";
   title: string;
   description: string;
   intro?: string;
@@ -136,6 +136,66 @@ export const christmasArticles: readonly Article[] = [
 ];
 
 export const articles: readonly Article[] = [
+  {
+    slug: "housewarming-gifts-under-50",
+    category: "Housewarming gifts",
+    title: "15 Practical Housewarming Gifts Under $50 for New Homeowners",
+    description: "Find 15 useful housewarming gift ideas under $50, from compact kitchen upgrades to renter-friendly picks and small gifts under $25.",
+    intro: "The first week in a new place has a way of revealing what’s missing. There’s nowhere to put the keys, the dish rack takes up half the counter, and the scissors are still in a box. Pick a gift for one of those small problems. If you know nothing about the kitchen or décor, start with the glass storage containers or the grocery tote below.",
+    sections: [
+      {
+        heading: "First-apartment essentials",
+        body: "Choose something they can unpack and use before the last moving box is gone. Keep it compact enough to take along on the next move.",
+        items: [
+          "1. Small tool kit. A tape measure, a hammer and a screwdriver with interchangeable bits cover the first round of furniture assembly. Skip bulky kits full of specialty pieces.",
+          "2. Washable doormat. Choose a low-profile indoor mat if you haven’t seen the entryway. A thick mat can catch on a door that opens inward.",
+          "3. Rechargeable flashlight. Pick one with an easy-to-find switch and include the charging cable. Suggest a spot by the door so it doesn’t disappear into a kitchen drawer.",
+          "4. Key tray. A palm-sized shallow tray gives keys and earbuds a place to land. Add felt underneath if the entry table is wood.",
+        ],
+      },
+      {
+        heading: "Practical kitchen upgrades",
+        body: "A small upgrade they’ll use every week is a better bet than an appliance they need to find room for.",
+        items: [
+          "5. Nesting glass food containers. Look for two or three sizes with lids that seal and stack. A shallow one is useful for packing leftovers without taking up the whole fridge shelf.",
+          "6. Compact cutting board. Choose one that fits in their sink and has enough room for an onion and a pile of chopped vegetables. Grippy feet help keep it from sliding.",
+          "7. Stackable measuring spoons. Narrow spoons fit into spice jars. Look for markings that are easy to read and a ring that opens so they don’t have to wash the whole set.",
+          "8. Rimmed sheet pan. A quarter-sheet pan fits many small ovens and is handy for reheating a couple of slices of pizza. Check the exterior dimensions if they use a toaster oven.",
+        ],
+      },
+      {
+        heading: "Gifts for small apartments and tight counters",
+        body: "Go for things that fold flat or take advantage of space they already have. If the gift needs to fit a cabinet, get the measurements first.",
+        items: [
+          "9. Roll-up dish drying rack. It frees the counter after the dishes are put away. Measure the sink opening and check that the rack can rest securely on both edges.",
+          "10. Cabinet shelf riser. An insert makes room for mugs above a stack of saucers. Leave enough height to lift pieces out without taking the shelf apart.",
+          "11. Fold-flat step stool. Useful for the highest cupboard shelf. Look for a clear weight rating, a locking hinge and a size that stores upright beside the fridge.",
+          "12. Over-door hook rack. A handy place for a tote or a robe without using floor space. Check door thickness and clearance, and choose a rack with pads to protect the finish.",
+        ],
+      },
+      {
+        heading: "Easy housewarming gifts under $25",
+        body: "If you’re visiting on moving day, pick something small enough to carry in one hand. These ideas can fit a $25 budget if you keep the extras simple.",
+        items: [
+          "13. Two cotton dish towels. Choose a washable pair in a color they already have in their kitchen. Wrap them around a handwritten recipe if you want to add something personal.",
+          "14. Foldable grocery tote. One that folds into its own pocket is easy to keep by the front door. A flat base helps when carrying a few jars or a carton of eggs.",
+          "15. A first-dinner pantry bundle. Bring pasta, a sauce they like and a recipe for using both. Keep ingredient labels visible and check dietary needs before you shop.",
+        ],
+      },
+      {
+        heading: "Before you buy: fit, budget and delivery",
+        body: [
+          "These are shopping ideas, not fixed-price listings or hands-on product reviews. If $50 is your total limit, leave room for tax, shipping and wrapping. Check local pickup if you’re visiting this week.",
+          "For renters, skip anything that requires drilling unless you know they can install it. For a couple, choose something they can both use rather than guessing whose decorating taste to follow. When in doubt, include a gift receipt.",
+        ],
+      },
+    ],
+    related: [
+      { href: "/gifts-under-25", label: "Browse more gift ideas under $25" },
+      { href: "/blog/diy-gift-basket-ideas", label: "Put together a small housewarming basket" },
+      { href: "/blog/easy-gift-wrapping-ideas", label: "Wrap practical gifts without buying extra supplies" },
+    ],
+  },
 {
   "slug": "secret-santa-gifts-for-coworkers",
   "category": "Holiday gifts",
