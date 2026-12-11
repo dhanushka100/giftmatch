@@ -7,6 +7,7 @@ const covers = {
   "DIY gifts": { background: "bg-[#f4e1c7]", emoji: "🧺" },
   "Birthday gifts": { background: "bg-[#e3ead9]", emoji: "🎂" },
   "Gift wrapping": { background: "bg-[#e9e0f4]", emoji: "🎁" },
+  "Housewarming gifts": { background: "bg-[#e6e5d7]", emoji: "🏠" },
 };
 
 export const metadata: Metadata = {
