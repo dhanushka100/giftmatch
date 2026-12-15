@@ -9,6 +9,7 @@ import { GiftShare } from "./_components/gift-share";
 import { ResetPasswordForm } from "./_components/reset-password-form";
 import { articles } from "./blog/articles";
 import { giftImageUrl, giftPath, httpsUrl } from "@/lib/gifts";
+import { giftEditorialNote, isUnverifiedCatalogEntry } from "@/lib/gift-editorial";
 import { supabase } from "@/lib/supabase";
 
 type Gift = {
@@ -210,6 +211,7 @@ export default function Home() {
 
       if (request.signal.aborted) return;
       const availableGifts = (data ?? []).flatMap((gift) => {
+        if (isUnverifiedCatalogEntry(String(gift.id), gift.name)) return [];
         const price = typeof gift.price === "string" && gift.price.trim()
           ? Number(gift.price)
           : gift.price;
@@ -218,6 +220,7 @@ export default function Home() {
               ...gift,
               name: gift.name?.trim() || "Gift idea",
               image_url: giftImageUrl(gift.image_url),
+              description: giftEditorialNote(String(gift.id), gift.name) ?? gift.description,
               price,
             }]
           : [];
