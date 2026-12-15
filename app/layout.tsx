@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SiteAdsterraBanner } from "./_components/site-adsterra-banner";
 
 export const metadata: Metadata = {
@@ -67,6 +68,7 @@ export default function RootLayout({
         {children}
         <SiteAdsterraBanner />
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

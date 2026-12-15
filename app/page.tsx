@@ -658,46 +658,46 @@ export default function Home() {
 
   if (!user || checkingSession) {
     return (
-      <main className="relative min-h-screen overflow-hidden bg-[#0d0a14] text-slate-100">
+      <main className="relative min-h-screen overflow-hidden bg-[#fcf8f2] text-[#292d28]">
         {/* decorative background */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(236,72,153,.18),transparent_35%),radial-gradient(circle_at_85%_25%,rgba(124,58,237,.22),transparent_35%),radial-gradient(circle_at_50%_90%,rgba(249,115,22,.12),transparent_40%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_15%,#e9eddf,transparent_38%),radial-gradient(circle_at_90%_10%,#f7e3d7,transparent_35%)]" />
 
-        <header className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 border-b border-purple-900/60 px-5 py-5">
-          <Link href="/" className="text-xl font-black text-white">🎁 Gift<span className="text-pink-400">ly</span></Link>
-          <nav aria-label="Public resources" className="flex flex-wrap items-center justify-end gap-3 text-sm font-semibold text-purple-200">
+        <header className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 border-b border-[#dedbd2] px-5 py-5">
+          <Link href="/" className="text-2xl font-bold text-[#224b40]">🎁 Gift<span className="text-[#8c4053]">ly</span></Link>
+          <nav aria-label="Public resources" className="flex flex-wrap items-center justify-end gap-3 text-sm font-semibold text-[#49544a]">
             <a href="#public-resources" className="underline underline-offset-4">Gift guides &amp; tools</a>
-            <Link href="/blog" className="underline underline-offset-4">Journal</Link>
+            <Link href="/blog" className="rounded-full border border-[#224b40]/30 px-3 py-2 hover:bg-white">Journal</Link>
           </nav>
         </header>
         <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-center gap-7 px-5 py-8 lg:flex-row lg:items-stretch lg:gap-16 lg:py-14">
           {/* Left: brand panel */}
           <div className="flex max-w-md flex-1 flex-col justify-center text-center lg:text-left">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-purple-600 text-3xl shadow-xl lg:mx-0">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#224b40] text-3xl shadow-xl lg:mx-0">
               🎁
             </div>
 
-            <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight md:text-5xl">
-              Gift<span className="text-pink-500">ly</span> – Gift Finder & Personalized Gift Ideas
+            <h1 className="mt-5 font-serif text-4xl font-normal leading-[1.08] tracking-tight text-[#224b40] md:text-6xl">
+              Find a gift that feels like <span className="italic text-[#8c4053]">them.</span>
             </h1>
 
-            <p className="mt-3 text-base leading-7 text-purple-200 md:text-lg">
-              Browse gift ideas by occasion and budget, or use the Gift Finder
+            <p className="mt-3 text-base leading-7 text-[#49544a] md:text-lg">
+              Browse thoughtful gift ideas by occasion and budget, or use the Gift Finder
               to narrow down your choices by age and interests.
             </p>
 
-            <p className="mt-4 text-sm leading-6 text-purple-300">Create an account, sign in, or continue as a guest to open your Giftly dashboard.</p>
-            <div className="mt-8 hidden flex-col gap-3 text-sm font-bold text-purple-300 lg:flex">
-              <span>✓ Personalized gift matches</span>
-              <span>✓ Free public gift guides</span>
-              <span>✓ Browse by occasion and budget</span>
+            <p className="mt-4 text-sm leading-6 text-[#596258]">Giftly is your free gift finder. Create an account, sign in, or continue as a guest to open your Giftly dashboard.</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-2 text-xs font-semibold text-[#224b40] lg:justify-start">
+              <span className="rounded-full border border-[#d8dfd4] bg-white/80 px-3 py-2">✓ Personalized gift matches</span>
+              <span className="rounded-full border border-[#d8dfd4] bg-white/80 px-3 py-2">✓ Free public gift guides</span>
+              <span className="rounded-full border border-[#d8dfd4] bg-white/80 px-3 py-2">✓ Browse by occasion and budget</span>
             </div>
           </div>
 
           {/* Right: auth card */}
           <div id="gift-finder-access" className="w-full max-w-md flex-1 scroll-mt-6">
-            <div className="rounded-3xl border border-purple-900/50 bg-[#15101d]/90 p-7 shadow-2xl backdrop-blur md:p-9">
+            <div className="rounded-3xl border border-[#dedbd2] bg-white p-7 shadow-[0_18px_60px_-32px_#50605055] md:p-9">
               <div className="text-center">
-                <h2 className="text-2xl font-black text-white md:text-3xl">
+                <h2 className="text-2xl font-bold text-[#292d28] md:text-3xl">
                   {authMode === "signup"
                     ? "Create your account"
                     : authMode === "forgot"
@@ -705,7 +705,7 @@ export default function Home() {
                     : "Welcome back"}
                 </h2>
 
-                <p className="mt-2 text-sm text-purple-300">
+                <p className="mt-2 text-sm text-[#596258]">
                   {authMode === "forgot"
                     ? "Enter your email and we'll send you a reset link."
                     : referralRequired
@@ -723,27 +723,27 @@ export default function Home() {
                 else void handleAuth();
               }}>
                 <label className="block">
-                  <span className="mb-1 block text-sm text-purple-200">Email address</span>
+                  <span className="mb-1 block text-sm text-[#49544a]">Email address</span>
                   <input
                     type="email"
                     autoComplete="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-purple-900/60 bg-[#0f0b17] px-4 py-3 text-white outline-none focus:border-pink-500"
+                    className="w-full rounded-xl border border-[#dedbd2] bg-[#faf9f5] px-4 py-3 text-[#292d28] outline-none focus:border-[#224b40] focus:ring-2 focus:ring-[#224b40]/20"
                   />
                 </label>
 
                 {authMode !== "forgot" && (
                   <label className="block">
-                    <span className="mb-1 block text-sm text-purple-200">Password</span>
+                    <span className="mb-1 block text-sm text-[#49544a]">Password</span>
                     <input
                       type="password"
                       autoComplete={authMode === "signup" ? "new-password" : "current-password"}
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full rounded-xl border border-purple-900/60 bg-[#0f0b17] px-4 py-3 text-white outline-none focus:border-pink-500"
+                      className="w-full rounded-xl border border-[#dedbd2] bg-[#faf9f5] px-4 py-3 text-[#292d28] outline-none focus:border-[#224b40] focus:ring-2 focus:ring-[#224b40]/20"
                     />
                   </label>
                 )}
@@ -756,7 +756,7 @@ export default function Home() {
                         setAuthMode("forgot");
                         setAuthMessage("");
                       }}
-                      className="text-sm font-bold text-pink-400 hover:text-pink-300"
+                      className="text-sm font-bold text-[#8c4053] hover:text-[#643040]"
                     >
                       Forgot password?
                     </button>
@@ -765,7 +765,7 @@ export default function Home() {
 
                 {/* Consent is required for signup and Google sign-in, which may create a new account. */}
                 {authMode !== "forgot" && (
-                  <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-purple-900/60 bg-[#0f0b17] p-4 text-sm leading-5 text-purple-200">
+                  <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#dedbd2] bg-[#faf9f5] p-4 text-sm leading-5 text-[#49544a]">
                     <input
                       type="checkbox"
                       checked={termsAccepted}
@@ -778,7 +778,7 @@ export default function Home() {
                         href="/terms"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-bold text-pink-400 underline hover:text-pink-300"
+                        className="font-bold text-[#8c4053] underline hover:text-[#643040]"
                       >
                         Terms of Service
                       </a>{" "}
@@ -787,17 +787,17 @@ export default function Home() {
                         href="/privacy"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-bold text-pink-400 underline hover:text-pink-300"
+                        className="font-bold text-[#8c4053] underline hover:text-[#643040]"
                       >
                         Privacy Policy
                       </a>
-                      .{authMode === "login" && <span className="block mt-1 text-xs text-purple-300">Required for Google sign-in only.</span>}
+                      .{authMode === "login" && <span className="block mt-1 text-xs text-[#596258]">Required for Google sign-in only.</span>}
                     </span>
                   </label>
                 )}
 
                 {authMessage && (
-                  <div role="status" className="rounded-xl bg-purple-950/50 p-3 text-sm text-purple-200">
+                  <div role="status" className="rounded-xl bg-[#e7ede6] p-3 text-sm text-[#49544a]">
                     {authMessage}
                   </div>
                 )}
@@ -809,7 +809,7 @@ export default function Home() {
                     guestLoading || googleLoading ||
                     (authMode === "signup" && !termsAccepted)
                   }
-                  className="w-full rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 py-4 font-black text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+                  className="w-full rounded-xl bg-[#224b40] hover:bg-[#173a30] py-4 font-black text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
                 >
                   {authLoading
                     ? "Please wait..."
@@ -824,11 +824,11 @@ export default function Home() {
                 {authMode !== "forgot" && (
                   <>
                     <div className="flex items-center gap-3 py-1">
-                      <div className="h-px flex-1 bg-purple-900/50" />
-                      <span className="text-xs font-bold text-purple-400">
+                      <div className="h-px flex-1 bg-[#dedbd2]" />
+                      <span className="text-xs font-bold text-[#596258]">
                         OR
                       </span>
-                      <div className="h-px flex-1 bg-purple-900/50" />
+                      <div className="h-px flex-1 bg-[#dedbd2]" />
                     </div>
 
                     <button
@@ -845,7 +845,7 @@ export default function Home() {
                       type="button"
                       onClick={handleGuestLogin}
                       disabled={checkingSession || authLoading || guestLoading || googleLoading}
-                      className="w-full rounded-xl border-2 border-purple-800 bg-transparent py-4 font-black text-purple-200 transition hover:border-pink-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                      className="w-full rounded-xl border-2 border-[#224b40] bg-transparent py-4 font-black text-[#49544a] transition hover:bg-[#e7ede6] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {guestLoading ? "Please wait..." : "👤 Continue as Guest"}
                     </button>
@@ -853,7 +853,7 @@ export default function Home() {
                 )}
               </form>
 
-              <div className="mt-6 text-center text-sm text-purple-300">
+              <div className="mt-6 text-center text-sm text-[#596258]">
                 {authMode === "signup" ? (
                   <>
                     Already have an account?{" "}
@@ -862,7 +862,7 @@ export default function Home() {
                         setAuthMode("login");
                         setAuthMessage("");
                       }}
-                      className="font-black text-pink-400"
+                      className="font-black text-[#8c4053]"
                     >
                       Login
                     </button>
@@ -875,7 +875,7 @@ export default function Home() {
                         setAuthMode("login");
                         setAuthMessage("");
                       }}
-                      className="font-black text-pink-400"
+                      className="font-black text-[#8c4053]"
                     >
                       Back to login
                     </button>
@@ -888,7 +888,7 @@ export default function Home() {
                         setAuthMode("signup");
                         setAuthMessage("");
                       }}
-                      className="font-black text-pink-400"
+                      className="font-black text-[#8c4053]"
                     >
                       Sign up
                     </button>
@@ -898,20 +898,20 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <footer id="public-resources" className="relative mx-auto max-w-6xl scroll-mt-6 border-t border-purple-900/60 px-5 py-8 text-purple-100">
-          <h2 className="text-xl font-bold text-white">Free gift guides and tools</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-purple-200">You can read these public resources without an account. Start with your budget after wrapping, tax and delivery: a $25 total with $5 in extra costs leaves $20 for the gift. Choose around a hobby, an everyday need or a shared memory.</p>
-          <nav aria-label="Gift guides and tools" className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold underline underline-offset-4">
-            {guideLinks.map(guide => <Link key={guide.href} href={guide.href}>{guide.title}</Link>)}
+        <footer id="public-resources" className="relative mx-auto max-w-6xl scroll-mt-6 border-t border-[#dedbd2] px-5 py-10 text-[#292d28]">
+          <h2 className="text-xl font-bold text-[#292d28]">Free gift guides and tools</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-[#49544a]">You can read these public resources without an account. Start with your budget after wrapping, tax and delivery: a $25 total with $5 in extra costs leaves $20 for the gift. Choose around a hobby, an everyday need or a shared memory.</p>
+          <nav aria-label="Gift guides and tools" className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {guideLinks.map(guide => <Link key={guide.href} href={guide.href} className="group rounded-2xl border border-[#dedbd2] bg-white p-4 transition hover:border-[#224b40] focus-visible:outline-2 focus-visible:outline-[#224b40]"><span aria-hidden="true" className="text-2xl">{guide.emoji}</span><span className="mt-2 block font-bold text-[#224b40] group-hover:underline">{guide.title}</span><span className="mt-1 block text-xs leading-5 text-[#596258]">{guide.description}</span></Link>)}
           </nav>
           <section aria-label="Public gift articles" className="mt-6">
-            <h3 className="font-bold text-white">Read our gift guides</h3>
+            <h3 className="font-bold text-[#292d28]">Read our gift guides</h3>
             <ul className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
-              {articles.map(article => <li key={article.slug}><Link className="underline underline-offset-4" href={"/blog/" + article.slug}>{article.title}</Link></li>)}
+              {articles.map(article => <li key={article.slug}><Link className="block rounded-xl border border-[#dedbd2] bg-white p-3 font-medium text-[#224b40] hover:underline" href={"/blog/" + article.slug}>{article.title}</Link></li>)}
             </ul>
           </section>
-          <p className="mt-5 max-w-3xl text-sm leading-6 text-purple-300">Some product links are affiliate links. Giftly may earn a commission on qualifying purchases. Check the retailer for prices and availability.</p>
-          <nav aria-label="About and legal" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-purple-300 underline"><Link href="/about">About Giftly</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link></nav>
+          <p className="mt-5 max-w-3xl text-sm leading-6 text-[#596258]">Some product links are affiliate links. Giftly may earn a commission on qualifying purchases. Check the retailer for prices and availability.</p>
+          <nav aria-label="About and legal" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#596258] underline"><Link href="/about">About Giftly</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link></nav>
         </footer>
       </main>
     );

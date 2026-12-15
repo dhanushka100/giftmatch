@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Best Gifts for Her 2026 | Giftly",
+    absolute: "Thoughtful Gifts for Her | Giftly",
   },
   description:
     "Discover thoughtful and affordable gifts for women, girlfriends, wives, moms and friends. Explore personalized gifts, beauty, fashion and more.",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     canonical: "https://www.giftly.site/gifts-for-her",
   },
   openGraph: {
-    title: "Best Gifts for Her 2026 | Giftly",
+    title: "Thoughtful Gifts for Her | Giftly",
     description:
       "Discover thoughtful gift ideas for her for every occasion and budget.",
     url: "https://www.giftly.site/gifts-for-her",
@@ -80,7 +80,7 @@ export default function GiftsForHer() {
 
   const faqs = [
     [
-      "What are the best gifts for women in 2026?",
+      "What are thoughtful gifts for women?",
       "Personalized jewelry, hobby kits, useful accessories and memorable experiences are thoughtful options.",
     ],
     [
@@ -113,11 +113,11 @@ export default function GiftsForHer() {
         <div className="mb-6 text-7xl">👩🎁</div>
 
         <p className="mb-4 font-bold text-pink-400">
-          GIFT GUIDE FOR WOMEN 2026
+          GIFT GUIDE FOR WOMEN
         </p>
 
         <h1 className="text-4xl font-black md:text-6xl">
-          Best Gifts for Her 2026
+          Thoughtful Gifts for Her
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg text-purple-200">

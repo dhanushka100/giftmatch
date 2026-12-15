@@ -7,7 +7,7 @@ export function SiteAdsterraBanner() {
   const pathname = usePathname();
 
   // The homepage has an inline slot. Recovery handles credentials and tokens.
-  if (!pathname || pathname === "/" || pathname === "/reset-password") return null;
+  if (!pathname || ["/", "/reset-password", "/privacy", "/terms", "/contact", "/about"].includes(pathname)) return null;
 
   return (
     <div className="bg-white px-5">
