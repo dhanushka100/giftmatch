@@ -179,11 +179,22 @@ export default function GiftsUnder25() {
 
         <ul className="mt-6 list-disc space-y-3 pl-6 text-purple-200">
           <li>Set a maximum budget of $25.</li>
-          <li>Include shipping costs in your budget.</li>
+          <li>Include shipping costs, estimated tax and wrapping in your budget.</li>
           <li>Choose something useful or meaningful.</li>
           <li>Compare prices before purchasing.</li>
           <li>Add a handwritten message.</li>
         </ul>
+        <div className="mt-8 rounded-2xl border border-purple-800 bg-[#1b1228] p-6">
+          <h3 className="text-xl font-bold">Which type of gift makes the most sense?</h3>
+          <div className="mt-4 space-y-4 leading-7 text-purple-200">
+            <p><strong className="text-white">Consumables:</strong> Best when you know a favorite flavor or brand and want to avoid adding clutter. Check dietary restrictions and expiry dates.</p>
+            <p><strong className="text-white">Hobby supplies:</strong> Best when you know what tools or materials they already use. Confirm compatibility rather than buying an unfamiliar accessory.</p>
+            <p><strong className="text-white">Secondhand finds:</strong> Useful when the recipient appreciates vintage objects or books. Inspect condition, missing parts and return options first.</p>
+            <p><strong className="text-white">Experiences or vouchers:</strong> Useful when you cannot deliver a physical gift. Check redemption limits, locations and any extra cost the recipient would need to pay.</p>
+          </div>
+          <p className="mt-5 text-purple-200">Example: with a $25 cap, $3 for wrapping and $4 for estimated shipping and tax, the gift itself can cost at most $18. Adjust the estimates for your own situation.</p>
+          <Link href="/gift-budget-planner" className="mt-4 inline-block font-bold underline">Calculate your actual gift allowance</Link>
+        </div>
       </section>
 
       <section className="mx-auto max-w-5xl px-6 py-12">
