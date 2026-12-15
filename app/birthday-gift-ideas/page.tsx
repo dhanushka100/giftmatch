@@ -135,7 +135,7 @@ export default function BirthdayGiftIdeas() {
           ))}
         </div>
         <div className="mt-6 flex flex-wrap gap-5 text-purple-200 underline">
-          <Link href="/gifts-under-25">Gifts under $25</Link><Link href="/gifts-for-him">Gifts for him</Link><Link href="/gifts-for-her">Gifts for her</Link><Link href="/gift-budget-planner">Gift budget planner</Link>
+          <Link href="/gifts-under-25">Gifts under $25</Link><Link href="/gifts-for-him">Gifts for him</Link><Link href="/gifts-for-her">Gifts for her</Link><Link href="/gift-budget-planner">Gift budget planner</Link><Link href="/birthday-reminder">Birthday reminder</Link>
         </div>
       </section>
       <section className="mx-auto max-w-5xl px-6 py-12">

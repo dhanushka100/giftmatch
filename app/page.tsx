@@ -112,6 +112,7 @@ const referralRewards = [
 ];
 
 const guideLinks = [
+  { href: "/birthday-reminder", title: "Birthday reminder", description: "Create a calendar reminder to plan a gift in advance.", emoji: "📅" },
   { href: "/gifts", title: "Browse gifts", description: "Explore curated product ideas and save favorites without an account.", emoji: "🛍️" },
   { href: "/christmas-gift-ideas", title: "Christmas gifts", description: "Holiday ideas for family, friends and gift exchanges.", emoji: "🎄" },
   { href: "/birthday-gift-ideas", title: "Birthday gifts", description: "Personal presents for every kind of celebration.", emoji: "🎂" },
