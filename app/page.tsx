@@ -197,6 +197,7 @@ export default function Home() {
   const [password, setPassword] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
   const [guestLoading, setGuestLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [authMessage, setAuthMessage] = useState("");
   const [referralRequired, setReferralRequired] = useState(false);
 
@@ -288,6 +289,17 @@ export default function Home() {
 
   useEffect(() => {
     const storageKey = "giftmatch_pending_referral";
+    // OAuth errors may be returned in the query string or hash.
+    // Do not display raw provider errors or alter successful auth tokens.
+    const callbackQuery = new URLSearchParams(window.location.search);
+    const callbackHash = new URLSearchParams(window.location.hash.slice(1));
+    if (window.sessionStorage.getItem("giftly_google_signin") === "1") {
+      window.sessionStorage.removeItem("giftly_google_signin");
+      if (callbackQuery.has("error") || callbackHash.has("error") ||
+          callbackQuery.has("error_code") || callbackHash.has("error_code")) {
+        setAuthMessage("Google sign-in could not be completed. Please try again or use your email.");
+      }
+    }
     const ref = new URLSearchParams(window.location.search).get("ref");
     const referralCode = ref?.trim().toUpperCase();
     if (referralCode) {
@@ -534,6 +546,38 @@ export default function Home() {
     setAuthLoading(false);
   }
 
+  async function handleGoogleLogin() {
+    if (checkingSession || authLoading || guestLoading || googleLoading) return;
+    if (!termsAccepted) {
+      setAuthMessage("Please accept the Terms of Service and Privacy Policy to continue with Google.");
+      return;
+    }
+    setGoogleLoading(true);
+    setAuthMessage("");
+    try {
+      window.sessionStorage.setItem("giftly_google_signin", "1");
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: window.location.origin + "/",
+          queryParams: { prompt: "select_account" },
+          skipBrowserRedirect: true,
+        },
+      });
+      if (error || !data.url) {
+        window.sessionStorage.removeItem("giftly_google_signin");
+        setAuthMessage("Google sign-in is unavailable right now. Please use your email or continue as a guest.");
+        return;
+      }
+      window.location.assign(data.url);
+    } catch {
+      window.sessionStorage.removeItem("giftly_google_signin");
+      setAuthMessage("Google sign-in could not be started. Please try again or use your email.");
+    } finally {
+      setGoogleLoading(false);
+    }
+  }
+
   // Continue without creating an account — signs the visitor in with a
   // temporary, anonymous Supabase session (Authentication → Providers →
   // Anonymous Sign-Ins must be enabled in the Supabase dashboard).
@@ -674,7 +718,7 @@ export default function Home() {
 
               <form className="mt-7 space-y-4" onSubmit={(event) => {
                 event.preventDefault();
-                if (checkingSession || authLoading || guestLoading) return;
+                if (checkingSession || authLoading || guestLoading || googleLoading) return;
                 if (authMode === "forgot") void handleForgotPassword();
                 else void handleAuth();
               }}>
@@ -719,8 +763,8 @@ export default function Home() {
                   </div>
                 )}
 
-                {/* Privacy Policy & Terms acceptance — required for signup */}
-                {authMode === "signup" && (
+                {/* Consent is required for signup and Google sign-in, which may create a new account. */}
+                {authMode !== "forgot" && (
                   <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-purple-900/60 bg-[#0f0b17] p-4 text-sm leading-5 text-purple-200">
                     <input
                       type="checkbox"
@@ -747,7 +791,7 @@ export default function Home() {
                       >
                         Privacy Policy
                       </a>
-                      .
+                      .{authMode === "login" && <span className="block mt-1 text-xs text-purple-300">Required for Google sign-in only.</span>}
                     </span>
                   </label>
                 )}
@@ -762,7 +806,7 @@ export default function Home() {
                   type="submit"
                   disabled={
                     checkingSession || authLoading ||
-                    guestLoading ||
+                    guestLoading || googleLoading ||
                     (authMode === "signup" && !termsAccepted)
                   }
                   className="w-full rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 py-4 font-black text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
@@ -789,8 +833,18 @@ export default function Home() {
 
                     <button
                       type="button"
+                      onClick={handleGoogleLogin}
+                      disabled={checkingSession || authLoading || guestLoading || googleLoading || !termsAccepted}
+                      className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#dadce0] bg-white px-4 py-3.5 font-semibold text-[#3c4043] transition hover:bg-[#f8f9fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 48 48"><path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.65-.34-3.91H24v7.41h11.01a9.41 9.41 0 0 1-4.08 6.18v5.14h6.61c3.86-3.55 6.07-8.78 6.07-14.82Z"/><path fill="#34A853" d="M24 44c5.51 0 10.13-1.83 13.51-4.72l-6.61-5.14c-1.83 1.23-4.17 1.96-6.9 1.96-5.32 0-9.83-3.59-11.44-8.42H5.75v5.3A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.56 27.68a12.03 12.03 0 0 1 0-7.36v-5.3H5.75a20 20 0 0 0 0 17.96l6.81-5.3Z"/><path fill="#EA4335" d="M24 11.9c3.01 0 5.7 1.03 7.83 3.07l5.87-5.87C34.12 5.77 29.5 4 24 4A20 20 0 0 0 5.75 15.02l6.81 5.3C14.17 15.49 18.68 11.9 24 11.9Z"/></svg>
+                      {googleLoading ? "Connecting to Google..." : "Continue with Google"}
+                    </button>
+
+                    <button
+                      type="button"
                       onClick={handleGuestLogin}
-                      disabled={checkingSession || authLoading || guestLoading}
+                      disabled={checkingSession || authLoading || guestLoading || googleLoading}
                       className="w-full rounded-xl border-2 border-purple-800 bg-transparent py-4 font-black text-purple-200 transition hover:border-pink-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {guestLoading ? "Please wait..." : "👤 Continue as Guest"}

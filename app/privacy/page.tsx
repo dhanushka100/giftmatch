@@ -31,6 +31,14 @@ export default function PrivacyPage() {
           signing in.
         </p>
         <p>
+          If you choose Google sign-in, Google and Supabase process the basic
+          account information needed to authenticate you, such as your email
+          address, account identifier, name and profile information provided by
+          Google. Giftly does not receive your Google password or request access
+          to Gmail or Google Drive. See{" "}
+          <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.
+        </p>
+        <p>
           Giftly uses the gift preferences you select, such as the recipient’s
           age range, interests, occasion and budget, to help find and rank gift
           suggestions.
