@@ -272,7 +272,648 @@ export const birthdayArticles: readonly Article[] = [
   }
 ];
 
+const additionalBirthdayArticles: readonly Article[] = [
+  {
+    "slug": "birthday-gifts-for-mom",
+    "category": "Birthday gifts",
+    "title": "Birthday Gifts for Mom That Fit Her Everyday Life",
+    "description": "Choose a birthday gift for Mom around her interests, the space she has and the time you can share.",
+    "intro": "Start with a detail from an ordinary conversation: something she wants to learn, a place she wants to visit, or a small inconvenience she mentions. Do not assume she wants another kitchen appliance simply because she cooks.",
+    "sections": [
+      {
+        "heading": "Make time the gift",
+        "body": "Offer to arrange a visit to a local garden, museum or café she has mentioned. Suggest two dates, check accessibility and transport, and cover tickets if they fit your budget. A handwritten invitation makes the plan concrete without committing her to a date she cannot manage."
+      },
+      {
+        "heading": "Choose a useful upgrade",
+        "body": "If she reads at night, a lightweight book light may help; check whether she uses a paper book or e-reader. For gardening, choose tools sized to the plants and space she actually has. A compact kneeling cushion is a better fit for an outdoor garden than a balcony full of pots."
+      },
+      {
+        "heading": "Give a memory without creating a chore",
+        "body": "Select a few family photos, print them and put them in a small album with captions. Ask before uploading photos to a cloud-connected frame. If you choose a frame, check the dimensions of the shelf and offer to set it up during a visit."
+      },
+      {
+        "heading": "Keep the whole gift within budget",
+        "body": "If the budget is $30, reserve part for delivery or a card. A favorite bakery treat and a call can be meaningful when you live far apart. Confirm dietary needs and local delivery hours, and avoid sending a large perishable parcel without checking availability."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Browse birthday gift ideas"
+      },
+      {
+        "href": "/gifts",
+        "label": "Explore curated gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts under $25"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      }
+    ]
+  },
+  {
+    "slug": "birthday-gifts-for-dad-who-wants-nothing",
+    "category": "Birthday gifts",
+    "title": "Birthday Gifts for Dad Who Says He Wants Nothing",
+    "description": "Respect Dad’s request while finding a low-clutter gesture, a shared experience or a genuinely useful gift.",
+    "intro": "When Dad says he wants nothing, ask whether he prefers no gifts at all or simply does not want you to spend much. Respect a clear no. You can still wish him a happy birthday without presenting something he has to store.",
+    "sections": [
+      {
+        "heading": "Offer a specific shared activity",
+        "body": "For a dad who likes watching games, plan to watch one together and bring his favorite snack if he wants it. For someone who prefers a quiet walk, pick a route suitable for his ability and check the weather. Keep the invitation flexible rather than buying nonrefundable tickets first."
+      },
+      {
+        "heading": "Replace something only when it is welcome",
+        "body": "A worn wallet, tape measure or travel mug can suggest a practical gift, but ask about the exact features he likes. A wallet with a different pocket layout can be less useful than the old one. For tools, confirm compatibility with his existing equipment."
+      },
+      {
+        "heading": "Consider consumables and small favors",
+        "body": "A small bag of coffee in his usual roast or a home-cooked meal may suit someone who dislikes clutter. Offer to scan family photographs or help with a task he has requested; do not take over a project he enjoys doing himself."
+      },
+      {
+        "heading": "If he really means no gifts",
+        "body": "Write a short note naming a memory or skill you appreciate. Avoid framing a favor as an obligation or surprising him with a group event he did not want. The point is to celebrate in a way he is comfortable with, not to meet a spending target."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Browse birthday gift ideas"
+      },
+      {
+        "href": "/gifts",
+        "label": "Explore curated gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts under $25"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      }
+    ]
+  },
+  {
+    "slug": "birthday-gifts-for-girlfriend",
+    "category": "Birthday gifts",
+    "title": "Birthday Gift Ideas for Your Girlfriend, From Small Surprises to Experiences",
+    "description": "Find birthday gifts for a girlfriend based on her interests, your shared memories and a comfortable budget.",
+    "intro": "The best starting point is a preference she has actually expressed. Think about a book she wants, a hobby she makes time for, or an outing you have discussed, rather than treating flowers or jewelry as compulsory.",
+    "sections": [
+      {
+        "heading": "Use a shared memory",
+        "body": "Choose a photo from a day you both remember and write a caption about what made it special. A small print and a frame can work when you do not know her jewelry size. If she prefers digital photos, make a private album and ask before posting anything publicly."
+      },
+      {
+        "heading": "Support a hobby she chose",
+        "body": "For a painter, check the medium and brands she already uses. A drawing class can be a good option if she has wanted to try one; verify skill level, materials and date flexibility. Avoid turning an interest into a project she feels pressured to finish."
+      },
+      {
+        "heading": "Plan an experience with room for choice",
+        "body": "Suggest a bookstore afternoon, picnic or restaurant visit based on her preferences. Check food restrictions, travel time and opening hours. If the experience is a surprise, leave enough flexibility for her schedule."
+      },
+      {
+        "heading": "Avoid guessing sizes and tastes",
+        "body": "For jewelry, compare the metal color and chain length she already wears, and check return terms before personalization. For perfume or clothing, use a stated preference or shop together. Decide a budget that suits your finances; the cost is not a measure of the relationship."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Browse birthday gift ideas"
+      },
+      {
+        "href": "/gifts",
+        "label": "Explore curated gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts under $25"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      }
+    ]
+  },
+  {
+    "slug": "birthday-gifts-for-boyfriend",
+    "category": "Birthday gifts",
+    "title": "Birthday Gift Ideas for Your Boyfriend Based on What He Enjoys",
+    "description": "Find useful, personal or experience-based birthday gifts for your boyfriend without guessing tech compatibility or size.",
+    "intro": "A good birthday gift does not have to be a gadget. Look at how he spends his free time and whether he would prefer a physical gift, a shared plan or a chance to choose something himself.",
+    "sections": [
+      {
+        "heading": "For the gamer or tech hobbyist",
+        "body": "A mouse pad measured to his desk or a gift card for his actual gaming platform may be easier to choose than a new headset. Check console generation, account region and connector type before buying accessories. Avoid buying a game he already owns."
+      },
+      {
+        "heading": "For a shared experience",
+        "body": "Plan an afternoon cooking a meal together, a visit to a favorite park or tickets to an event he has talked about. Check the date and transport first. For a busy person, an open invitation with two suggested times may be more useful than a fixed booking."
+      },
+      {
+        "heading": "For the practical recipient",
+        "body": "Replace a worn item only after identifying why he likes it. A backpack needs the right laptop dimensions, pocket layout and comfortable straps. A coffee tumbler needs to fit his usual cup holder and be easy to clean."
+      },
+      {
+        "heading": "Make a smaller gift personal",
+        "body": "Put a favorite photo in a frame or write a note describing a specific moment you appreciate. Keep the budget realistic and include delivery and tax. A carefully chosen small item can be more useful than an expensive bundle of things he will not use."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Browse birthday gift ideas"
+      },
+      {
+        "href": "/gifts",
+        "label": "Explore curated gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts under $25"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      }
+    ]
+  },
+  {
+    "slug": "birthday-gifts-for-best-friend",
+    "category": "Birthday gifts",
+    "title": "Birthday Gifts for Your Best Friend on a Realistic Budget",
+    "description": "Celebrate a close friend with a meaningful birthday gift, a shared plan or a small package suited to their interests.",
+    "intro": "Think of something your friend would recognize as coming from you: a joke you both understand, a shared tradition or an interest you know well. A close friendship is not a reason to spend beyond your means.",
+    "sections": [
+      {
+        "heading": "Turn a shared memory into a keepsake",
+        "body": "Print one photo from an outing and write a short caption with the date and what you remember. If you have several pictures, choose the best few rather than making a large album that is hard to store. Keep private or embarrassing images out of the gift."
+      },
+      {
+        "heading": "Give a small upgrade to a hobby",
+        "body": "A reader might enjoy a bookmark with a meaningful note, while someone who sketches may appreciate paper suited to their preferred medium. Check what they already have before buying supplies. A gift card to their usual shop is a reasonable choice when you cannot identify the exact item."
+      },
+      {
+        "heading": "Make time for each other",
+        "body": "Offer a coffee date, game night or movie evening and suggest dates. For long-distance friends, arrange a video call with an activity you both enjoy. A specific plan is easier to accept than an open-ended promise."
+      },
+      {
+        "heading": "Budget for the total, not just the item",
+        "body": "With $25 available, allow for a card, delivery or local travel. If postage takes a large share, use local pickup or a digital gift available in their country. Ask whether they prefer a small surprise or choosing together."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Browse birthday gift ideas"
+      },
+      {
+        "href": "/gifts",
+        "label": "Explore curated gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts under $25"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      }
+    ]
+  },
+  {
+    "slug": "birthday-gifts-for-coworkers-under-25",
+    "category": "Birthday gifts",
+    "title": "Office-Friendly Birthday Gifts for Coworkers Under $25",
+    "description": "Choose a modest workplace birthday gift without crossing personal boundaries or exceeding the office budget.",
+    "intro": "Check whether your workplace allows gifts and whether there is an agreed contribution limit. A birthday gesture should not make a coworker feel obligated to reciprocate, especially when there is a reporting relationship.",
+    "sections": [
+      {
+        "heading": "Choose something neutral",
+        "body": "A notebook, comfortable pen or small desk organizer can suit someone you have seen using those items. Measure nothing from their private belongings; choose a compact option that fits a shared desk. Avoid clothing sizes, fragrances and jokes about appearance."
+      },
+      {
+        "heading": "Food gifts need a little care",
+        "body": "If snacks are customary in the office, choose individually labeled items and check known dietary requirements. Do not guess allergies or pressure someone to eat the gift. A voucher for a local café may allow more choice if they use it regularly."
+      },
+      {
+        "heading": "Organize a group gift fairly",
+        "body": "Invite colleagues to contribute voluntarily, with a clearly stated limit. Do not publish who paid or ask someone to explain why they declined. Keep any surplus transparent and use a card everyone can sign if they wish."
+      },
+      {
+        "heading": "Keep the final cost within $25",
+        "body": "Check sales tax and wrapping, and leave a little room if prices differ at checkout. A card signed by colleagues can be enough. If company policy restricts gifts to managers, clients or staff, follow that policy rather than assuming a small gift is exempt."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Browse birthday gift ideas"
+      },
+      {
+        "href": "/gifts",
+        "label": "Explore curated gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts under $25"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      }
+    ]
+  },
+  {
+    "slug": "birthday-gifts-for-long-distance-friends",
+    "category": "Birthday gifts",
+    "title": "Birthday Gifts for Long-Distance Friends That Are Easy to Send",
+    "description": "Find mail-friendly, digital and local birthday gift ideas for a friend who lives far away.",
+    "intro": "A gift that arrives on time and is easy to receive may be better than an elaborate surprise. Confirm the delivery address and country without making the recipient share information they are uncomfortable giving.",
+    "sections": [
+      {
+        "heading": "Keep parcels small and practical",
+        "body": "A printed photo, a lightweight notebook or a card can be easier to mail than a fragile glass item. Use protective packaging and check the carrier’s size, prohibited-items and customs rules. International delivery can be unpredictable; avoid promising an exact arrival date."
+      },
+      {
+        "heading": "Choose digital gifts that work locally",
+        "body": "Check currency, country restrictions and redemption terms for gift cards. A streaming rental or online class may be limited by region. Verify that the recipient wants the service and avoid subscriptions that require them to provide payment details for renewal."
+      },
+      {
+        "heading": "Order from a retailer near them",
+        "body": "A local bookstore or bakery may reduce shipping time. Check the recipient’s schedule, dietary preferences and whether delivery instructions are needed. Do not send a surprise perishable gift if they may be away."
+      },
+      {
+        "heading": "Celebrate together across time zones",
+        "body": "Agree on a time for a call, a shared game or a movie you can both legally access. Include a short birthday message even if the parcel is delayed. Spending more on postage is not necessary if a shared activity fits your friendship better."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Browse birthday gift ideas"
+      },
+      {
+        "href": "/gifts",
+        "label": "Explore curated gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts under $25"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      }
+    ]
+  },
+  {
+    "slug": "birthday-gifts-for-someone-who-has-everything",
+    "category": "Birthday gifts",
+    "title": "Birthday Gifts for Someone Who Has Everything",
+    "description": "Find low-clutter birthday gestures, useful consumables and experiences for a recipient who already owns plenty.",
+    "intro": "When someone has everything they need, ask whether they would prefer no physical gifts. More expensive objects are not necessarily more meaningful, and an unwanted experience can be just as inconvenient as an unwanted item.",
+    "sections": [
+      {
+        "heading": "Pick something that gets used up",
+        "body": "Choose a small quantity of a pantry item they already enjoy, a refill for a hobby they practice or a favorite bakery treat. Confirm allergies, storage needs and whether they want it. A consumable is low-clutter only if it is actually useful to them."
+      },
+      {
+        "heading": "Offer a shared experience",
+        "body": "Suggest an outing they have mentioned, with a flexible date and a clear plan for transport. Check accessibility, ticket rules and any extra fees. Avoid buying a surprise experience that requires them to take time off or spend additional money."
+      },
+      {
+        "heading": "Consider help rather than a purchase",
+        "body": "Offer to help with a task they have requested, such as organizing photographs or assembling a project. Make the scope clear and accept a refusal. Do not assume that your help is needed or that you should handle their private possessions."
+      },
+      {
+        "heading": "Let them choose",
+        "body": "A gift card to a business they already use can be practical, but check redemption terms. If they prefer a donation, ask which cause and whether they want acknowledgment. A sincere note and a birthday call are entirely valid alternatives to buying something."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Browse birthday gift ideas"
+      },
+      {
+        "href": "/gifts",
+        "label": "Explore curated gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts under $25"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      }
+    ]
+  },
+  {
+    "slug": "birthday-gifts-for-gamers",
+    "category": "Birthday gifts",
+    "title": "Birthday Gifts for Gamers: What to Check Before Buying",
+    "description": "Choose gamer birthday gifts by platform, play style, desk space and budget.",
+    "intro": "Gaming accessories are often platform-specific. Start by finding out whether the recipient plays on PC, a console or mobile, and whether they mainly play competitive games, casual games or single-player adventures.",
+    "sections": [
+      {
+        "heading": "For a PC player",
+        "body": "A mouse mat can be useful when it fits the available desk space. A new mouse is harder to choose because hand size, grip and weight preferences matter. For a headset, check the connection type and microphone needs; advertised features may require software."
+      },
+      {
+        "heading": "For a console player",
+        "body": "Controller accessories and gift cards need to match the exact console and account region. If you know their wish list, check the game edition and whether they own a disc-capable or digital-only console. Avoid buying downloadable content for a game they do not have."
+      },
+      {
+        "heading": "For a mobile gamer",
+        "body": "A phone stand can help with viewing guides or using a controller, but check whether it accommodates their phone case. A charger or controller must match their device and supported games. Do not assume a gaming accessory will improve performance."
+      },
+      {
+        "heading": "Give a flexible gift when unsure",
+        "body": "A voucher for the platform they actually use may be better than guessing hardware. Check the region and redemption rules. For a small budget, arrange a game night together, or choose a practical accessory based on a need they have mentioned."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Browse birthday gift ideas"
+      },
+      {
+        "href": "/gifts",
+        "label": "Explore curated gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts under $25"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      }
+    ]
+  },
+  {
+    "slug": "birthday-gifts-for-home-cooks",
+    "category": "Birthday gifts",
+    "title": "Birthday Gifts for Home Cooks Who Already Have the Basics",
+    "description": "Choose kitchen gifts that match the recipient’s cooking habits, available storage and tools.",
+    "intro": "A person who cooks regularly often has strong preferences about tools. Look for a specific gap rather than buying another large appliance. Ask about what they enjoy cooking and which tools they use most.",
+    "sections": [
+      {
+        "heading": "For someone who bakes",
+        "body": "A bench scraper or cookie scoop can be useful depending on what they make. Check dimensions, handle comfort and cleaning instructions. For a kitchen scale, compare maximum capacity, measurement increments and whether a large bowl hides the display."
+      },
+      {
+        "heading": "For someone who likes trying recipes",
+        "body": "A cookbook in a cuisine they want to explore may suit them if it matches their skill level and available ingredients. A class can be a good gift if they have expressed interest, but check timing, dietary accommodations and the cost of any materials."
+      },
+      {
+        "heading": "Choose pantry gifts carefully",
+        "body": "A small jar of a condiment they already enjoy can be a treat. Read ingredient labels and check storage instructions. Avoid sending large quantities of an unfamiliar flavor or assuming that a cook needs a novelty seasoning set."
+      },
+      {
+        "heading": "Respect kitchen space",
+        "body": "Measure the storage needs of a proposed tool, especially for someone in a small apartment. Check whether they already own a similar item. A meal together or a market visit can be a better fit than a gadget that occupies permanent counter space."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Browse birthday gift ideas"
+      },
+      {
+        "href": "/gifts",
+        "label": "Explore curated gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts under $25"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      }
+    ]
+  },
+  {
+    "slug": "birthday-gifts-for-minimalists",
+    "category": "Birthday gifts",
+    "title": "Birthday Gifts for Minimalists: Thoughtful Ideas Without Extra Clutter",
+    "description": "Choose practical, consumable or experience-based gifts for someone who prefers to own fewer things.",
+    "intro": "Minimalism means different things to different people. Some prefer experiences, others want fewer but more useful belongings, and some simply do not want gifts. Ask about their preference instead of treating minimalism as a style of product.",
+    "sections": [
+      {
+        "heading": "Choose an experience with their consent",
+        "body": "Offer a meal, an exhibit or an activity they have mentioned. Include travel and any fees in your plan, and make the invitation flexible. Avoid purchasing tickets with restrictive dates unless you know they can attend."
+      },
+      {
+        "heading": "Replace, rather than add",
+        "body": "A replacement for a damaged item may be welcome if they want it. Confirm the exact dimensions, material and features first. Avoid offering to dispose of the old item yourself without their permission."
+      },
+      {
+        "heading": "Consumables can be a good fit",
+        "body": "A favorite coffee, snack or hobby refill can be useful. Choose a manageable amount and verify dietary or product preferences. Gift wrapping can be minimal: a reusable bag or a short card may be enough."
+      },
+      {
+        "heading": "A no-gift birthday is valid",
+        "body": "If they ask not to receive gifts, respect that choice. Send a message, spend time together or offer a specific favor they can decline. If they suggest a donation, ask about the organization and acknowledgment preferences before making it."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Browse birthday gift ideas"
+      },
+      {
+        "href": "/gifts",
+        "label": "Explore curated gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts under $25"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      }
+    ]
+  },
+  {
+    "slug": "same-day-birthday-gifts",
+    "category": "Birthday gifts",
+    "title": "Same-Day Birthday Gifts When You Cannot Wait for Shipping",
+    "description": "Find birthday gifts available through local pickup, digital delivery and small personal gestures.",
+    "intro": "If the birthday is today, delivery reliability matters more than a huge selection. Start by checking the recipient’s location and your own schedule. Same-day availability varies, so verify the retailer’s actual pickup or delivery promise before paying.",
+    "sections": [
+      {
+        "heading": "Use local pickup",
+        "body": "A bookstore, bakery or local gift shop may have something appropriate in stock. Check hours and reserve the specific item if the store supports it. Bring a gift receipt when possible, and do not rely on inventory labels without confirming the pickup window."
+      },
+      {
+        "heading": "Choose a digital gift that works",
+        "body": "A voucher to a place the recipient uses can arrive quickly. Check country, currency and redemption conditions, and double-check the email address. A digital voucher still needs a thoughtful note, such as a suggestion for a meal or outing together."
+      },
+      {
+        "heading": "Make something from what you have",
+        "body": "Print a favorite photo, write a card or prepare a small meal if dietary needs and timing are known. Avoid rushing a complicated DIY project that requires supplies you do not have. A simple finished gift is better than an unfinished promise."
+      },
+      {
+        "heading": "If nothing is suitable today",
+        "body": "Send a sincere birthday message and arrange a later celebration. Be honest about timing rather than claiming a delivery will arrive when the seller cannot guarantee it. A specific future date can make the plan feel intentional."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Browse birthday gift ideas"
+      },
+      {
+        "href": "/gifts",
+        "label": "Explore curated gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts under $25"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      }
+    ]
+  }
+];
+
+const seasonalArticles: readonly Article[] = [
+  {
+    "slug": "white-elephant-gifts-under-25",
+    "category": "Holiday gifts",
+    "title": "White Elephant Gifts Under $25 That People Can Actually Use",
+    "description": "Plan an exchange gift that fits a $25 cap, office rules and a broad range of recipients.",
+    "intro": "Before shopping, check whether the exchange is meant to be funny, practical or themed. Choose something suitable for a recipient you may not know. Include tax and wrapping in your budget if the rules require it.",
+    "sections": [
+      {
+        "heading": "Choose broadly useful items",
+        "body": "A small puzzle, a reusable tote or a compact notebook can suit a range of people. Compare the actual dimensions and quality rather than buying the largest box. Avoid items that depend on a particular phone model, clothing size or personal taste."
+      },
+      {
+        "heading": "Keep humor friendly",
+        "body": "A funny mug or desk accessory can work if the joke is suitable for the setting. Avoid gifts that target someone’s identity, body, health or private life. If children attend, choose age-appropriate items."
+      },
+      {
+        "heading": "Budget for the exchange",
+        "body": "If the cap is $25, leave room for checkout tax and a bag or wrapping. Check the retailer’s return policy, since the recipient may want to exchange the item. A gift receipt is helpful when allowed by the game."
+      },
+      {
+        "heading": "When food is allowed",
+        "body": "Choose clearly labeled, shelf-stable snacks and avoid assuming that everyone can eat them. A non-food option is a safer choice when dietary needs are unknown. Check exchange rules before bringing any edible gift."
+      }
+    ],
+    "related": [
+      {
+        "href": "/gifts",
+        "label": "Browse curated gifts"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      },
+      {
+        "href": "/blog",
+        "label": "All gift guides"
+      }
+    ]
+  },
+  {
+    "slug": "valentines-day-gifts-under-50",
+    "category": "Holiday gifts",
+    "title": "Valentine’s Day Gifts Under $50 for 2027",
+    "description": "Plan a thoughtful Valentine’s Day gift for February 14, 2027, without exceeding your budget.",
+    "intro": "A Valentine’s Day gift can be small and still personal. Agree on expectations if you are unsure about spending or surprises, and decide whether the $50 budget includes a meal, delivery or wrapping.",
+    "sections": [
+      {
+        "heading": "Choose a shared memory",
+        "body": "Print a photograph from a meaningful day and write why you chose it. If you make a small album, include a few captions rather than filling pages with duplicates. Keep private photos private."
+      },
+      {
+        "heading": "Plan an outing",
+        "body": "Suggest a walk, a museum visit or coffee at a place you both enjoy. Check February opening hours and booking conditions. If a restaurant is expensive on the holiday, consider celebrating on a different day by mutual agreement."
+      },
+      {
+        "heading": "Choose a gift that suits their routine",
+        "body": "A hobby supply they already use, a favorite book or a small treat may be a better fit than a generic romantic gift. Check preferences, dietary needs and gift receipt options before buying."
+      },
+      {
+        "heading": "Set a total spending limit",
+        "body": "Reserve money for transport, tax or shipping before choosing the item. Check checkout totals and delivery dates rather than trusting a sale banner. A handwritten note costs little and lets you explain the meaning behind the choice."
+      }
+    ],
+    "related": [
+      {
+        "href": "/gifts",
+        "label": "Browse curated gifts"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      },
+      {
+        "href": "/blog",
+        "label": "All gift guides"
+      }
+    ]
+  },
+  {
+    "slug": "mothers-day-gifts-on-a-budget",
+    "category": "Holiday gifts",
+    "title": "Mother’s Day Gift Ideas on a Budget",
+    "description": "Find thoughtful Mother’s Day ideas based on interests, shared time and practical needs.",
+    "intro": "Mother’s Day in the United States is observed on the second Sunday in May. A meaningful celebration can be simple, and not everyone celebrates in the same way. Follow the recipient’s preferences and your own budget.",
+    "sections": [
+      {
+        "heading": "Give time without adding work",
+        "body": "Offer to visit, arrange a meal or take a walk together. Agree on a time and handle the details you have promised. Avoid turning the day into a hosting obligation for the person you want to celebrate."
+      },
+      {
+        "heading": "Choose a personal keepsake",
+        "body": "Print a family picture with permission and add a note about the memory. A simple frame or card is enough; check the space available before buying a larger item."
+      },
+      {
+        "heading": "Support her interests",
+        "body": "Choose a gardening supply, a book or craft material only if it matches her actual hobby. Check what she already owns. If you are uncertain about supplies, a voucher to her usual shop can let her decide."
+      },
+      {
+        "heading": "Keep costs realistic",
+        "body": "Count tax, transport, delivery and wrapping in the total. If you are far away, plan a call and send a card ahead of time. Respect someone who does not want a gift or who prefers a quiet day."
+      }
+    ],
+    "related": [
+      {
+        "href": "/gifts",
+        "label": "Browse curated gifts"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Plan your gift budget"
+      },
+      {
+        "href": "/blog",
+        "label": "All gift guides"
+      }
+    ]
+  }
+];
+
 export const articles: readonly Article[] = [
+  ...additionalBirthdayArticles,
+  ...seasonalArticles,
   ...birthdayArticles,
 {
   "slug": "secret-santa-gifts-for-coworkers",
