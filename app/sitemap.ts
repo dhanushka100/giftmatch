@@ -3,6 +3,7 @@ import { articles } from "./blog/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    { url: "https://www.giftly.site/gifts", changeFrequency: "weekly", priority: 0.9 },
     ...["about", "contact", "privacy", "terms"].map((path) => ({ url: "https://www.giftly.site/" + path, changeFrequency: "monthly" as const, priority: 0.5 })),
     { url: "https://www.giftly.site/gift-budget-planner", changeFrequency: "monthly", priority: 0.9 },
     { url: "https://www.giftly.site/blog", changeFrequency: "weekly", priority: 0.9 },
