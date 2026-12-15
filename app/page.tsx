@@ -125,6 +125,11 @@ function HomeJournal({
         className="has-[>div:not(:empty)]:mb-8"
       />
 
+      <section className="mb-6 rounded-2xl border border-purple-400/50 p-5">
+        <h2 className="text-xl font-bold">Plan your total gift budget</h2>
+        <p className="mt-2">Allow for shipping, tax, wrapping and the number of recipients before shopping.</p>
+        <Link href="/gift-budget-planner" className="mt-3 inline-block font-bold underline">Use the free gift budget planner</Link>
+      </section>
       <section aria-labelledby="latest-blog-articles">
         <h2 id="latest-blog-articles" className="text-3xl font-black">
           Latest Blog Articles
@@ -607,9 +612,18 @@ export default function Home() {
           <a href="/gifts-under-25" className="underline underline-offset-4">Gifts under $25</a>
           <a href="/gifts-for-him" className="underline underline-offset-4">Gifts for him</a>
           <a href="/gifts-for-her" className="underline underline-offset-4">Gifts for her</a>
+          <Link href="/gift-budget-planner" className="underline underline-offset-4">Budget planner</Link>
           <a href="#gift-finder-access" className="underline underline-offset-4">Gift Finder</a>
         </nav>
 
+        <section aria-labelledby="public-planning-heading" className="relative mx-auto max-w-6xl px-5 pt-8">
+          <div className="rounded-3xl border border-purple-800 bg-[#15101d] p-6 sm:p-8">
+            <h2 id="public-planning-heading" className="text-2xl font-black text-white">Start with a gift plan, not a shopping cart</h2>
+            <p className="mt-3 max-w-3xl leading-7 text-purple-200">Decide how much you can spend after shipping, tax and wrapping. Then choose something that solves a small everyday problem or connects to a hobby. For example, a $25 total with $5 in delivery costs leaves $20 for the gift itself.</p>
+            <div className="mt-5 flex flex-wrap gap-3"><Link href="/gift-budget-planner" className="rounded-xl bg-pink-700 px-5 py-3 font-bold text-white">Calculate your gift budget</Link><Link href="/blog" className="rounded-xl border border-purple-600 px-5 py-3 font-bold text-white">Read free gift guides</Link></div>
+            <p className="mt-3 text-sm text-purple-200">Both resources are free and available without signing in.</p>
+          </div>
+        </section>
         <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-center gap-10 px-5 py-12 lg:flex-row lg:items-stretch lg:gap-16">
           {/* Left: brand panel */}
           <div className="flex max-w-md flex-1 flex-col justify-center text-center lg:text-left">
