@@ -111,6 +111,16 @@ const referralRewards = [
   { referrals: 25, reward: "$25 Premium Mystery Gift", emoji: "👑" },
 ];
 
+const guideLinks = [
+  { href: "/christmas-gift-ideas", title: "Christmas gifts", description: "Holiday ideas for family, friends and gift exchanges.", emoji: "🎄" },
+  { href: "/birthday-gift-ideas", title: "Birthday gifts", description: "Personal presents for every kind of celebration.", emoji: "🎂" },
+  { href: "/gifts-for-him", title: "Gifts for him", description: "Hobby, tech and everyday gift inspiration.", emoji: "🎁" },
+  { href: "/gifts-for-her", title: "Gifts for her", description: "Creative, useful and personal gift ideas.", emoji: "💝" },
+  { href: "/gifts-under-25", title: "Gifts under $25", description: "Thoughtful choices for a smaller budget.", emoji: "💵" },
+  { href: "/gift-budget-planner", title: "Budget planner", description: "Calculate spending per recipient after extra costs.", emoji: "🧮" },
+  { href: "/blog", title: "Giftly Journal", description: "Gift guides, DIY projects and practical shopping tips.", emoji: "📖" },
+] as const;
+
 function HomeJournal({
   dark,
   loadAd = true,
@@ -608,47 +618,30 @@ export default function Home() {
         {/* decorative background */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(236,72,153,.18),transparent_35%),radial-gradient(circle_at_85%_25%,rgba(124,58,237,.22),transparent_35%),radial-gradient(circle_at_50%_90%,rgba(249,115,22,.12),transparent_40%)]" />
 
-        <nav aria-label="Public gift guides" className="relative mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-3 border-b border-purple-900/60 px-5 py-5 text-sm font-semibold">
-          <a href="/blog" className="underline underline-offset-4">Giftly Journal</a>
-          <a href="/christmas-gift-ideas" className="underline underline-offset-4">Christmas gifts</a>
-          <a href="/birthday-gift-ideas" className="underline underline-offset-4">Birthday gifts</a>
-          <a href="/gifts-under-25" className="underline underline-offset-4">Gifts under $25</a>
-          <a href="/gifts-for-him" className="underline underline-offset-4">Gifts for him</a>
-          <a href="/gifts-for-her" className="underline underline-offset-4">Gifts for her</a>
-          <Link href="/gift-budget-planner" className="underline underline-offset-4">Budget planner</Link>
-          <a href="#gift-finder-access" className="underline underline-offset-4">Gift Finder</a>
-        </nav>
-
-        <section aria-labelledby="public-planning-heading" className="relative mx-auto max-w-6xl px-5 pt-8">
-          <div className="rounded-3xl border border-purple-800 bg-[#15101d] p-6 sm:p-8">
-            <h2 id="public-planning-heading" className="text-2xl font-black text-white">Start with a gift plan, not a shopping cart</h2>
-            <p className="mt-3 max-w-3xl leading-7 text-purple-200">Decide how much you can spend after shipping, tax and wrapping. Then choose something that solves a small everyday problem or connects to a hobby. For example, a $25 total with $5 in delivery costs leaves $20 for the gift itself.</p>
-            <div className="mt-5 flex flex-wrap gap-3"><Link href="/gift-budget-planner" className="rounded-xl bg-pink-700 px-5 py-3 font-bold text-white">Calculate your gift budget</Link><Link href="/blog" className="rounded-xl border border-purple-600 px-5 py-3 font-bold text-white">Read free gift guides</Link></div>
-            <p className="mt-3 text-sm text-purple-200">Both resources are free and available without signing in.</p>
-          </div>
-        </section>
-        <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-center gap-10 px-5 py-12 lg:flex-row lg:items-stretch lg:gap-16">
+        <header className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 border-b border-purple-900/60 px-5 py-5">
+          <Link href="/" className="text-xl font-black text-white">🎁 Gift<span className="text-pink-400">ly</span></Link>
+          <nav aria-label="Public resources" className="flex flex-wrap items-center justify-end gap-3 text-sm font-semibold text-purple-200">
+            <a href="#public-resources" className="underline underline-offset-4">Gift guides &amp; tools</a>
+            <Link href="/blog" className="underline underline-offset-4">Journal</Link>
+          </nav>
+        </header>
+        <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-center gap-7 px-5 py-8 lg:flex-row lg:items-stretch lg:gap-16 lg:py-14">
           {/* Left: brand panel */}
           <div className="flex max-w-md flex-1 flex-col justify-center text-center lg:text-left">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-purple-600 text-3xl shadow-xl lg:mx-0">
               🎁
             </div>
 
-            <h1 className="mt-7 text-4xl font-black leading-tight tracking-tight md:text-5xl">
+            <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight md:text-5xl">
               Gift<span className="text-pink-500">ly</span> – Gift Finder & Personalized Gift Ideas
             </h1>
 
-            <p className="mt-5 text-base leading-7 text-purple-200 md:text-lg">
+            <p className="mt-3 text-base leading-7 text-purple-200 md:text-lg">
               Browse gift ideas by occasion and budget, or use the Gift Finder
               to narrow down your choices by age and interests.
             </p>
 
-            <a href="/blog" className="mt-6 block rounded-2xl border border-pink-400/40 bg-[#25152a] p-5 text-left text-white hover:bg-[#38203f]"><span className="block text-xs font-bold uppercase tracking-widest text-pink-200">The Giftly Journal</span><span className="mt-2 block text-xl font-black">Explore gift guides & DIY ideas →</span><span className="mt-1 block text-sm text-pink-100">Read our free blog without signing in.</span></a>
-            <a href="/christmas-gift-ideas" className="mt-6 block rounded-2xl border border-emerald-400/40 bg-emerald-950 p-5 text-left text-white transition hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-emerald-300">
-              <span className="block text-xs font-bold uppercase tracking-widest text-emerald-200">Holiday gift guide</span>
-              <span className="mt-2 block text-xl font-black">🎄 Christmas Gift Ideas 2026 →</span>
-              <span className="mt-1 block text-sm text-emerald-100">Explore gifts by recipient and budget. No sign-in required.</span>
-            </a>
+            <p className="mt-4 text-sm leading-6 text-purple-300">Create an account, sign in, or continue as a guest to open your Giftly dashboard.</p>
             <div className="mt-8 hidden flex-col gap-3 text-sm font-bold text-purple-300 lg:flex">
               <span>✓ Personalized gift matches</span>
               <span>✓ Free public gift guides</span>
@@ -851,69 +844,15 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <section className="relative mx-auto max-w-6xl px-5 pb-20 text-purple-100" aria-labelledby="gift-ideas-heading">
-          <h2 id="gift-ideas-heading" className="text-3xl font-black text-white">Gift ideas for every occasion and budget</h2>
-          <p className="mt-4 leading-7">Giftly helps you discover thoughtful gifts for parents, partners, friends and coworkers. Choose a recipient, occasion and budget, then refine your recommendations by age and interests.</p>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {[
-              ["Birthday gift ideas", "Consider books, gaming accessories or cooking tools that match the recipient's hobbies."],
-              ["Christmas and Secret Santa gifts", "Try practical desk accessories, a favorite book or a small craft kit for a thoughtful surprise."],
-              ["Anniversary gift ideas", "Consider a photo album, a shared experience or a keepsake that celebrates your memories."],
-              ["Gifts under $25", "Look for affordable notebooks, mugs or small hobby accessories."],
-              ["Gifts for parents", "Choose something related to their favorite activities, such as cooking, reading or gardening."],
-              ["Gifts for friends", "Think about shared interests, from music and travel to fitness and gaming."],
-            ].map(([heading, description]) => (
-              <article key={heading} className="rounded-2xl border border-purple-900/50 bg-[#15101d] p-5">
-                <h3 className="text-xl font-bold text-white">{heading}</h3>
-                <p className="mt-3 leading-6">{description}</p>
-              </article>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-  <h2 className="mb-5 text-2xl font-bold text-white">
-    Explore Our Gift Guides
-  </h2>
-
-  <a
-    href="/christmas-gift-ideas"
-    className="inline-block rounded-xl bg-green-700 px-6 py-4 font-bold text-white hover:bg-green-600"
-  >
-    🎄 Best Christmas Gift Ideas 2026 →
-  </a>
-            <a
-  href="/gifts-for-him"
-  className="m-2 inline-block rounded-xl bg-blue-700 px-6 py-4 font-bold text-white hover:bg-blue-600"
->
-  👨 Best Gifts for Him 2026 →
-</a>
-            <a
-  href="/gifts-for-her"
-  className="m-2 inline-block rounded-xl bg-pink-700 px-6 py-4 font-bold text-white hover:bg-pink-600"
->
-  👩 Best Gifts for Her 2026 →
-</a>
-     <a
-  href="/gifts-under-25"
-  className="m-2 inline-block rounded-xl bg-amber-600 px-6 py-4 font-bold text-white hover:bg-amber-500"
->
-  🎁 Best Gifts Under $25 →
-</a>       
-</div>
-          <div className="mt-12">
-            <HomeJournal dark loadAd={!checkingSession} />
-          </div>
-          <h2 className="mt-12 text-3xl font-black text-white">Frequently asked questions</h2>
-          <div className="mt-5 space-y-4">
-            <h3 className="font-bold text-white">How does Giftly work?</h3>
-            <p>Choose a recipient, occasion and budget. Giftly filters products by price and ranks them using your selected interests and age preferences.</p>
-            <h3 className="font-bold text-white">Do I need an account to find gifts?</h3>
-            <p>You can select Continue as Guest to use the gift finder without creating an email account. </p>
-            <h3 className="font-bold text-white">Can I find gifts on a small budget?</h3>
-            <p>Yes. Select the Under $25 budget option to explore available products in that price range.</p>
-          </div>
-          <p className="mt-8 text-sm">Some product links are affiliate links. Giftly may earn a commission on qualifying purchases. Giftly does not sell or ship retailer products; check current prices and availability with the retailer.</p>
-          <div className="mt-5 flex flex-wrap gap-5 text-sm underline"><a href="/about">About Giftly</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
-        </section>
+        <footer id="public-resources" className="relative mx-auto max-w-6xl scroll-mt-6 border-t border-purple-900/60 px-5 py-8 text-purple-100">
+          <h2 className="text-xl font-bold text-white">Free gift guides and tools</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-purple-200">You can read these public resources without an account. Start with your budget after wrapping, tax and delivery: a $25 total with $5 in extra costs leaves $20 for the gift. Choose around a hobby, an everyday need or a shared memory.</p>
+          <nav aria-label="Gift guides and tools" className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold underline underline-offset-4">
+            {guideLinks.map(guide => <Link key={guide.href} href={guide.href}>{guide.title}</Link>)}
+          </nav>
+          <p className="mt-5 max-w-3xl text-sm leading-6 text-purple-300">Some product links are affiliate links. Giftly may earn a commission on qualifying purchases. Check the retailer for prices and availability.</p>
+          <nav aria-label="About and legal" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-purple-300 underline"><Link href="/about">About Giftly</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link></nav>
+        </footer>
       </main>
     );
   }
@@ -978,7 +917,7 @@ export default function Home() {
               isHalloween ? "text-purple-200" : "text-slate-600"
             }`}
           >
-            <a href="/blog" className="hover:text-pink-500">Blog</a>
+            <a href="#gift-guides" className="hover:text-pink-500">Explore</a>
             <a href="#finder" className="hover:text-pink-500">
               Gift Finder
             </a>
@@ -1086,6 +1025,7 @@ export default function Home() {
                 isHalloween ? "text-purple-200" : "text-slate-700"
               }`}
             >
+              <a href="#gift-guides" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-3 py-3 hover:bg-pink-500/10 hover:text-pink-500">Explore gift guides &amp; tools</a>
               <a
                 href="#finder"
                 onClick={() => setMobileMenuOpen(false)}
@@ -1135,6 +1075,25 @@ export default function Home() {
           </div>
         )}
       </nav>
+
+      {/* DASHBOARD GUIDE DIRECTORY */}
+      <section id="gift-guides" aria-labelledby="dashboard-guides-heading" className="mx-auto max-w-7xl scroll-mt-40 px-5 pb-4 pt-8 md:px-8 md:pt-12">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-black uppercase tracking-widest text-pink-500">Explore Giftly</p>
+            <h2 id="dashboard-guides-heading" className="mt-2 text-2xl font-black md:text-3xl">Gift guides &amp; planning tools</h2>
+            <p className={`mt-2 text-sm ${isHalloween ? "text-purple-200" : "text-slate-600"}`}>Browse ideas by occasion, recipient or budget.</p>
+          </div>
+          <a href="#finder" className="rounded-full bg-pink-700 px-5 py-3 text-sm font-bold text-white hover:bg-pink-800">Open Gift Finder</a>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {guideLinks.map(guide => <Link key={guide.href} href={guide.href} className={`group flex min-w-0 flex-col rounded-2xl border p-4 transition hover:border-pink-500 focus-visible:outline-2 focus-visible:outline-pink-500 ${isHalloween ? "border-purple-900/50 bg-[#15101d]" : "border-pink-100 bg-white shadow-sm"}`}>
+            <span aria-hidden="true" className="text-2xl">{guide.emoji}</span>
+            <span className="mt-3 font-black group-hover:underline">{guide.title}</span>
+            <span className={`mt-1 text-xs leading-5 sm:text-sm ${isHalloween ? "text-purple-200" : "text-slate-600"}`}>{guide.description}</span>
+          </Link>)}
+        </div>
+      </section>
 
       {/* HERO */}
       <section
