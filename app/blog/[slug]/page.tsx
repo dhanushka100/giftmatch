@@ -3,6 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articles } from "../articles";
 
+const giftIdeas: Record<string, readonly { id: string; label: string }[]> = {
+  "birthday-gifts-for-book-lovers": [{id:"10",label:"Book light"}],
+  "birthday-gifts-for-coffee-lovers": [{id:"17",label:"Coffee tumbler"},{id:"29",label:"Milk frother"}],
+  "birthday-gifts-for-gamers": [{id:"36",label:"Gaming mouse"}],
+  "birthday-gifts-for-boyfriend": [{id:"36",label:"Gaming mouse"},{id:"17",label:"Coffee tumbler"}],
+  "birthday-gifts-for-dad-who-wants-nothing": [{id:"17",label:"Coffee tumbler"}],
+  "last-minute-birthday-gifts": [],
+  "birthday-gifts-under-25": [{id:"10",label:"Book light"},{id:"17",label:"Coffee tumbler"}],
+};
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return articles.map(({slug})=>({slug})); }
 export async function generateMetadata({params}: Props): Promise<Metadata> {
@@ -42,7 +51,7 @@ export default async function Article({params}: Props) {
      </section>
    );
  })}
- </article><aside className="my-8 rounded-2xl bg-[#f5e5dd] p-6"><h2 className="text-xl font-bold">Need more inspiration?</h2><p className="my-3">Explore gift ideas based on your recipient and budget.</p><Link className="font-semibold underline text-[#8d384e]" href="/">Try the Gift Finder</Link></aside>
+ </article>{giftIdeas[slug]?.length > 0 && <section aria-labelledby="gift-picks" className="my-8 rounded-2xl border border-orange-200 bg-white p-6"><h2 id="gift-picks" className="font-serif text-2xl text-[#224b40]">Explore relevant gift ideas</h2><p className="mt-3 text-sm leading-6 text-stone-600">Read our selection advice before choosing. These are not tested products or verified price matches. Giftly may earn a commission from qualifying retailer purchases.</p><ul className="mt-4 space-y-2">{giftIdeas[slug].map(gift=><li key={gift.id}><Link className="font-bold text-[#224b40] underline" href={"/gifts/"+gift.id}>{gift.label} — buying considerations</Link></li>)}</ul></section>}<aside className="my-8 rounded-2xl bg-[#f5e5dd] p-6"><h2 className="text-xl font-bold">Need more inspiration?</h2><p className="my-3">Explore gift ideas based on your recipient and budget.</p><div className="flex flex-wrap gap-4"><Link className="font-semibold underline text-[#8d384e]" href="/gifts">Browse public gift catalog</Link><Link className="font-semibold underline text-[#8d384e]" href="/birthday-reminder">Set a birthday reminder</Link></div></aside>
  <section className="border-t border-orange-200 py-8">
    <h2 className="text-2xl font-bold">Related guides</h2>
    <ul className="mt-4 space-y-3">
