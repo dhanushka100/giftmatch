@@ -6,11 +6,13 @@ export function PolicyPage({
   relatedTitle,
   relatedHref,
   children,
+  updated = "2026-12-05",
 }: {
   title: string;
   relatedTitle: string;
   relatedHref: "/privacy" | "/terms";
   children: ReactNode;
+  updated?: string;
 }) {
   return (
     <main className="min-h-screen bg-[#fffaf5] px-5 py-8 text-[#27211e] sm:px-10">
@@ -32,7 +34,7 @@ export function PolicyPage({
             {title}
           </h1>
           <p className="mt-3 text-sm text-stone-600">
-            Last updated <time dateTime="2026-12-05">December 5, 2026</time>
+            Last updated <time dateTime={updated}>{new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(updated))}</time>
           </p>
           <div className="mt-8 space-y-7 leading-7 text-stone-800 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_a]:text-[#8d384e] [&_a]:underline [&_p+p]:mt-3">
             {children}

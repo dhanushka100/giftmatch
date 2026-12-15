@@ -385,12 +385,32 @@ export default function Home() {
       return [];
     }
 
-    const withinBudget = gifts.filter(
-      (gift) => gift.price >= selectedBudget.min && gift.price <= selectedBudget.max
-    );
+    const seasonalOccasion = (gift: Gift) => {
+      if (/halloween/i.test(gift.name)) return "Halloween";
+      if (/christmas/i.test(gift.name)) return "Christmas";
+      return null;
+    };
+    const childRecipient = ageRange === "kids" || ageRange === "teen";
+    const withinBudget = gifts.filter((gift) => {
+      if (gift.price < selectedBudget.min || gift.price >= selectedBudget.max) return false;
+      const seasonal = seasonalOccasion(gift);
+      if (seasonal && seasonal !== occasion && !(occasion === "Secret Santa" && seasonal === "Christmas")) return false;
+      const giftAge = (gift.age_range || "").trim().toLowerCase();
+      if (ageRange && ageRanges.some(range => range.value === giftAge) && giftAge !== ageRange) return false;
+      if (childRecipient && /adjustable dumbbells|fitness tracker|art marker|bbq tool/i.test(gift.name)) return false;
+      if (ageRange && ageRange !== "kids" && /baby.*pajamas/i.test(gift.name)) return false;
+      return true;
+    });
 
     const scored = withinBudget.map((gift) => {
       let score = 0;
+      const name = gift.name.toLowerCase();
+      if (seasonalOccasion(gift) === occasion) score += 4;
+      if (occasion === "Secret Santa" && /mug|notebook|chocolate|gift card|desk organizer/i.test(name)) score += 3;
+      if (occasion === "Anniversary" && /couple|photo frame/i.test(name)) score += 4;
+      if (occasion === "Birthday" && /birthday|gift card/i.test(name)) score += 3;
+      if (recipient === "Coworker" && /desk organizer|mug|book light|chocolate|gift card/i.test(name)) score += 2;
+      if (recipient === "Partner" && /couple|photo frame/i.test(name)) score += 2;
 
       const giftInterests = gift.interests || [];
       const matchedInterests = selectedInterests.filter((i) =>
@@ -399,20 +419,12 @@ export default function Home() {
 
       score += matchedInterests.length * 3;
 
-      const giftAge = (gift.age_range || "all").toLowerCase();
+      const giftAge = (gift.age_range || "").trim().toLowerCase();
 
-      if (ageRange && (giftAge === ageRange.toLowerCase() || giftAge === "all")) {
-        score += 2;
-      }
+      if (ageRange && giftAge === ageRange.toLowerCase()) score += 2;
 
       return { gift, score };
     });
-
-    const hasPreferences = selectedInterests.length > 0 || Boolean(ageRange);
-
-    if (!hasPreferences) {
-      return scored.map((s) => s.gift);
-    }
 
     return scored
       .sort((a, b) => b.score - a.score || a.gift.price - b.gift.price)
@@ -2176,7 +2188,7 @@ export default function Home() {
                   isHalloween ? "text-orange-400" : "text-pink-600"
                 }`}
               >
-                Your matches
+                Suggested gifts
               </p>
 
               <h2
@@ -2184,7 +2196,7 @@ export default function Home() {
                   isHalloween ? "text-white" : ""
                 }`}
               >
-                Gifts picked for you
+                Gift ideas to consider
               </h2>
 
               <p
@@ -2200,6 +2212,7 @@ export default function Home() {
                     ageRanges.find((a) => a.value === ageRange)?.label
                   }`}
               </p>
+              <p className={`mt-3 text-sm ${isHalloween ? "text-purple-200" : "text-slate-600"}`}>Budget filtering uses stored catalog estimates, not live retailer prices. Suggestions are ranked by available preferences; check suitability, age guidance and current costs before buying.</p>
             </div>
 
             {productsLoading ? (
@@ -2256,16 +2269,14 @@ export default function Home() {
                               : "bg-white text-pink-600"
                           }`}
                         >
-                          {isHalloween
-                            ? "🎃 Spooky Pick"
+                          {/halloween/i.test(gift.name)
+                            ? "🎃 Seasonal idea"
                             : matchedInterests.length > 0
-                            ? "🎯 Perfect Match"
-                            : "⭐ Great Match"}
+                            ? "🎯 Interest match"
+                            : "Gift idea"}
                         </div>
 
-                        <div className="absolute bottom-4 right-4 rounded-xl bg-slate-950/90 px-3 py-2 text-lg font-black text-white">
-                          ${gift.price.toFixed(2)}
-                        </div>
+
                       </div>
 
                       <div className="p-6">
@@ -2334,7 +2345,7 @@ export default function Home() {
                 </h3>
 
                 <p className="mt-3 text-slate-500">
-                  Try another budget, occasion, or fewer interests.
+                  Try a different budget, occasion or age range, or explore our free gift guides.
                 </p>
               </div>
             )}
