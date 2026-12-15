@@ -11,6 +11,7 @@ export default function PrivacyPage() {
   return (
     <PolicyPage
       title="Privacy Policy"
+      updated="2026-12-15"
       relatedTitle="Terms of Service"
       relatedHref="/terms"
     >
