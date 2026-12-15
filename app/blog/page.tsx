@@ -20,6 +20,10 @@ export default function Blog() {
  <div className="mx-auto max-w-6xl px-5 py-8 sm:px-10">
  <nav aria-label="Main navigation" className="flex flex-wrap items-center justify-between gap-4 border-b border-orange-200 pb-5"><Link href="/" className="text-2xl font-bold">Giftly.</Link><Link href="/" className="rounded-full bg-[#8d384e] px-5 py-3 text-white">Try Gift Finder</Link></nav>
  <header className="py-14 sm:py-20"><p className="font-semibold uppercase tracking-widest text-[#8d384e]">The Giftly Journal</p><h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">Make every gift a little more meaningful.</h1><p className="mt-5 max-w-2xl text-lg text-stone-700">Thoughtful gift guides, simple DIY projects and inspiration for celebrations of every kind.</p></header>
+ <section aria-label="Browse by occasion" className="mb-10 grid gap-4 sm:grid-cols-2">
+  <Link href="/birthday-gift-ideas" className="rounded-2xl border border-orange-200 bg-white p-5 font-semibold underline">Birthday gift ideas by recipient and budget</Link>
+  <Link href="/christmas-gift-ideas" className="rounded-2xl border border-orange-200 bg-white p-5 font-semibold underline">Christmas gift ideas and holiday shopping tips</Link>
+ </section>
  <section aria-labelledby="latest">
   <h2 id="latest" className="mb-6 text-2xl font-bold">Latest gift guides</h2>
   <div className="grid gap-5 sm:grid-cols-2">

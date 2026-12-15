@@ -17,9 +17,9 @@ export default async function Article({params}: Props) {
  if(!article) notFound();
  const url="https://www.giftly.site/blog/"+article.slug;
  const schema = {"@context":"https://schema.org","@type":"Article",headline:article.title,description:article.description,mainEntityOfPage:url,author:{"@type":"Organization",name:"Giftly editorial team"},publisher:{"@type":"Organization",name:"Giftly",url:"https://www.giftly.site/"},inLanguage:"en"};
- const related = article.related ?? articles
-  .filter((entry) => entry.slug !== slug)
-  .map((entry) => ({ href: "/blog/" + entry.slug, label: entry.title }));
+ const hub = article.category === "Birthday gifts" ? { href: "/birthday-gift-ideas", label: "Birthday gift ideas" } : article.category === "Holiday gifts" ? { href: "/christmas-gift-ideas", label: "Christmas gift ideas" } : { href: "/gift-budget-planner", label: "Gift budget planner" };
+ const suggestions = [...(article.related ?? []), hub, ...articles.filter(entry => entry.slug !== slug && entry.category === article.category).map(entry => ({ href: "/blog/" + entry.slug, label: entry.title }))];
+ const related = suggestions.filter((entry, i) => suggestions.findIndex(other => other.href === entry.href) === i).slice(0, 7);
  return <main className="min-h-screen bg-[#fffaf5] text-[#27211e]"><div className="mx-auto max-w-3xl px-5 py-8 sm:px-8">
  <nav className="flex flex-wrap justify-between gap-4 border-b border-orange-200 pb-5" aria-label="Main navigation"><Link href="/blog" className="font-bold text-[#8d384e]">Giftly Journal</Link><Link href="/">Gift Finder</Link></nav>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/><article><header className="py-10"><p className="font-semibold uppercase tracking-widest text-[#8d384e]">{article.category}</p><h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">{article.title}</h1><p className="mt-5 text-lg text-stone-700">{article.description}</p><p className="mt-4 text-sm text-stone-600">Giftly editorial team · Gift guide</p></header>

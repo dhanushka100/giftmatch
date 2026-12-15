@@ -904,6 +904,12 @@ export default function Home() {
           <nav aria-label="Gift guides and tools" className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold underline underline-offset-4">
             {guideLinks.map(guide => <Link key={guide.href} href={guide.href}>{guide.title}</Link>)}
           </nav>
+          <section aria-label="Public gift articles" className="mt-6">
+            <h3 className="font-bold text-white">Read our gift guides</h3>
+            <ul className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
+              {articles.map(article => <li key={article.slug}><Link className="underline underline-offset-4" href={"/blog/" + article.slug}>{article.title}</Link></li>)}
+            </ul>
+          </section>
           <p className="mt-5 max-w-3xl text-sm leading-6 text-purple-300">Some product links are affiliate links. Giftly may earn a commission on qualifying purchases. Check the retailer for prices and availability.</p>
           <nav aria-label="About and legal" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-purple-300 underline"><Link href="/about">About Giftly</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link></nav>
         </footer>
