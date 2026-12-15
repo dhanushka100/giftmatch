@@ -14,11 +14,13 @@ export function AdsterraNativeBanner({
   dark?: boolean;
   enabled?: boolean;
 }) {
+  // Keep third-party advertising off during recovery unless explicitly re-enabled.
+  const active = enabled && process.env.NEXT_PUBLIC_ADSTERRA_ENABLED === "true";
   const adContainer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const container = adContainer.current;
-    if (!enabled || !container) return;
+    if (!active || !container) return;
 
     // The provider needs the current page's ad container before it runs.
     const script = document.createElement("script");
@@ -29,7 +31,9 @@ export function AdsterraNativeBanner({
     container.after(script);
 
     return () => script.remove();
-  }, [enabled]);
+  }, [active]);
+
+  if (!active) return null;
 
   return (
     <aside
