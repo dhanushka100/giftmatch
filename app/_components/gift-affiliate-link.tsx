@@ -1,3 +1,6 @@
+"use client";
+
+import { track } from "@vercel/analytics";
 import { httpsUrl } from "@/lib/gifts";
 
 type Props = {
@@ -18,6 +21,7 @@ export function GiftAffiliateLink({ url, className }: Props) {
       href={url}
       target="_blank"
       rel="sponsored noopener noreferrer"
+      onClick={() => { try { track("Affiliate click", { retailer: isAmazon ? "Amazon" : "Other" }); } catch { /* Analytics must not interrupt retailer navigation. */ } }}
       className={className}
     >
       {isAmazon ? "View on Amazon" : "View at retailer"}

@@ -135,7 +135,145 @@ export const christmasArticles: readonly Article[] = [
   },
 ];
 
+export const birthdayArticles: readonly Article[] = [
+  {
+    "slug": "birthday-gifts-under-25",
+    "category": "Birthday gifts",
+    "title": "Thoughtful Birthday Gifts Under $25 (Including Wrapping)",
+    "description": "Plan a birthday gift on a $25 total budget with practical ideas for readers, coffee lovers, friends and coworkers.",
+    "intro": "A $25 birthday budget is easier to work with when you decide what it covers before shopping. If you expect $4 in tax and wrapping, aim for an item around $21 or less. For a mailed present, set aside postage first. The examples below are shopping ideas rather than verified retail prices.",
+    "sections": [
+      {
+        "heading": "Choose one useful gift instead of a bundle",
+        "body": [
+          "For a reader, consider a used book from a favorite genre and a simple bookmark. Check whether they already own the title and avoid inscriptions in a book they might want to exchange.",
+          "For someone who makes coffee at home, look for a small bag of beans in their preferred roast and grind. A fancy syrup or mug is less useful if it does not fit their routine. Check the package size and any dietary restrictions."
+        ]
+      },
+      {
+        "heading": "Match a small gift to the recipient",
+        "body": "A coworker may appreciate a flat-opening notebook or a lunch voucher if you know their usual lunch spot. For a close friend, print a photo and write the story behind it on the back. If you share a hobby, a small replacement supply they use regularly may be more welcome than a novelty kit.",
+        "items": [
+          "Reader: book light or bookmark, after checking their reading habits.",
+          "Baker: a sturdy bench scraper or a cookie scoop in a useful size.",
+          "Friend nearby: coffee together, with a time already suggested.",
+          "Long-distance friend: a digital voucher usable in their country."
+        ]
+      },
+      {
+        "heading": "A sample budget that leaves room for extras",
+        "body": [
+          "Suppose you set aside $18 for the gift, $2 for estimated sales tax and $3 for a card and wrapping. That leaves $2 as a buffer. This is an example, not a quote; actual sales tax and delivery vary by location.",
+          "If shipping costs $7, reduce the item budget or choose local pickup. Compare the checkout total rather than the advertised item price. Do not buy an extra item merely to reach a free-shipping threshold unless the total is actually lower."
+        ]
+      },
+      {
+        "heading": "Make the presentation personal",
+        "body": "Use a clean gift bag you already own, add a short message explaining your choice and include a gift receipt when possible. A practical gift with a specific note usually feels more considered than a larger assortment of unrelated items."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Birthday gift ideas for every recipient"
+      },
+      {
+        "href": "/gifts-under-25",
+        "label": "More gift ideas under $25"
+      },
+      {
+        "href": "/gift-budget-planner",
+        "label": "Calculate your total gift budget"
+      },
+      {
+        "href": "/blog/last-minute-birthday-gifts",
+        "label": "Last-minute birthday gift options"
+      }
+    ]
+  },
+  {
+    "slug": "birthday-gifts-for-book-lovers",
+    "category": "Birthday gifts",
+    "title": "Birthday Gifts for Book Lovers Who Already Have Plenty of Books",
+    "description": "Choose a reading-related birthday gift by matching book format, reading habits, space and budget.",
+    "intro": "Buying a book for a keen reader can be surprisingly tricky. They may already own it, prefer a different edition or have a long reading queue. Start with how they actually read, rather than assuming every reader wants another book.",
+    "sections": [
+      {
+        "heading": "For the reader who carries a paperback everywhere",
+        "body": [
+          "A slim book sleeve can protect a paperback inside a crowded bag. Measure a typical book they carry before buying; a sleeve that fits a small paperback may not fit a thick hardcover.",
+          "A compact book light can be useful on trips or in a shared bedroom. Check the clip size, beam direction and charging method. A reader who uses an illuminated e-reader probably does not need one."
+        ]
+      },
+      {
+        "heading": "For the reader who likes annotating",
+        "body": "Removable page flags, a small notebook or a comfortable pencil can suit a reader who likes collecting quotations. Ask whether they mark their own books or prefer keeping pages clean. Test adhesive notes on ordinary paper before using them on a delicate edition."
+      },
+      {
+        "heading": "When a book itself is the right choice",
+        "body": [
+          "Use a wish list or a title the recipient has mentioned. Check format, language and edition, especially for illustrated books, translations and series with several volumes. A gift receipt is helpful when you cannot confirm ownership.",
+          "For someone who visits the library regularly, a bookstore voucher or a trip to a used-book shop together gives them control over the choice. Confirm that a digital gift card works at their preferred store."
+        ]
+      },
+      {
+        "heading": "Match the gift to the budget",
+        "body": "With a modest budget, choose one small accessory or a secondhand book in good condition. With more room, consider an adjustable reading stand for someone who reads large books at a desk. Check dimensions, stability and storage before ordering. Avoid buying a subscription unless they want it and understand any renewal terms."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "Explore birthday gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts on a $25 budget"
+      }
+    ]
+  },
+  {
+    "slug": "birthday-gifts-for-coffee-lovers",
+    "category": "Birthday gifts",
+    "title": "Birthday Gifts for Coffee Lovers: Ideas for Their Actual Coffee Routine",
+    "description": "Choose coffee birthday gifts for a commuter, home brewer or casual coffee drinker without buying incompatible equipment.",
+    "intro": "A good coffee gift fits the way the recipient already drinks coffee. Someone who buys a latte on the way to work has different needs from someone who weighs beans every morning. Ask what their usual cup looks like, then decide whether to give a consumable, an accessory or an experience.",
+    "sections": [
+      {
+        "heading": "For a commuter who takes coffee to go",
+        "body": [
+          "Look for an insulated tumbler that fits the recipient’s car cup holder or bag. Check how the lid comes apart for cleaning, whether the cup is designed to resist leaks and whether it can be opened with one hand if that matters to them.",
+          "If they already have a favorite travel mug, a voucher to their usual café is a simpler choice. Check which locations accept it and whether there are any redemption restrictions."
+        ]
+      },
+      {
+        "heading": "For someone who brews at home",
+        "body": "Before buying beans, find out whether they use whole beans or pre-ground coffee and what roast they like. A small bag is a safer gift than several pounds of an unfamiliar blend. If they use a pod machine, confirm the exact pod format; similar-looking systems may not be compatible."
+      },
+      {
+        "heading": "For the person who enjoys making milk drinks",
+        "body": "A milk frother can be useful for someone who already makes milk-based drinks. Compare cleaning requirements, power source and storage. Someone who owns an espresso machine with a steam wand may not need a second frothing device. Consider a reusable milk pitcher instead if it fills an actual gap."
+      },
+      {
+        "heading": "Keep the birthday gift practical",
+        "body": "Decide on an all-in budget and check sales tax, delivery and return terms. Add a small note suggesting a coffee date or a recipe you would like to try together. Avoid presenting a specialty gadget as an upgrade unless it solves a problem the recipient actually has."
+      }
+    ],
+    "related": [
+      {
+        "href": "/birthday-gift-ideas",
+        "label": "More birthday gift ideas"
+      },
+      {
+        "href": "/blog/birthday-gifts-under-25",
+        "label": "Birthday gifts under $25"
+      }
+    ]
+  }
+];
+
 export const articles: readonly Article[] = [
+  ...birthdayArticles,
 {
   "slug": "secret-santa-gifts-for-coworkers",
   "category": "Holiday gifts",

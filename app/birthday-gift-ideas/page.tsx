@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { articles } from "../blog/articles";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Best Birthday Gift Ideas 2026 | Giftly",
+    absolute: "Thoughtful Birthday Gift Ideas | Giftly",
   },
   description:
     "Discover thoughtful and affordable birthday gift ideas for men, women, friends, parents and family. Find personalized gifts for every budget.",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     canonical: "https://www.giftly.site/birthday-gift-ideas",
   },
   openGraph: {
-    title: "Best Birthday Gift Ideas 2026 | Giftly",
+    title: "Thoughtful Birthday Gift Ideas | Giftly",
     description:
       "Find unique birthday gifts for everyone and every budget.",
     url: "https://www.giftly.site/birthday-gift-ideas",
@@ -75,11 +76,11 @@ export default function BirthdayGiftIdeas() {
         <div className="mb-6 text-7xl">🎂🎁</div>
 
         <p className="mb-4 font-bold text-purple-400">
-          BIRTHDAY GIFT GUIDE 2026
+          BIRTHDAY GIFT GUIDE
         </p>
 
         <h1 className="text-4xl font-black md:text-6xl">
-          Best Birthday Gift Ideas 2026
+          Thoughtful Birthday Gift Ideas
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg text-purple-200">
@@ -123,6 +124,20 @@ export default function BirthdayGiftIdeas() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-6 py-12">
+        <h2 className="mb-6 text-3xl font-black">Birthday Gift Guides by Interest and Budget</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {articles.filter(article => article.category === "Birthday gifts").map(article => (
+            <article key={article.slug} className="rounded-xl border border-purple-900 bg-[#1b1228] p-5">
+              <h3 className="text-xl font-bold"><Link className="underline" href={"/blog/" + article.slug}>{article.title}</Link></h3>
+              <p className="mt-3 text-purple-200">{article.description}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap gap-5 text-purple-200 underline">
+          <Link href="/gifts-under-25">Gifts under $25</Link><Link href="/gifts-for-him">Gifts for him</Link><Link href="/gifts-for-her">Gifts for her</Link><Link href="/gift-budget-planner">Gift budget planner</Link>
+        </div>
+      </section>
       <section className="mx-auto max-w-5xl px-6 py-12">
         <h2 className="text-3xl font-black">
           How to Choose the Perfect Birthday Gift
@@ -152,7 +167,7 @@ export default function BirthdayGiftIdeas() {
         <div className="space-y-4">
           {[
             [
-              "What are the best birthday gifts in 2026?",
+              "What are thoughtful birthday gifts?",
               "Personalized gifts, useful tech accessories, hobby kits and memorable experiences are thoughtful options.",
             ],
             [

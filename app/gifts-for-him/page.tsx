@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Best Gifts for Him 2026 | Giftly",
+    absolute: "Thoughtful Gifts for Him | Giftly",
   },
   description:
     "Discover thoughtful and affordable gifts for men, boyfriends, husbands, dads and friends. Explore tech, gaming, personalized gifts and more.",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     canonical: "https://www.giftly.site/gifts-for-him",
   },
   openGraph: {
-    title: "Best Gifts for Him 2026 | Giftly",
+    title: "Thoughtful Gifts for Him | Giftly",
     description:
       "Discover thoughtful gift ideas for men for every occasion and budget.",
     url: "https://www.giftly.site/gifts-for-him",
@@ -80,7 +80,7 @@ export default function GiftsForHim() {
 
   const faqs = [
     [
-      "What are the best gifts for men in 2026?",
+      "What are thoughtful gifts for men?",
       "Tech accessories, personalized keepsakes, hobby-related gifts and memorable experiences are thoughtful options.",
     ],
     [
@@ -112,11 +112,11 @@ export default function GiftsForHim() {
         <div className="mb-6 text-7xl">👨🎁</div>
 
         <p className="mb-4 font-bold text-purple-400">
-          GIFT GUIDE FOR MEN 2026
+          GIFT GUIDE FOR MEN
         </p>
 
         <h1 className="text-4xl font-black md:text-6xl">
-          Best Gifts for Him 2026
+          Thoughtful Gifts for Him
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg text-purple-200">
