@@ -6,6 +6,7 @@ import { cache } from "react";
 import { GiftAffiliateLink } from "@/app/_components/gift-affiliate-link";
 import { GiftShare } from "@/app/_components/gift-share";
 import { giftImageUrl, giftUrl, httpsUrl } from "@/lib/gifts";
+import { giftEditorialNote, isUnverifiedCatalogEntry } from "@/lib/gift-editorial";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -30,11 +31,12 @@ const getGift = cache(async (id: string) => {
   if (error) {
     throw new Error("Could not load the Giftly product.", { cause: error });
   }
-  if (!data) notFound();
+  if (!data || isUnverifiedCatalogEntry(id, data.name)) notFound();
 
   return {
     name: data.name?.trim() || "Gift idea",
     description: data.description?.trim(),
+    editorial: giftEditorialNote(id, data.name),
     image: giftImageUrl(data.image_url),
     affiliateUrl: data.affiliate_url,
   };
@@ -44,13 +46,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const gift = await getGift(id);
   const title = `${gift.name} | Giftly`;
-  const description = gift.description || `See ${gift.name} on Giftly.`;
+  const description = gift.editorial || `See ${gift.name} on Giftly.`;
   const url = giftUrl(id);
   const image = gift.image || "/icon.png";
 
   return {
     title,
     description,
+    // Unreviewed catalog entries can still be shared, but are not search landing pages.
+    robots: { index: Boolean(gift.editorial), follow: true },
     alternates: { canonical: url },
     openGraph: {
       title,
@@ -93,7 +97,9 @@ export default async function GiftPage({ params }: Props) {
           </div>
           <div className="self-center p-6 sm:p-10">
             <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{gift.name}</h1>
-            {gift.description && <p className="mt-4 leading-7 text-slate-700">{gift.description}</p>}
+            {gift.editorial ? <section className="mt-4 space-y-2"><h2 className="text-xl font-bold">Is this a good gift?</h2><p className="leading-7 text-slate-700">{gift.editorial}</p></section> : <p className="mt-4 text-slate-700">This catalog listing has not yet received individual editorial guidance.</p>}
+            {gift.description && <details className="mt-4 text-sm text-slate-600"><summary className="cursor-pointer font-semibold">Catalog listing details (not independently verified)</summary><p className="mt-2">{gift.description}</p></details>}
+            <p className="mt-4 text-sm text-slate-600">Our guidance is based on gift selection considerations, not hands-on testing. Confirm the exact model, current specifications and seller terms before ordering.</p>
             {httpsUrl(gift.affiliateUrl) && (
               <div className="mt-6">
                 <p className="mb-3 text-sm leading-6 text-slate-600">
@@ -108,6 +114,7 @@ export default async function GiftPage({ params }: Props) {
             <div className="mt-6"><GiftShare id={id} name={gift.name} /></div>
           </div>
         </article>
+        <section className="mt-8 rounded-2xl border border-rose-200 bg-white p-6"><h2 className="text-xl font-bold">Compare your options before buying</h2><p className="mt-3 text-slate-700">A good gift fits the recipient and the full cost of giving. Include delivery and wrapping in your budget, and choose an alternative if the product does not meet the recipient’s needs.</p><div className="mt-4 flex flex-wrap gap-5 font-semibold underline"><Link href="/gift-budget-planner">Gift budget planner</Link><Link href="/blog">Gift guides</Link><Link href="/about">Editorial approach</Link><Link href="/contact">Report a listing issue</Link></div></section>
       </div>
     </main>
   );
