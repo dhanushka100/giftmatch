@@ -6,8 +6,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "https://www.giftly.site/gifts", changeFrequency: "weekly", priority: 0.9 },
     ...["about", "contact", "privacy", "terms"].map((path) => ({ url: "https://www.giftly.site/" + path, changeFrequency: "monthly" as const, priority: 0.5 })),
     { url: "https://www.giftly.site/gift-budget-planner", changeFrequency: "monthly", priority: 0.9 },
-    { url: "https://www.giftly.site/blog", changeFrequency: "weekly", priority: 0.9 },
-    ...articles.map((article) => ({ url: "https://www.giftly.site/blog/" + article.slug, changeFrequency: "monthly" as const, priority: 0.8 })),
+    {
+      url: "https://www.giftly.site/blog",
+      images: ["https://www.giftly.site/guides/journal.webp"],
+      changeFrequency: "weekly", priority: 0.9,
+    },
+    ...articles.map(({ slug }) => ({
+      url: "https://www.giftly.site/blog/" + slug,
+      images: ["https://www.giftly.site/guides/" + slug + ".webp"],
+      changeFrequency: "monthly" as const, priority: 0.8,
+    })),
     {
       url: "https://www.giftly.site/",
       changeFrequency: "weekly",
@@ -15,16 +23,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: "https://www.giftly.site/christmas-gift-ideas",
+      images: ["https://www.giftly.site/guides/christmas-gifts-that-feel-expensive.webp"],
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: "https://www.giftly.site/birthday-gift-ideas",
+      images: ["https://www.giftly.site/guides/birthday.webp"],
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: "https://www.giftly.site/gifts-for-him",
+      images: ["https://www.giftly.site/guides/for-him.webp"],
       changeFrequency: "weekly",
       priority: 0.9,
     },

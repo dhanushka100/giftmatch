@@ -1,28 +1,73 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { articles } from "./articles";
 import { JournalGrid } from "./journal-grid";
 
+const title = "Gift Guides by Occasion, Interest and Budget | Giftly Journal";
+const description = "Find birthday gifts, Christmas ideas and DIY projects. Search by recipient or hobby, compare sample budgets and learn how to wrap a gift.";
+const cover = "/guides/journal.webp";
 export const metadata: Metadata = {
- title: "Gift Ideas & Inspiration | Giftly Blog",
- description: "Thoughtful gift guides, DIY ideas, birthday inspiration and seasonal shopping tips.",
- alternates: { canonical: "/blog" },
- openGraph: { title: "Giftly Blog", description: "Gift guides and thoughtful ideas for every occasion.", url: "/blog", type: "website" },
+  title, description,
+  alternates: { canonical: "/blog" },
+  openGraph: { title, description, url: "/blog", type: "website", images: [cover] },
+  twitter: { card: "summary_large_image", title, description, images: [cover] },
 };
+
+const shortcuts = [
+  ["Birthday gifts", "/birthday-gift-ideas"],
+  ["Christmas", "/christmas-gift-ideas"],
+  ["Under $25", "/gifts-under-25"],
+  ["For him", "/gifts-for-him"],
+  ["For her", "/gifts-for-her"],
+  ["Budget planner", "/gift-budget-planner"],
+];
+const highlights = ["last-minute-christmas-gifts", "birthday-gifts-under-25", "diy-gift-basket-ideas"];
+
 export default function Blog() {
- return <main className="min-h-screen bg-[#fcf8f2] text-[#292d28]">
- <div className="mx-auto max-w-6xl px-5 py-8 sm:px-10">
- <nav aria-label="Main navigation" className="flex flex-wrap items-center justify-between gap-4 border-b border-orange-200 pb-5"><Link href="/" className="font-serif text-3xl text-[#224b40]">Giftly.</Link><Link href="/" className="rounded-full bg-[#224b40] px-5 py-3 text-white">Try Gift Finder</Link></nav>
- <header className="my-8 rounded-[2rem] bg-[#e7ede6] px-6 py-12 sm:px-12 sm:py-16"><p className="font-semibold uppercase tracking-widest text-[#8d384e]">The Giftly Journal</p><h1 className="mt-4 max-w-3xl font-serif text-4xl font-normal tracking-tight text-[#224b40] sm:text-6xl">Make every gift a little more meaningful.</h1><p className="mt-5 max-w-2xl text-lg text-stone-700">Thoughtful gift guides, simple DIY projects and inspiration for celebrations of every kind.</p></header>
- <section aria-label="Browse by occasion" className="mb-10 grid gap-4 sm:grid-cols-2">
-  <Link href="/birthday-gift-ideas" className="rounded-2xl border border-orange-200 bg-white p-5 font-semibold underline">Birthday gift ideas by recipient and budget</Link>
-  <Link href="/christmas-gift-ideas" className="rounded-2xl border border-orange-200 bg-white p-5 font-semibold underline">Christmas gift ideas and holiday shopping tips</Link>
- </section>
- <section aria-labelledby="latest">
-  <h2 id="latest" className="mb-6 font-serif text-3xl text-[#224b40]">Explore the gift guides</h2>
-  <JournalGrid articles={articles.map(({slug,category,title,description})=>({slug,category,title,description}))} />
- </section>
- <section className="my-10 rounded-3xl bg-[#f5e5dd] p-7"><h2 className="text-2xl font-bold">Explore more gift ideas</h2><div className="mt-4 flex flex-wrap gap-4 underline">{[["Christmas","/christmas-gift-ideas"],["Birthday","/birthday-gift-ideas"],["Under $25","/gifts-under-25"],["Gift budget planner","/gift-budget-planner"],["For him","/gifts-for-him"],["For her","/gifts-for-her"]].map(([name,url])=><Link key={url} href={url}>{name}</Link>)}</div></section>
- <footer className="flex flex-wrap gap-5 border-t border-orange-200 py-6 text-sm"><Link href="/">Giftly</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></footer>
- </div></main>;
+  const priority = (slug: string) => highlights.includes(slug) ? highlights.indexOf(slug) : highlights.length;
+  const ordered = [...articles].sort((a, b) => priority(a.slug) - priority(b.slug));
+  const collection = {
+    "@context": "https://schema.org", "@type": "CollectionPage", name: title,
+    url: "https://www.giftly.site/blog", description,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: ordered.map((guide, index) => ({
+        "@type": "ListItem", position: index + 1, name: guide.title,
+        url: "https://www.giftly.site/blog/" + guide.slug,
+      })),
+    },
+  };
+  return (
+    <main className="min-h-screen bg-[#fcf8f2] text-[#292d28]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection).replace(/</g, "\\u003c") }} />
+      <div className="mx-auto max-w-6xl px-5 pb-10 sm:px-8">
+        <nav aria-label="Main navigation" className="flex flex-wrap items-center justify-between gap-4 py-6 text-[#224b40]">
+          <Link href="/" className="font-serif text-3xl">Giftly.</Link>
+          <Link href="/gifts" className="ml-auto text-sm font-bold underline underline-offset-4">Browse gifts</Link>
+          <Link href="/" className="rounded-full bg-[#224b40] px-4 py-3 text-sm font-semibold text-white">Gift Finder</Link>
+        </nav>
+        <header className="grid overflow-hidden rounded-3xl bg-[#e8eee4] md:grid-cols-2">
+          <div className="self-center p-6 sm:p-10">
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-[#8c4053]">The Giftly Journal</p>
+            <h1 className="mt-4 font-serif text-4xl leading-[1.05] tracking-tight text-balance text-[#224b40] lg:text-6xl">Gift ideas for the people you know best</h1>
+            <p className="my-5 max-w-md leading-7">Start with a hobby, a spending limit or the time you have left. Find something to buy, make or do together.</p>
+            <a href="#guides" className="inline-block font-semibold text-[#224b40] underline underline-offset-4">Browse all {articles.length} guides ↓</a>
+          </div>
+          <Image src={cover} alt="A green box tied with peach ribbon on a wrapping table" width={612} height={408} unoptimized
+            fetchPriority="high" loading="eager" className="h-44 w-full object-cover sm:h-60 md:h-full" />
+        </header>
+        <nav aria-label="Explore gift ideas" className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-3 border-b border-[#dedbd2] pb-6 text-sm font-semibold text-[#224b40] underline underline-offset-4">
+          {shortcuts.map(([name, href]) => <Link key={href} href={href}>{name}</Link>)}
+        </nav>
+        <section id="guides" aria-label="Gift guide library" className="mt-9 scroll-mt-5">
+          <JournalGrid articles={ordered.map(({slug, category, title, description, coverAlt}) => ({slug, category, title, description, coverAlt}))} />
+        </section>
+        <footer className="mt-10 flex flex-wrap gap-5 border-t border-[#dedbd2] pt-6 text-sm underline">
+          <Link href="/">Giftly</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link>
+          <Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link>
+        </footer>
+      </div>
+    </main>
+  );
 }
