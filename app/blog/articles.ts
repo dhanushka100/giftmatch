@@ -4,6 +4,8 @@ type Article = {
   title: string;
   description: string;
   intro?: string;
+  coverAlt: string;
+  seeAlso: readonly string[];
   sections: readonly {
     heading: string;
     body: string | readonly string[];
@@ -15,6 +17,8 @@ type Article = {
 export const christmasArticles: readonly Article[] = [
   {
     slug: "christmas-gifts-that-feel-expensive",
+    coverAlt: "Ivory parcel with a velvet bow, pine and a brass bell",
+    seeAlso: ["thoughtful-christmas-gifts-under-25", "diy-gift-basket-ideas", "easy-gift-wrapping-ideas"],
     category: "Holiday gifts",
     title: "Christmas Gifts That Feel Expensive but Aren’t",
     description: "Find Christmas gifts that feel special on a modest budget, from well-made kitchen tools to vintage finds you can check in person.",
@@ -56,6 +60,8 @@ export const christmasArticles: readonly Article[] = [
   },
   {
     slug: "gifts-for-someone-who-doesnt-want-anything",
+    coverAlt: "Table set for two by candlelight",
+    seeAlso: ["birthday-gifts-for-dad-who-wants-nothing", "birthday-gifts-for-someone-who-has-everything", "birthday-gifts-for-minimalists"],
     category: "Holiday gifts",
     title: "What to Buy Someone Who Says They Don’t Want Anything",
     description: "Take “I don’t want anything” seriously and find a Christmas gesture that fits, from a simple note to a visit they’d actually enjoy.",
@@ -94,24 +100,25 @@ export const christmasArticles: readonly Article[] = [
   },
   {
     slug: "last-minute-christmas-gifts",
+    coverAlt: "Two croissants in a bakery box tied with a red ribbon",
     category: "Holiday gifts",
-    title: "Forgot to Buy a Christmas Gift? Here Are Some Good Ideas",
-    description: "Find a last-minute Christmas gift by how much time you have, from confirmed local pickup to a digital gift or a January plan.",
+    title: "Last-Minute Christmas Gifts for Tonight or Christmas Eve",
+    description: "Choose a last-minute Christmas gift by the time you have left. Try a local bakery pickup, a digital gift or a January invitation you can write tonight.",
     intro: "It’s Christmas Eve and you’ve just realized there’s one name left on your list. Before you open another shopping tab, work backward from the moment you’ll see them. A pickup order, an email you can send yourself, and a plan for January all solve different versions of the same problem.",
     sections: [
       {
         heading: "A few hours left? Use one confirmed stop",
         body: [
           "Think of a place you’re already passing. A bakery can make sense for a host who’d enjoy breakfast after the guests have gone home. A hobby shop might have the exact sketchbook your sister likes. For pickup, wait for a ready-to-collect message before setting out and confirm the store’s holiday hours. If you’re bringing food, check what works for the household and keep the ingredient label with the gift.",
-          "A recent photo is another option when you can get to a photo counter. Pick one with a story, check that the crop keeps everyone in frame, and order only after the counter confirms when it will be ready. Slip it into a card and write a sentence about the day it was taken.",
-        ],
+          "A recent photo is another option when you can get to a photo counter. Pick one with a story, check that the crop keeps everyone in frame, and order only after the counter confirms when it will be ready. Slip it into a card and write a sentence about the day it was taken."
+        ]
       },
       {
         heading: "Half an hour left? Send something they can open from home",
         body: [
           "Pick a digital gift card from a place you know they use, like their neighborhood bookstore or the restaurant they always choose for lunch. Check that it works at their location and see when the seller says it will arrive. If the checkout lets you send it to yourself and forward it, that gives you a chance to confirm it landed and add your own note.",
-          "Someone who’d enjoy an event may prefer an invitation. If you haven’t checked their schedule, offer two dates and buy the tickets after they choose. Say what you’ll cover so they know what you’re offering. “I’d love to take you to the afternoon show and get coffee afterward. Would either of these Saturdays work?”",
-        ],
+          "Someone who’d enjoy an event may prefer an invitation. If you haven’t checked their schedule, offer two dates and buy the tickets after they choose. Say what you’ll cover so they know what you’re offering. “I’d love to take you to the afternoon show and get coffee afterward. Would either of these Saturdays work?”"
+        ]
       },
       {
         heading: "Already at the gathering? Give them a plan you can keep",
@@ -119,25 +126,49 @@ export const christmasArticles: readonly Article[] = [
         items: [
           "For a host, offer dinner at your place after the holiday and name a dish they like.",
           "For a friend who’s been meaning to go to the used-book sale, offer a ride and an afternoon together.",
-          "For a relative who lives far away, send an invitation to a video call to talk through a recipe or look at family photos together.",
-        ],
+          "For a relative who lives far away, send an invitation to a video call to talk through a recipe or look at family photos together."
+        ]
+      },
+      {
+        heading: "A Christmas morning gift you can pick up tonight",
+        body: "Ask a local bakery to hold two pastries your hosts like. Confirm the holiday closing time and ask how to keep them until morning. Add a paper band around the bakery box and write “Breakfast is covered. I’ll make the coffee.” If the line is out the door, skip the errand and offer to bring breakfast on a day they choose."
+      },
+      {
+        heading: "When the shop closes before you get there",
+        body: "Set a cutoff before you leave home. If the pickup confirmation hasn’t arrived by then, check the cancellation terms before placing a second order. You can still give a real invitation tonight. Write “January breakfast, my treat. Pick a Saturday and I’ll book the table.” Put a reminder in your calendar to follow up."
       },
       {
         heading: "If the gift is already on its way, say so",
-        body: "Give them a card with one clue about what you picked and tell them you’ll send an update when you have a delivery date. You can keep the message simple. “I found something for your garden. It’s still on the way, and I’ll let you know when it’s here.” Then let the conversation move on to Christmas dinner.",
-      },
+        body: "Give them a card with one clue about what you picked and tell them you’ll send an update when you have a delivery date. You can keep the message simple. “I found something for your garden. It’s still on the way, and I’ll let you know when it’s here.” Then let the conversation move on to Christmas dinner."
+      }
     ],
     related: [
-      { href: "/christmas-gift-ideas", label: "Browse the Christmas gift guide by recipient and budget" },
-      { href: "/blog/easy-gift-wrapping-ideas", label: "Quick gift wrapping with supplies you have at home" },
-      { href: "/blog/gifts-for-someone-who-doesnt-want-anything", label: "What to do when someone asks to skip gifts" },
+      {
+        href: "/christmas-gift-ideas",
+        label: "Browse the Christmas gift guide by recipient and budget"
+      },
+      {
+        href: "/blog/easy-gift-wrapping-ideas",
+        label: "Quick gift wrapping with supplies you have at home"
+      },
+      {
+        href: "/blog/gifts-for-someone-who-doesnt-want-anything",
+        label: "What to do when someone asks to skip gifts"
+      }
     ],
+    seeAlso: [
+      "thoughtful-christmas-gifts-under-25",
+      "secret-santa-gifts-for-coworkers",
+      "christmas-gifts-that-feel-expensive"
+    ]
   },
 ];
 
 export const birthdayArticles: readonly Article[] = [
   {
     "slug": "birthday-gifts-under-25",
+    coverAlt: "Tulips in brown paper with a blank gift tag",
+    seeAlso: ["birthday-gifts-for-coworkers-under-25", "birthday-gifts-for-best-friend", "birthday-gifts-for-book-lovers"],
     "category": "Birthday gifts",
     "title": "Thoughtful Birthday Gifts Under $25 (Including Wrapping)",
     "description": "Plan a birthday gift on a $25 total budget with practical ideas for readers, coffee lovers, friends and coworkers.",
@@ -193,6 +224,8 @@ export const birthdayArticles: readonly Article[] = [
   },
   {
     "slug": "birthday-gifts-for-book-lovers",
+    coverAlt: "Clip-on reading light shining on a stack of books",
+    seeAlso: ["diy-gift-basket-ideas", "birthday-gifts-for-minimalists", "birthday-gifts-under-25"],
     "category": "Birthday gifts",
     "title": "Birthday Gifts for Book Lovers Who Already Have Plenty of Books",
     "description": "Choose a reading-related birthday gift by matching book format, reading habits, space and budget.",
@@ -234,6 +267,8 @@ export const birthdayArticles: readonly Article[] = [
   },
   {
     "slug": "birthday-gifts-for-coffee-lovers",
+    coverAlt: "Coffee carafe, paper filter and cup on a wooden counter",
+    seeAlso: ["birthday-gifts-for-home-cooks", "birthday-gifts-for-dad-who-wants-nothing", "diy-gift-basket-ideas"],
     "category": "Birthday gifts",
     "title": "Birthday Gifts for Coffee Lovers: Ideas for Their Actual Coffee Routine",
     "description": "Choose coffee birthday gifts for a commuter, home brewer or casual coffee drinker without buying incompatible equipment.",
@@ -275,6 +310,8 @@ export const birthdayArticles: readonly Article[] = [
 const additionalBirthdayArticles: readonly Article[] = [
   {
     "slug": "birthday-gifts-for-mom",
+    coverAlt: "Yellow tulips in a glass vase on a kitchen counter",
+    seeAlso: ["mothers-day-gifts-on-a-budget", "birthday-gifts-for-home-cooks", "diy-gift-basket-ideas"],
     "category": "Birthday gifts",
     "title": "Birthday Gifts for Mom That Fit Her Everyday Life",
     "description": "Choose a birthday gift for Mom around her interests, the space she has and the time you can share.",
@@ -318,6 +355,8 @@ const additionalBirthdayArticles: readonly Article[] = [
   },
   {
     "slug": "birthday-gifts-for-dad-who-wants-nothing",
+    coverAlt: "Two enamel mugs of coffee on a folded trail map",
+    seeAlso: ["gifts-for-someone-who-doesnt-want-anything", "birthday-gifts-for-minimalists", "birthday-gifts-for-coffee-lovers"],
     "category": "Birthday gifts",
     "title": "Birthday Gifts for Dad Who Says He Wants Nothing",
     "description": "Respect Dad’s request while finding a low-clutter gesture, a shared experience or a genuinely useful gift.",
@@ -361,6 +400,8 @@ const additionalBirthdayArticles: readonly Article[] = [
   },
   {
     "slug": "birthday-gifts-for-girlfriend",
+    coverAlt: "Coastal snapshots in a lavender envelope with pressed daisies",
+    seeAlso: ["valentines-day-gifts-under-50", "birthday-gifts-for-long-distance-friends", "last-minute-birthday-gifts"],
     "category": "Birthday gifts",
     "title": "Birthday Gift Ideas for Your Girlfriend, From Small Surprises to Experiences",
     "description": "Find birthday gifts for a girlfriend based on her interests, your shared memories and a comfortable budget.",
@@ -404,6 +445,8 @@ const additionalBirthdayArticles: readonly Article[] = [
   },
   {
     "slug": "birthday-gifts-for-boyfriend",
+    coverAlt: "Leather tray with a key ring and a pair of headphones",
+    seeAlso: ["birthday-gifts-for-gamers", "valentines-day-gifts-under-50", "birthday-gifts-for-coffee-lovers"],
     "category": "Birthday gifts",
     "title": "Birthday Gift Ideas for Your Boyfriend Based on What He Enjoys",
     "description": "Find useful, personal or experience-based birthday gifts for your boyfriend without guessing tech compatibility or size.",
@@ -447,6 +490,8 @@ const additionalBirthdayArticles: readonly Article[] = [
   },
   {
     "slug": "birthday-gifts-for-best-friend",
+    coverAlt: "Two cones with rainbow sprinkles on a picnic cloth",
+    seeAlso: ["thoughtful-gifts-for-long-distance-friends", "birthday-gifts-under-25", "diy-gift-basket-ideas"],
     "category": "Birthday gifts",
     "title": "Birthday Gifts for Your Best Friend on a Realistic Budget",
     "description": "Celebrate a close friend with a meaningful birthday gift, a shared plan or a small package suited to their interests.",
@@ -490,6 +535,8 @@ const additionalBirthdayArticles: readonly Article[] = [
   },
   {
     "slug": "birthday-gifts-for-coworkers-under-25",
+    coverAlt: "Colored pencils in a canvas roll beside a small gift",
+    seeAlso: ["secret-santa-gifts-for-coworkers", "birthday-gifts-for-coffee-lovers", "easy-gift-wrapping-ideas"],
     "category": "Birthday gifts",
     "title": "Office-Friendly Birthday Gifts for Coworkers Under $25",
     "description": "Choose a modest workplace birthday gift without crossing personal boundaries or exceeding the office budget.",
@@ -533,6 +580,8 @@ const additionalBirthdayArticles: readonly Article[] = [
   },
   {
     "slug": "birthday-gifts-for-long-distance-friends",
+    coverAlt: "Wrapped present packed in confetti for mailing",
+    seeAlso: ["thoughtful-gifts-for-long-distance-friends", "birthday-gifts-for-best-friend", "last-minute-birthday-gifts"],
     "category": "Birthday gifts",
     "title": "Birthday Gifts for Long-Distance Friends That Are Easy to Send",
     "description": "Find mail-friendly, digital and local birthday gift ideas for a friend who lives far away.",
@@ -576,6 +625,8 @@ const additionalBirthdayArticles: readonly Article[] = [
   },
   {
     "slug": "birthday-gifts-for-someone-who-has-everything",
+    coverAlt: "Two handmade bowls and tools at a pottery workshop",
+    seeAlso: ["gifts-for-someone-who-doesnt-want-anything", "birthday-gifts-for-minimalists", "birthday-gifts-for-home-cooks"],
     "category": "Birthday gifts",
     "title": "Birthday Gifts for Someone Who Has Everything",
     "description": "Find low-clutter birthday gestures, useful consumables and experiences for a recipient who already owns plenty.",
@@ -619,6 +670,8 @@ const additionalBirthdayArticles: readonly Article[] = [
   },
   {
     "slug": "birthday-gifts-for-gamers",
+    coverAlt: "Game controller, headphones and a small mint package",
+    seeAlso: ["birthday-gifts-for-boyfriend", "birthday-gifts-for-best-friend", "birthday-gifts-under-25"],
     "category": "Birthday gifts",
     "title": "Birthday Gifts for Gamers: What to Check Before Buying",
     "description": "Choose gamer birthday gifts by platform, play style, desk space and budget.",
@@ -662,6 +715,8 @@ const additionalBirthdayArticles: readonly Article[] = [
   },
   {
     "slug": "birthday-gifts-for-home-cooks",
+    coverAlt: "Skillet, wooden spatula and rosemary on a kitchen table",
+    seeAlso: ["diy-gift-basket-ideas", "birthday-gifts-for-mom", "birthday-gifts-for-coffee-lovers"],
     "category": "Birthday gifts",
     "title": "Birthday Gifts for Home Cooks Who Already Have the Basics",
     "description": "Choose kitchen gifts that match the recipient’s cooking habits, available storage and tools.",
@@ -705,6 +760,8 @@ const additionalBirthdayArticles: readonly Article[] = [
   },
   {
     "slug": "birthday-gifts-for-minimalists",
+    coverAlt: "An olive linen knot around a small gift",
+    seeAlso: ["birthday-gifts-for-someone-who-has-everything", "birthday-gifts-for-dad-who-wants-nothing", "gifts-for-someone-who-doesnt-want-anything"],
     "category": "Birthday gifts",
     "title": "Birthday Gifts for Minimalists: Thoughtful Ideas Without Extra Clutter",
     "description": "Choose practical, consumable or experience-based gifts for someone who prefers to own fewer things.",
@@ -748,6 +805,8 @@ const additionalBirthdayArticles: readonly Article[] = [
   },
   {
     "slug": "same-day-birthday-gifts",
+    coverAlt: "Ribbon and striped tissue paper in a pickup bag at a shop",
+    seeAlso: ["last-minute-birthday-gifts", "birthday-gifts-for-coworkers-under-25", "birthday-gifts-under-25"],
     "category": "Birthday gifts",
     "title": "Same-Day Birthday Gifts When You Cannot Wait for Shipping",
     "description": "Find birthday gifts available through local pickup, digital delivery and small personal gestures.",
@@ -794,6 +853,8 @@ const additionalBirthdayArticles: readonly Article[] = [
 const seasonalArticles: readonly Article[] = [
   {
     "slug": "white-elephant-gifts-under-25",
+    coverAlt: "Striped and dotted presents ready for a gift exchange",
+    seeAlso: ["secret-santa-gifts-for-coworkers", "thoughtful-christmas-gifts-under-25", "easy-gift-wrapping-ideas"],
     "category": "Holiday gifts",
     "title": "White Elephant Gifts Under $25 That People Can Actually Use",
     "description": "Plan an exchange gift that fits a $25 cap, office rules and a broad range of recipients.",
@@ -833,6 +894,8 @@ const seasonalArticles: readonly Article[] = [
   },
   {
     "slug": "valentines-day-gifts-under-50",
+    coverAlt: "Heart-shaped jam cookies in a pink box",
+    seeAlso: ["birthday-gifts-for-girlfriend", "birthday-gifts-for-boyfriend", "thoughtful-gifts-for-long-distance-friends"],
     "category": "Holiday gifts",
     "title": "Valentine’s Day Gifts Under $50 for 2027",
     "description": "Plan a thoughtful Valentine’s Day gift for February 14, 2027, without exceeding your budget.",
@@ -872,6 +935,8 @@ const seasonalArticles: readonly Article[] = [
   },
   {
     "slug": "mothers-day-gifts-on-a-budget",
+    coverAlt: "A breakfast tray with roses, toast and berries",
+    seeAlso: ["birthday-gifts-for-mom", "diy-gift-basket-ideas", "birthday-gifts-for-minimalists"],
     "category": "Holiday gifts",
     "title": "Mother’s Day Gift Ideas on a Budget",
     "description": "Find thoughtful Mother’s Day ideas based on interests, shared time and practical needs.",
@@ -916,47 +981,68 @@ export const articles: readonly Article[] = [
   ...seasonalArticles,
   ...birthdayArticles,
 {
-  "slug": "secret-santa-gifts-for-coworkers",
-  "category": "Holiday gifts",
-  "title": "Secret Santa Gifts for Coworkers on a Small Budget",
-  "description": "Choose office-friendly Secret Santa gifts without overspending or making the recipient uncomfortable.",
-  "intro": "An office gift exchange is not the place to guess someone’s clothing size or buy an elaborate joke. Start with the agreed spending limit, the recipient’s everyday habits and the rules of the exchange.",
-  "sections": [
+  slug: "secret-santa-gifts-for-coworkers",
+  coverAlt: "A blue notebook tied with twine and a pen, next to a clementine",
+  category: "Holiday gifts",
+  title: "Secret Santa Gifts for Coworkers Under $10, $15 or $25",
+  description: "Match a $10, $15 or $25 Secret Santa limit to a coworker’s daily routine, including quiet options for a remote team or someone you barely know.",
+  intro: "You drew someone from another department and all you know is that they take notes in every meeting. That’s enough to work with. Start with a detail you’ve actually noticed, then choose a gift you’d feel comfortable watching them open in front of the team.",
+  sections: [
     {
-      "heading": "Start with the office rules",
-      "body": "Check whether the limit includes tax, whether food is allowed, and whether gifts need to be anonymous. If the limit is $20, leave room for wrapping and sales tax rather than spending the entire amount on the item. A thoughtful note can make a modest gift feel finished without adding much cost."
+      heading: "Start with the office rules",
+      body: "Check whether the limit includes tax, whether food is allowed, and whether gifts need to be anonymous. If the limit is $20, leave room for wrapping and sales tax rather than spending the entire amount on the item. A thoughtful note can make a modest gift feel finished without adding much cost."
     },
     {
-      "heading": "Pick something useful at work",
-      "body": "A small desk item is a better fit when you have seen the person use something similar. Look for a notebook that opens flat, a pen with a comfortable grip, or a reusable cable organizer for someone who regularly carries chargers. Avoid large desk decorations when you do not know how much space they have.",
-      "items": [
+      heading: "Pick something useful at work",
+      body: "A small desk item is a better fit when you have seen the person use something similar. Look for a notebook that opens flat, a pen with a comfortable grip, or a reusable cable organizer for someone who regularly carries chargers. Avoid large desk decorations when you do not know how much space they have.",
+      items: [
         "For a tea drinker, choose a flavor they have mentioned and check the ingredients.",
         "For a reader, a simple bookmark and a bookstore gift card can work within the agreed limit.",
         "For a remote coworker, consider a digital gift card if the organizer permits it."
       ]
     },
     {
-      "heading": "Avoid awkward assumptions",
-      "body": "Skip scented products if you do not know the recipient’s preferences. Food allergies, dietary practices and workplace alcohol rules can make apparently ordinary gifts unsuitable. A joke gift should never rely on someone’s appearance, age or personal relationships. If you are unsure, a neutral consumable or a practical item is a reasonable choice."
+      heading: "Avoid awkward assumptions",
+      body: "Skip scented products if you do not know the recipient’s preferences. Food allergies, dietary practices and workplace alcohol rules can make apparently ordinary gifts unsuitable. A joke gift should never rely on someone’s appearance, age or personal relationships. If you are unsure, a neutral consumable or a practical item is a reasonable choice."
     },
     {
-      "heading": "Make it ready for the exchange",
-      "body": "Remove or cover the price tag, retain the receipt where possible, and wrap the gift in a way that does not reveal the contents. Follow the organizer’s labeling instructions. If you are exchanging gifts remotely, confirm the delivery deadline and use the approved process for addresses rather than requesting a colleague’s home address publicly."
+      heading: "Pick the spending limit first",
+      body: "These examples use spending caps, not quotes from stores. Leave the balance for sales tax or packaging. If the organizer sets a strict maximum, check whether delivery counts.",
+      items: [
+        "Under $10. For the person who always borrows a pen, spend up to $6 on a pair of smooth pens and tuck them into a folded paper sleeve. Keep $4 in reserve.",
+        "Under $15. For a commuter, try an $8 zip pouch and $3 worth of reusable cable ties. Leave $4 for extras. A slim pouch fits a laptop bag better than a desk organizer.",
+        "Under $25. For a teammate who sketches ideas on scrap paper, put $12 toward a lay-flat notebook and $7 toward a fine-tip pen. That leaves $6 for tax, a bag or a gift receipt."
+      ]
+    },
+    {
+      heading: "If the exchange is remote",
+      body: "Ask the organizer whether digital gifts are allowed. A credit for a café near their office may be useless on a remote day. Choose a store they can access from their location, confirm the currency, and check whether the delivery email reveals your name. For an anonymous exchange, have the organizer handle delivery."
+    },
+    {
+      heading: "Make it ready for the exchange",
+      body: "Remove or cover the price tag, retain the receipt where possible, and wrap the gift in a way that does not reveal the contents. Follow the organizer’s labeling instructions. If you are exchanging gifts remotely, confirm the delivery deadline and use the approved process for addresses rather than requesting a colleague’s home address publicly."
     }
   ],
-  "related": [
+  related: [
     {
-      "href": "/gifts-under-25",
-      "label": "Gift ideas under $25"
+      href: "/gifts-under-25",
+      label: "Gift ideas under $25"
     },
     {
-      "href": "/blog/easy-gift-wrapping-ideas",
-      "label": "Simple wrapping ideas"
+      href: "/blog/easy-gift-wrapping-ideas",
+      label: "Simple wrapping ideas"
     }
+  ],
+  seeAlso: [
+    "white-elephant-gifts-under-25",
+    "birthday-gifts-for-coworkers-under-25",
+    "thoughtful-christmas-gifts-under-25"
   ]
 },
 {
   "slug": "thoughtful-gifts-for-long-distance-friends",
+  coverAlt: "Mountain photos tied together in a small mailing box",
+  seeAlso: ["birthday-gifts-for-long-distance-friends", "birthday-gifts-for-best-friend", "birthday-gifts-for-girlfriend"],
   "category": "Birthday gifts",
   "title": "Thoughtful Gifts for Long-Distance Friends",
   "description": "Find gifts that make sense across time zones, shipping distances and different budgets.",
@@ -997,32 +1083,160 @@ export const articles: readonly Article[] = [
 },
 
   ...christmasArticles,
-  { slug: "thoughtful-christmas-gifts-under-25", category: "Holiday gifts", title: "Thoughtful Christmas Gifts Under $25", description: "Practical and personal holiday gift ideas for a small budget, plus a simple shopping checklist.", sections: [
-    { heading: "Start with their everyday routine", body: "A useful gift is often something that solves a small recurring problem. For a commuter, consider a reusable travel mug or a compact cable organizer. For a reader, a book light or a paperback from their wish list can be more thoughtful than a generic gift set. Check the recipient’s preferences before choosing colors, sizes or scents." },
-    { heading: "Build a small, personal gift", body: "Combine a favorite snack with a handwritten note, or pair a recipe card with a small kitchen accessory. Set aside part of your budget for packaging and sales tax. A reusable bag or a piece of kraft paper can look polished without adding much cost." },
-    { heading: "Ideas by recipient", body: "For a coworker: a notebook, desk plant or tea sampler. For a friend: a photo print, puzzle or movie-night snack bundle. For a parent: a framed family photo, gardening gloves or a homemade recipe collection. For a partner: a handwritten letter with a planned activity you can enjoy together." },
-    { heading: "Before you buy", body: "Compare the final price including shipping and tax, verify delivery before Christmas, and check return terms. These are gift concepts rather than verified product offers, so prices and availability will vary." },
-    {"heading":"Four sample budgets you can adapt","body":"These are spending allocations, not checked store prices. Start with what you have at home, then shop locally or compare total checkout prices.","items":["Reader: $12 for a used book, $3 for a bookmark, $5 for tea, and $5 for tax or wrapping.","Coworker: $10 for a notebook, $5 for a pen, $4 for a snack, and $6 for costs or savings.","Family member: $8 for a frame, $4 for a photo print, $3 for a card, and $10 for delivery or savings.","Cook: $10 for a favorite ingredient, $7 for a useful utensil, $3 for a recipe card and wrapping, and $5 for costs."]}
-  ] },
-  { slug: "diy-gift-basket-ideas", category: "DIY gifts", title: "How to Make a Thoughtful DIY Gift Basket", description: "Create a personal gift basket with a clear theme, a realistic budget and simple wrapping.", sections: [
-    { heading: "Choose a theme first", body: "A good basket feels like one gift rather than a random assortment. Pick a movie night, cozy reading evening, coffee break or creative afternoon. Think about what the recipient will actually use and avoid items that duplicate what they already own." },
-    { heading: "Divide your budget", body: "For a $25 target, you could reserve about $5 for a container and wrapping, $15 for the main contents and $5 for a personal finishing touch. Adjust those amounts based on local prices and reuse a clean box or basket if possible." },
-    { heading: "Arrange and wrap", body: "Place heavier items at the bottom, taller items behind smaller ones, and cushion fragile objects with paper. Add a handwritten tag explaining the theme. If including food, keep original ingredient labels and check dietary restrictions." },
-    { heading: "Make it personal", body: "Include a short recommendation, a shared memory or a recipe. A coffee basket might contain a favorite coffee, a mug and a card with a suggested weekend breakfast. Avoid perishable items if the basket must travel or sit unopened." },
-    {"heading":"Assemble a $25 reading basket","body":["Choose a clean shoebox or reusable bag you already own. Allocate $12 to a book, $5 to a snack or drink they like, $3 to a bookmark or note, and $5 to wrapping, estimated tax or delivery. Adjust the allocations if checkout prices are higher.","Stand the book against the back of the container and place sealed food beside it, not on top of the cover. Fill empty space with folded scrap paper. Before wrapping, lift the container from its base and gently tilt it to check that nothing shifts."],"items":["If you don't know what they read, swap the book for a voucher to their favorite bookstore.","If the basket will be mailed, use a snug shipping box instead of relying on decorative wrapping for protection.","Leave ingredient labels attached and skip items requiring refrigeration."]}
-  ] },
-  { slug: "last-minute-birthday-gifts", category: "Birthday gifts", title: "Last-Minute Birthday Gifts That Still Feel Personal", description: "Easy birthday gift ideas for when delivery time is limited.", sections: [
-    { heading: "Choose experiences over rushed shipping", body: "A planned meal, museum visit or afternoon together can be arranged without waiting for a parcel. Check opening hours and accessibility, and offer a flexible date so the recipient can choose what works." },
-    { heading: "Use digital gifts carefully", body: "An e-gift card to a favorite bookstore or hobby store is useful if you know the recipient shops there. Check geographic restrictions, expiration rules and the email address before buying. Add a personal message explaining why you chose it." },
-    { heading: "Shop locally with a plan", body: "A bakery treat, flowers, a paperback or a small hobby accessory can work well. Confirm allergies or dietary restrictions where relevant, and prioritize a recipient’s preferences over convenience." },
-    { heading: "Add a meaningful note", body: "Write down a specific memory, something you appreciate about the person and a wish for the year ahead. Even a simple gift can feel intentional when the message is personal." },
-    {"heading":"Choose based on how much time you have","body":"If you have less than an hour, focus on gifts that can be confirmed immediately. If you have an afternoon, call a nearby store to check stock before traveling. For next-day birthdays, compare actual delivery commitments instead of assuming expedited shipping will arrive on time.","items":["15 minutes: send a personal note plus a voucher with verified digital delivery.","Two hours: reserve a book or bakery item for local pickup, then write a card before you leave.","One day: arrange an outing with a flexible date or assemble a small bundle using items you can obtain locally."]}
-  ] },
-  { slug: "easy-gift-wrapping-ideas", category: "Gift wrapping", title: "Easy Gift Wrapping Ideas Without Expensive Supplies", description: "Use paper, fabric and reusable containers to make presents look thoughtful.", sections: [
-    { heading: "Start with what you have", body: "Gather clean kraft paper, ribbon, string, a gift bag or a scarf that can be part of the gift. Choose one or two colors so the finished package looks coordinated. Avoid using newspaper directly against delicate fabrics that might pick up ink." },
-    { heading: "Wrap awkward shapes", body: "Use a small box or bag for irregular objects instead of forcing paper around them. Add cushioning around fragile items and keep the package compact. For fabric wrapping, use a square cloth and tie opposite corners securely." },
-    { heading: "Make a simple tag", body: "Cut a tag from sturdy scrap card, punch a hole and attach it with string. A handwritten name and a short message are enough. Keep loose decorations away from gifts intended for young children or pets." },
-    { heading: "Reuse after the celebration", body: "Save undamaged bags, ribbons and boxes for future gifts. Separate decorative materials according to local recycling guidance, since coated paper, glitter and mixed materials may not be accepted." },
-    {"heading":"Measure paper before cutting","body":["For a rectangular box, lay the paper face down. Wrap the paper around the four long sides and mark a small overlap for tape. At each open end, leave enough paper to cover the end when folded; test the fold before cutting off extra paper.","For a box that is 8 inches long, 5 inches wide and 3 inches high, start by testing a sheet about 17 inches around the short-side perimeter (2 × 5 + 2 × 3 plus overlap) and about 14 inches along its length. Actual allowances depend on the folding method and paper thickness.","If there is not enough paper, rotate the box and try a different orientation before cutting. Use a fabric wrap or a reusable bag for irregular shapes rather than joining many scraps with tape."]}
-  ] }
+  {
+    slug: "thoughtful-christmas-gifts-under-25",
+    coverAlt: "A cream book tied with a red ribbon next to a cup of tea",
+    category: "Holiday gifts",
+    title: "Christmas Gifts Under $25, With Room for Wrapping",
+    description: "Plan a $25 Christmas gift for a reader, cook, coworker or relative. Four sample budgets leave room for wrapping, tax or delivery.",
+    sections: [
+      {
+        heading: "Four ways to divide $25",
+        body: "These are spending limits in US dollars, not live prices. Keep any leftover money. If shipping runs high, drop the smaller item or arrange pickup.",
+        items: [
+          "For a reader, allow $12 for a used book, $3 for a bookmark and $5 for tea. Keep $5 for tax and wrapping. Mark a page you think they’ll love with a removable note.",
+          "For a coworker, set aside $10 for a pocket notebook, $5 for a pen and $4 for a snack they like. The remaining $6 covers extras. Skip the snack if you’re unsure about ingredients.",
+          "For a relative, budget $8 for a frame, $4 for a print and $3 for a card. That leaves $10 for packing and delivery. Write the names and year on the back of the photo.",
+          "For a cook, pair a favorite ingredient up to $10 with a $7 utensil. Use up to $3 for a recipe card and paper, leaving $5 for other costs. Write down the dish you remember them making."
+        ]
+      },
+      {
+        heading: "What if the limit is closer to $10?",
+        body: "A family recipe costs very little to copy. Ask the person who usually cooks it for the detail the recipe leaves out, like the color of the onions when the heat goes off. Write that in the margin. If you have room in the budget, add one ingredient they can use that week."
+      },
+      {
+        heading: "A simple swap for a mailed gift",
+        body: "A frame needs padding and a box. For a friend across the country, put two prints in a rigid mailer instead. Label one “where we started” and the other “where we should go next.” Check the postage before you buy a card."
+      },
+      {
+        heading: "Check the total at checkout",
+        body: "If the book, tea and bookmark come to $20 and shipping costs $6, the bundle is already over budget. Leave out the bookmark and use the back of a holiday card to make one. Check the final total with tax and confirm the pickup or delivery date."
+      }
+    ],
+    intro: "A $24.99 gift can break a $25 limit before you leave the store. If you have $25 for the whole exchange, put $5 aside first. Then use the remaining $20 to solve one small problem for the person you drew.",
+    seeAlso: [
+      "christmas-gifts-that-feel-expensive",
+      "secret-santa-gifts-for-coworkers",
+      "last-minute-christmas-gifts"
+    ]
+  },
+  {
+    slug: "diy-gift-basket-ideas",
+    coverAlt: "Reading basket with a book, floral bookmark, honey and tea",
+    category: "DIY gifts",
+    title: "DIY Gift Basket Ideas With $15, $25 and $40 Plans",
+    description: "Build a movie night, reading or breakfast basket from a short shopping list. See how to divide the budget, arrange each item and pack it for travel.",
+    sections: [
+      {
+        heading: "Choose a container before buying the extras",
+        body: "Set the largest item on a table. Fit a clean shoebox, small tray or reusable bag around it. A deep basket can swallow a small gift, so try a shallow lid with a folded tea towel inside. Use a container you own to leave more of the budget for what goes in it."
+      },
+      {
+        heading: "Three shopping lists for different budgets",
+        body: "These are sample US spending limits. Each assumes a reused container and hand delivery. Adjust for local prices and keep some money back for checkout.",
+        items: [
+          "$15 movie night. Allow $4 for popcorn, $3 for their favorite candy and $5 for a movie rental. Save $3 for tax or wrapping. Write two film options on the back of the invitation.",
+          "$25 reading afternoon. Put $12 toward a secondhand book, $5 toward tea and $3 toward a bookmark. Leave $5 for extras. Choose a store credit if you aren’t sure which books they own.",
+          "$40 slow breakfast. Plan for $12 of coffee, $8 of jam, $8 of bakery goods and a $7 tea towel. Keep $5 in reserve. Choose the grind to match their brewer and confirm dietary preferences."
+        ]
+      },
+      {
+        heading: "Pack a reading basket in three passes",
+        body: [
+          "Stand the book against the back of the box. Set any heavy jar flat at the bottom beside the book and separate it from the cover with a folded cloth. Keep food sealed with the ingredient labels intact.",
+          "Bring the small things forward. Slide the bookmark into the first chapter and leave the top visible. Use folded paper below the tea so the label peeks over the rim.",
+          "Lift the whole thing from its base, take a few steps and set it down. If anything clinks or slides, fill the gap with paper. Tie the ribbon around the container so the reader can lift the book out easily."
+        ]
+      },
+      {
+        heading: "If it has to go through the mail",
+        body: "A flat version travels better. Swap the jar for sealed tea bags, leave out perishable items and use a snug shipping box. Check the cost of mailing the filled box before you commit to a heavy hardcover. A handwritten reading date can take the place of a second book."
+      }
+    ],
+    intro: "Pick the first thing you want them to take out of the basket. For a rainy Sunday that might be a paperback. Everything else should make it easier to sit down and start reading. If you can’t say what an item adds to that afternoon, leave it on the shelf.",
+    seeAlso: [
+      "easy-gift-wrapping-ideas",
+      "birthday-gifts-for-book-lovers",
+      "birthday-gifts-for-coffee-lovers"
+    ]
+  },
+  {
+    slug: "last-minute-birthday-gifts",
+    coverAlt: "Pink cupcake with a birthday candle beside a floral envelope",
+    category: "Birthday gifts",
+    title: "Last-Minute Birthday Gifts That Still Feel Personal",
+    description: "Turn a memory into a birthday gift in 15 minutes, two hours or one evening. Use these sample notes and plans even when there’s no time to shop.",
+    sections: [
+      {
+        heading: "15 minutes to make a three-photo card",
+        body: "Pick a photo from the day you met, one ordinary moment and one place you want to revisit. Put them in a message with a line beneath each. For the last photo, offer an actual date. “We still owe that diner a second chance. Can I take you there for pancakes on Sunday?”"
+      },
+      {
+        heading: "Two hours to recreate a small tradition",
+        body: "Pick one part of a day they loved. Get the same bakery roll you used to split on the way to class, or pull together three songs from a road trip. Add a short note about the part you remember. If the bakery is closed, write an invitation to go together when it opens."
+      },
+      {
+        heading: "One evening to build a birthday hour",
+        body: "Draw three small tickets on a sheet of card. Make each one a thing you can do together in under an hour. Give them a choice and take care of the planning yourself.",
+        items: [
+          "For a parent, offer a walk through the old neighborhood and a stop at their favorite bench.",
+          "For a friend, host a living-room screening of a show you used to watch together.",
+          "For a partner, offer to make a favorite breakfast and take care of the dishes."
+        ]
+      },
+      {
+        heading: "What to write when you’re far away",
+        body: "Record a short voice note. Start with “I still laugh when I remember…” and tell the story in your own words. End with a choice of two call times in their time zone. Send the birthday message now, even if the parcel arrives later."
+      },
+      {
+        heading: "If they asked for no gifts",
+        body: "Take them at their word. A private message about a specific thing they did for you can stand on its own. Skip the surprise delivery or public tribute unless you know they would enjoy it."
+      }
+    ],
+    intro: "If the party starts in an hour, open your camera roll. Look for a picture that only the two of you would find funny. A good last-minute birthday present often starts with a story you can tell in one sentence.",
+    seeAlso: [
+      "same-day-birthday-gifts",
+      "birthday-gifts-for-long-distance-friends",
+      "birthday-gifts-for-best-friend"
+    ]
+  },
+  {
+    slug: "easy-gift-wrapping-ideas",
+    coverAlt: "A box wrapped in blue floral paper beside scissors and ribbon",
+    category: "Gift wrapping",
+    title: "How to Wrap a Gift Box With Paper You Already Have",
+    description: "Measure paper for a box, make tidy folds and wrap odd shapes with a scarf. Includes a worked example for an 8 by 5 by 3 inch box.",
+    sections: [
+      {
+        heading: "Measure around the box",
+        body: "Set the box upside down on the plain side of the paper so the seam ends up underneath. Wrap around the width and height twice, then allow about an inch for the overlap. Along the length, start with an extra box height at each end. You can trim that part once you see the folds.",
+        items: [
+          "For a box 8 inches long, 5 inches wide and 3 inches high, the paper needs to go 5 + 3 + 5 + 3 inches around the box. Add one inch of overlap for a total of 17 inches.",
+          "The other direction starts at 8 + 3 + 3 inches, or 14 inches. Test a 17 by 14 inch sheet before trimming. Thick paper may need slightly more room."
+        ]
+      },
+      {
+        heading: "Make one straight seam",
+        body: "Crease the first edge against the box and hold it with a small piece of tape. Fold the cut edge of the second side under by about half an inch. Bring that clean fold over the first edge, smooth the paper from the center outward and tape the seam."
+      },
+      {
+        heading: "Fold the ends without bunching",
+        body: "Press the left and right sides inward at one open end. Run a finger down the diagonal creases to form a top and bottom flap. Fold the top down, then bring the bottom flap up over it. If a flap extends past the face of the box, trim it or tuck the tip under. Repeat at the other end."
+      },
+      {
+        heading: "If the paper is too short",
+        body: "Bridge a narrow gap with a contrasting strip cut from a paper bag. Fold both long edges of the strip under, center it on the gap and tape it to the paper on both sides. Tie string along the middle and slip a card beneath it."
+      },
+      {
+        heading: "A reusable wrap for awkward shapes",
+        body: "Put a mug or jar upright in the center of a square scarf. Bring opposite corners together and knot them, then repeat with the remaining corners. Carry the gift from underneath. For an item that needs protection in transit, use a padded box instead."
+      }
+    ],
+    intro: "The moment to check your paper is before you cut it. Put the box in the middle of the sheet, pull the long edges over it and pinch the overlap with your fingers. If you can’t get the edges to meet, try turning the box a quarter turn.",
+    seeAlso: [
+      "diy-gift-basket-ideas",
+      "christmas-gifts-that-feel-expensive",
+      "white-elephant-gifts-under-25"
+    ]
+  }
 ];

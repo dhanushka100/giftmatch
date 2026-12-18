@@ -663,8 +663,8 @@ export default function Home() {
         {/* decorative background */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_15%,#e9eddf,transparent_38%),radial-gradient(circle_at_90%_10%,#f7e3d7,transparent_35%)]" />
 
-        <header className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 border-b border-[#dedbd2] px-5 py-5">
-          <Link href="/" className="text-2xl font-bold text-[#224b40]">🎁 Gift<span className="text-[#8c4053]">ly</span></Link>
+        <header className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-b border-[#dedbd2] px-5 py-5">
+          <Link href="/" className="whitespace-nowrap text-2xl font-bold text-[#224b40]">🎁 Gift<span className="text-[#8c4053]">ly</span></Link>
           <nav aria-label="Public resources" className="flex flex-wrap items-center justify-end gap-3 text-sm font-semibold text-[#49544a]">
             <a href="#public-resources" className="underline underline-offset-4">Gift guides &amp; tools</a>
             <Link href="/blog" className="rounded-full border border-[#224b40]/30 px-3 py-2 hover:bg-white">Journal</Link>
@@ -686,12 +686,12 @@ export default function Home() {
               to narrow down your choices by age and interests.
             </p>
 
-            <p className="mt-4 text-sm leading-6 text-[#596258]">Giftly is your free gift finder. Create an account, sign in, or continue as a guest to open your Giftly dashboard.</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-2 text-xs font-semibold text-[#224b40] lg:justify-start">
-              <span className="rounded-full border border-[#d8dfd4] bg-white/80 px-3 py-2">✓ Personalized gift matches</span>
-              <span className="rounded-full border border-[#d8dfd4] bg-white/80 px-3 py-2">✓ Free public gift guides</span>
-              <span className="rounded-full border border-[#d8dfd4] bg-white/80 px-3 py-2">✓ Browse by occasion and budget</span>
-            </div>
+            <nav aria-label="Popular gift guides" className="mt-5 flex flex-wrap justify-center gap-2 text-sm font-semibold lg:justify-start">
+              <Link className="rounded-full bg-[#224b40] px-4 py-3 text-white hover:bg-[#356153]" href="/birthday-gift-ideas">Birthday gifts</Link>
+              <Link className="rounded-full border border-[#9eafa1] bg-white/80 px-4 py-3 text-[#224b40]" href="/christmas-gift-ideas">Christmas gifts</Link>
+              <Link className="rounded-full border border-[#9eafa1] bg-white/80 px-4 py-3 text-[#224b40]" href="/gifts-under-25">Under $25</Link>
+            </nav>
+            <p className="mt-5 text-sm leading-6 text-[#596258]">Read the guides for free. For personalized matches, sign in or continue as a guest.</p>
           </div>
 
           {/* Right: auth card */}

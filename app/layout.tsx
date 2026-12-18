@@ -4,13 +4,15 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SiteAdsterraBanner } from "./_components/site-adsterra-banner";
 
+const title = "Giftly | Free Gift Finder and Birthday Gift Ideas";
+const description = "Find gifts by recipient, hobby and budget. Browse birthday ideas, Christmas gifts and picks under $25, or use Giftly’s free gift finder as a guest.";
+const images = ["/guides/journal.webp"];
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.giftly.site"),
 
-  title: "Giftly - Gift Finder & Personalized Gift Ideas",
-
-  description:
-    "Find the perfect gift for anyone with Giftly. Discover personalized birthday, anniversary, Christmas, and unique gift ideas based on interests, age, and budget.",
+  title,
+  description,
 
   keywords: [
     "gift ideas",
@@ -40,21 +42,13 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Giftly - Find the Perfect Gift for Anyone",
-    description:
-      "Discover personalized gift ideas for every occasion and budget.",
+    title, description, images,
     url: "https://www.giftly.site/",
     siteName: "Giftly",
     type: "website",
     locale: "en_US",
   },
-
-  twitter: {
-    card: "summary",
-    title: "Giftly - Find the Perfect Gift",
-    description:
-      "Discover personalized gift ideas for friends, family, and every occasion.",
-  },
+  twitter: { card: "summary_large_image", title, description, images },
 };
 
 export default function RootLayout({
