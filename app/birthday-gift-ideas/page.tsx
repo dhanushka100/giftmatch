@@ -2,6 +2,7 @@ import { GuideHero } from "../_components/guide-hero";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { articles } from "../blog/articles";
+import { GuideCard } from "../blog/guide-card";
 
 const budgets = [
   {
@@ -104,12 +105,9 @@ export default function BirthdayGiftIdeas() {
 
       <section className="mx-auto max-w-6xl px-6 py-12">
         <h2 className="mb-6 text-3xl font-black">Birthday guides by interest and budget</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {articles.filter(article => article.category === "Birthday gifts").map(article => (
-            <article key={article.slug} className="rounded-xl border border-[#dedbd2] bg-white p-5">
-              <h3 className="text-xl font-bold"><Link className="underline" href={"/blog/" + article.slug}>{article.title}</Link></h3>
-              <p className="mt-3 text-[#405149]">{article.description}</p>
-            </article>
+            <GuideCard key={article.slug} guide={article} />
           ))}
         </div>
         <div className="mt-6 flex flex-wrap gap-5 text-[#405149] underline">

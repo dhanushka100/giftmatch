@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+
+const cover = {
+  url: "/guides/under-25.webp",
+  alt: "Green teacup, a book tied with blue string and a pressed-flower bookmark",
+  width: 900, height: 600,
+};
 
 export const metadata: Metadata = {
   title: {
@@ -17,7 +24,9 @@ export const metadata: Metadata = {
     url: "https://www.giftly.site/gifts-under-25",
     siteName: "Giftly",
     type: "website",
+    images: [cover],
   },
+  twitter: { card: "summary_large_image", images: [cover], title: "Best Gifts Under $25 | Giftly" },
 };
 
 export default function GiftsUnder25() {
@@ -109,30 +118,40 @@ export default function GiftsUnder25() {
         </Link>
       </nav>
 
-      <section className="mx-auto max-w-5xl px-6 py-20 text-center">
-        <div className="mb-6 text-7xl">🎁💵</div>
+      <header className="mx-auto grid max-w-6xl items-center gap-7 px-6 py-8 md:grid-cols-2 md:gap-12 md:py-12">
+        <div>
+          <p className="mb-4 font-bold text-green-400">
+            AFFORDABLE GIFT GUIDE
+          </p>
 
-        <p className="mb-4 font-bold text-green-400">
-          AFFORDABLE GIFT GUIDE
-        </p>
+          <h1 className="text-balance text-4xl font-black lg:text-6xl">
+            Best Gifts Under $25
+          </h1>
 
-        <h1 className="text-4xl font-black md:text-6xl">
-          Best Gifts Under $25
-        </h1>
+          <p className="mt-5 max-w-xl text-lg text-purple-200">
+            Discover thoughtful, creative and affordable gifts
+            for friends, family and everyone you love.
+            Find meaningful presents without overspending.
+          </p>
 
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-purple-200">
-          Discover thoughtful, creative and affordable gifts
-          for friends, family and everyone you love.
-          Find meaningful presents without overspending.
-        </p>
-
-        <Link
-          href="/"
-          className="mt-8 inline-block rounded-xl bg-green-700 px-8 py-4 font-bold hover:bg-green-600"
-        >
-          Find Affordable Gifts →
-        </Link>
-      </section>
+          <Link
+            href="/"
+            className="mt-6 inline-block rounded-xl bg-green-700 px-8 py-4 font-bold hover:bg-green-600"
+          >
+            Find Affordable Gifts →
+          </Link>
+        </div>
+        <Image
+          src={cover.url}
+          alt={cover.alt}
+          width={cover.width}
+          height={cover.height}
+          unoptimized
+          loading="eager"
+          fetchPriority="high"
+          className="aspect-[3/2] w-full rounded-3xl object-cover"
+        />
+      </header>
 
       <section className="mx-auto max-w-6xl px-6 py-12">
         <h2 className="mb-4 text-center text-3xl font-black">

@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+
+const cover = {
+  url: "/guides/for-her.webp",
+  alt: "Pearl pendant in a velvet box beside pink and peach roses",
+  width: 900, height: 600,
+};
 
 export const metadata: Metadata = {
   title: {
@@ -17,7 +24,9 @@ export const metadata: Metadata = {
     url: "https://www.giftly.site/gifts-for-her",
     siteName: "Giftly",
     type: "website",
+    images: [cover],
   },
+  twitter: { card: "summary_large_image", images: [cover], title: "Thoughtful Gifts for Her | Giftly" },
 };
 
 export default function GiftsForHer() {
@@ -109,30 +118,40 @@ export default function GiftsForHer() {
         </Link>
       </nav>
 
-      <section className="mx-auto max-w-5xl px-6 py-20 text-center">
-        <div className="mb-6 text-7xl">👩🎁</div>
+      <header className="mx-auto grid max-w-6xl items-center gap-7 px-6 py-8 md:grid-cols-2 md:gap-12 md:py-12">
+        <div>
+          <p className="mb-4 font-bold text-pink-400">
+            GIFT GUIDE FOR WOMEN
+          </p>
 
-        <p className="mb-4 font-bold text-pink-400">
-          GIFT GUIDE FOR WOMEN
-        </p>
+          <h1 className="text-balance text-4xl font-black lg:text-6xl">
+            Thoughtful Gifts for Her
+          </h1>
 
-        <h1 className="text-4xl font-black md:text-6xl">
-          Thoughtful Gifts for Her
-        </h1>
+          <p className="mt-5 max-w-xl text-lg text-purple-200">
+            Discover thoughtful, unique and affordable gifts
+            for girlfriends, wives, moms and friends.
+            Find inspiration for every personality and budget.
+          </p>
 
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-purple-200">
-          Discover thoughtful, unique and affordable gifts
-          for girlfriends, wives, moms and friends.
-          Find inspiration for every personality and budget.
-        </p>
-
-        <Link
-          href="/"
-          className="mt-8 inline-block rounded-xl bg-pink-600 px-8 py-4 font-bold hover:bg-pink-500"
-        >
-          Find Your Perfect Gift →
-        </Link>
-      </section>
+          <Link
+            href="/"
+            className="mt-6 inline-block rounded-xl bg-pink-600 px-8 py-4 font-bold hover:bg-pink-500"
+          >
+            Find Your Perfect Gift →
+          </Link>
+        </div>
+        <Image
+          src={cover.url}
+          alt={cover.alt}
+          width={cover.width}
+          height={cover.height}
+          unoptimized
+          loading="eager"
+          fetchPriority="high"
+          className="aspect-[3/2] w-full rounded-3xl object-cover"
+        />
+      </header>
 
       <section className="mx-auto max-w-6xl px-6 py-12">
         <h2 className="mb-8 text-center text-3xl font-black">

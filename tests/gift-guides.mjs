@@ -101,3 +101,31 @@ test("landing pages have distinct descriptions and one canonical per URL", () =>
     descriptions.add(description);
   }
 });
+
+test("new guide covers match their social metadata and sitemap entries", () => {
+  const covers = [["/", "gift-finder"], ["/gifts-for-her", "for-her"], ["/gifts-under-25", "under-25"]];
+  for (const [path, slug] of covers) {
+    const src = "/guides/" + slug + ".webp";
+    const body = html(path);
+    const photo = [...body.matchAll(/<img\b[^>]*>/g)].map(m => m[0]).find(tag => tag.includes('src="' + src + '"'));
+    assert.ok(photo && existsSync("public" + src), path);
+    assert.match(photo, /alt="[^"]+"/);
+    assert.match(photo, /width="900" height="600"/);
+    for (const key of ["og:image", "twitter:image"]) {
+      assert.ok(body.includes('"' + key + '" content="' + origin + src + '"'), key + " " + path);
+    }
+    const entry = xml.split("<url>").find(item => item.includes("<loc>" + origin + path + "</loc>"));
+    assert.ok(entry?.includes("<image:loc>" + origin + src + "</image:loc>"), path);
+  }
+});
+
+test("each guide card displays a local, lazy-loaded photo", () => {
+  for (const path of ["/", "/birthday-gift-ideas"]) {
+    const thumbnails = [...html(path).matchAll(/<img\b[^>]*>/g)]
+      .map(m => m[0]).filter(tag => tag.includes('loading="lazy"'));
+    const photos = thumbnails.map(tag => tag.match(/src="(\/guides\/[^"]+\.webp)"/)?.[1]);
+    assert.ok(photos.length >= (path === "/" ? 8 : 16), path);
+    assert.equal(new Set(photos).size, photos.length);
+    for (const src of photos) assert.ok(src && existsSync("public" + src), src);
+  }
+});

@@ -6,7 +6,11 @@ import { SiteAdsterraBanner } from "./_components/site-adsterra-banner";
 
 const title = "Giftly | Free Gift Finder by Interest, Age and Budget";
 const description = "Match gifts to their hobbies and your budget. Use Giftly’s free gift finder as a guest, browse birthday ideas or save a shortlist without signing up.";
-const images = ["/guides/journal.webp"];
+const images = [{
+  url: "/guides/gift-finder.webp",
+  alt: "Three wrapped gifts with a pink satin bow and fresh flowers",
+  width: 900, height: 600,
+}];
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.giftly.site"),

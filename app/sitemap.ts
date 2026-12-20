@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: "https://www.giftly.site/",
+      images: ["https://www.giftly.site/guides/gift-finder.webp"],
       changeFrequency: "weekly",
       priority: 1,
     },
@@ -41,11 +42,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: "https://www.giftly.site/gifts-for-her",
+      images: ["https://www.giftly.site/guides/for-her.webp"],
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: "https://www.giftly.site/gifts-under-25",
+      images: ["https://www.giftly.site/guides/under-25.webp"],
       changeFrequency: "weekly",
       priority: 0.9,
     },

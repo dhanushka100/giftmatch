@@ -1,6 +1,7 @@
 "use client";
 
 import type { User } from "@supabase/supabase-js";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AdsterraNativeBanner } from "./_components/adsterra-native-banner";
@@ -120,15 +121,51 @@ const website = {
 };
 
 const guideLinks = [
-  { href: "/gifts", title: "Browse gifts", description: "Explore curated product ideas and save favorites without an account.", emoji: "🛍️" },
-  { href: "/christmas-gift-ideas", title: "Christmas gifts", description: "Holiday ideas for family, friends and gift exchanges.", emoji: "🎄" },
-  { href: "/birthday-gift-ideas", title: "Birthday gift ideas", description: "Compare 12 gifts for a friend, partner, Mom or Dad on three budgets.", emoji: "🎂" },
-  { href: "/gifts-for-him", title: "Gifts for him", description: "Hobby, tech and everyday gift inspiration.", emoji: "🎁" },
-  { href: "/gifts-for-her", title: "Gifts for her", description: "Creative, useful and personal gift ideas.", emoji: "💝" },
-  { href: "/gifts-under-25", title: "Gifts under $25", description: "Thoughtful choices for a smaller budget.", emoji: "💵" },
-  { href: "/gift-budget-planner", title: "Budget planner", description: "Calculate spending per recipient after extra costs.", emoji: "🧮" },
-  { href: "/blog", title: "Giftly Journal", description: "Gift guides, DIY projects and practical shopping tips.", emoji: "📖" },
+  { href: "/gifts", title: "Browse gifts", description: "Explore curated product ideas and save favorites without an account.", photo: "diy-gift-basket-ideas" },
+  { href: "/christmas-gift-ideas", title: "Christmas gifts", description: "Holiday ideas for family, friends and gift exchanges.", photo: "christmas-gifts-that-feel-expensive" },
+  { href: "/birthday-gift-ideas", title: "Birthday gift ideas", description: "Compare 12 gifts for a friend, partner, Mom or Dad on three budgets.", photo: "birthday" },
+  { href: "/gifts-for-him", title: "Gifts for him", description: "Hobby, tech and everyday gift inspiration.", photo: "for-him" },
+  { href: "/gifts-for-her", title: "Gifts for her", description: "Creative, useful and personal gift ideas.", photo: "for-her" },
+  { href: "/gifts-under-25", title: "Gifts under $25", description: "Thoughtful choices for a smaller budget.", photo: "under-25" },
+  { href: "/gift-budget-planner", title: "Budget planner", description: "Calculate spending per recipient after extra costs.", photo: "secret-santa-gifts-for-coworkers" },
+  { href: "/blog", title: "Giftly Journal", description: "Gift guides, DIY projects and practical shopping tips.", photo: "journal" },
 ] as const;
+
+function GiftGuideGrid({ dashboard = false, dark = false }: { dashboard?: boolean; dark?: boolean }) {
+  const theme = dark
+    ? "border-purple-900/50 bg-[#15101d] text-purple-50 hover:border-pink-500"
+    : dashboard
+      ? "border-pink-100 bg-white text-slate-900 hover:border-pink-500"
+      : "border-[#dedbd2] bg-white text-[#224b40] hover:border-[#224b40]";
+
+  return (
+    <nav aria-label="Gift guides and tools" className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+      {guideLinks.map(guide => (
+        <Link
+          key={guide.href}
+          href={guide.href}
+          className={`group min-w-0 overflow-hidden rounded-2xl border transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 ${theme}`}
+        >
+          <div className="overflow-hidden">
+            <Image
+              src={`/guides/${dashboard && guide.href === "/gifts" ? "gift-finder" : guide.photo}.webp`}
+              alt=""
+              width={612}
+              height={408}
+              unoptimized
+              loading="lazy"
+              className="aspect-[3/2] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
+            />
+          </div>
+          <div className="p-3 sm:p-4">
+            <span className="block text-balance font-bold leading-tight group-hover:underline">{guide.title}</span>
+            <span className={`mt-2 block text-xs leading-5 sm:text-sm ${dark ? "text-purple-200" : "text-[#596258]"}`}>{guide.description}</span>
+          </div>
+        </Link>
+      ))}
+    </nav>
+  );
+}
 
 function HomeJournal({
   dark,
@@ -682,9 +719,16 @@ export default function Home() {
         <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-center gap-7 px-5 py-8 lg:flex-row lg:items-stretch lg:gap-16 lg:py-14">
           {/* Left: brand panel */}
           <div className="flex max-w-md flex-1 flex-col justify-center text-center lg:text-left">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#224b40] text-3xl shadow-xl lg:mx-0">
-              🎁
-            </div>
+            <Image
+              src="/guides/gift-finder.webp"
+              alt="Three wrapped gifts with a pink satin bow and fresh flowers"
+              width={900}
+              height={600}
+              unoptimized
+              loading="eager"
+              fetchPriority="high"
+              className="aspect-[2/1] w-full rounded-3xl object-cover"
+            />
 
             <p className="mt-5 text-xs font-bold uppercase tracking-[.18em] text-[#8c4053]">Giftly · Free gift finder</p>
             <h1 className="mt-3 font-serif text-4xl font-normal leading-[1.08] tracking-tight text-[#224b40] md:text-6xl">
@@ -912,9 +956,9 @@ export default function Home() {
         <footer id="public-resources" className="relative mx-auto max-w-6xl scroll-mt-6 border-t border-[#dedbd2] px-5 py-10 text-[#292d28]">
           <h2 className="text-xl font-bold text-[#292d28]">Free gift guides and tools</h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[#49544a]">You can read these public resources without an account. Start with your budget after wrapping, tax and delivery: a $25 total with $5 in extra costs leaves $20 for the gift. Choose around a hobby, an everyday need or a shared memory.</p>
-          <nav aria-label="Gift guides and tools" className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {guideLinks.map(guide => <Link key={guide.href} href={guide.href} className="group rounded-2xl border border-[#dedbd2] bg-white p-4 transition hover:border-[#224b40] focus-visible:outline-2 focus-visible:outline-[#224b40]"><span aria-hidden="true" className="text-2xl">{guide.emoji}</span><span className="mt-2 block font-bold text-[#224b40] group-hover:underline">{guide.title}</span><span className="mt-1 block text-xs leading-5 text-[#596258]">{guide.description}</span></Link>)}
-          </nav>
+          <div className="mt-6">
+            <GiftGuideGrid />
+          </div>
           <section aria-label="Public gift articles" className="mt-6">
             <h3 className="font-bold text-[#292d28]">Read our gift guides</h3>
             <ul className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
@@ -1157,13 +1201,7 @@ export default function Home() {
           </div>
           <a href="#finder" className="rounded-full bg-pink-700 px-5 py-3 text-sm font-bold text-white hover:bg-pink-800">Open Gift Finder</a>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {guideLinks.map(guide => <Link key={guide.href} href={guide.href} className={`group flex min-w-0 flex-col rounded-2xl border p-4 transition hover:border-pink-500 focus-visible:outline-2 focus-visible:outline-pink-500 ${isHalloween ? "border-purple-900/50 bg-[#15101d]" : "border-pink-100 bg-white shadow-sm"}`}>
-            <span aria-hidden="true" className="text-2xl">{guide.emoji}</span>
-            <span className="mt-3 font-black group-hover:underline">{guide.title}</span>
-            <span className={`mt-1 text-xs leading-5 sm:text-sm ${isHalloween ? "text-purple-200" : "text-slate-600"}`}>{guide.description}</span>
-          </Link>)}
-        </div>
+        <GiftGuideGrid dashboard dark={isHalloween} />
       </section>
 
       {/* HERO */}
