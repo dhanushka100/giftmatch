@@ -170,8 +170,8 @@ export const birthdayArticles: readonly Article[] = [
     coverAlt: "Tulips in brown paper with a blank gift tag",
     seeAlso: ["birthday-gifts-for-coworkers-under-25", "birthday-gifts-for-best-friend", "birthday-gifts-for-book-lovers"],
     "category": "Birthday gifts",
-    "title": "Thoughtful Birthday Gifts Under $25 (Including Wrapping)",
-    "description": "Plan a birthday gift on a $25 total budget with practical ideas for readers, coffee lovers, friends and coworkers.",
+    "title": "Birthday Gifts Under $25, Including Wrapping",
+    "description": "Have $25 for a birthday gift? See how to split it between a used book or a favorite roast, wrapping and tax, with tips for mailing it too.",
     "intro": "A $25 birthday budget is easier to work with when you decide what it covers before shopping. If you expect $4 in tax and wrapping, aim for an item around $21 or less. For a mailed present, set aside postage first. The examples below are shopping ideas rather than verified retail prices.",
     "sections": [
       {
@@ -227,8 +227,8 @@ export const birthdayArticles: readonly Article[] = [
     coverAlt: "Clip-on reading light shining on a stack of books",
     seeAlso: ["diy-gift-basket-ideas", "birthday-gifts-for-minimalists", "birthday-gifts-under-25"],
     "category": "Birthday gifts",
-    "title": "Birthday Gifts for Book Lovers Who Already Have Plenty of Books",
-    "description": "Choose a reading-related birthday gift by matching book format, reading habits, space and budget.",
+    "title": "Birthday Gifts for Book Lovers Beyond Books",
+    "description": "Should you get a book sleeve or a reading light? Match a birthday gift to the way they read, at home or on the go, in print or on a screen.",
     "intro": "Buying a book for a keen reader can be surprisingly tricky. They may already own it, prefer a different edition or have a long reading queue. Start with how they actually read, rather than assuming every reader wants another book.",
     "sections": [
       {
@@ -270,8 +270,8 @@ export const birthdayArticles: readonly Article[] = [
     coverAlt: "Coffee carafe, paper filter and cup on a wooden counter",
     seeAlso: ["birthday-gifts-for-home-cooks", "birthday-gifts-for-dad-who-wants-nothing", "diy-gift-basket-ideas"],
     "category": "Birthday gifts",
-    "title": "Birthday Gifts for Coffee Lovers: Ideas for Their Actual Coffee Routine",
-    "description": "Choose coffee birthday gifts for a commuter, home brewer or casual coffee drinker without buying incompatible equipment.",
+    "title": "Birthday Gifts for Coffee Lovers by Brew Style",
+    "description": "Find a birthday gift for a commuter, home brewer or café regular. Check tumbler fit, brewing gear and coffee preferences before buying.",
     "intro": "A good coffee gift fits the way the recipient already drinks coffee. Someone who buys a latte on the way to work has different needs from someone who weighs beans every morning. Ask what their usual cup looks like, then decide whether to give a consumable, an accessory or an experience.",
     "sections": [
       {
@@ -314,7 +314,7 @@ const additionalBirthdayArticles: readonly Article[] = [
     seeAlso: ["mothers-day-gifts-on-a-budget", "birthday-gifts-for-home-cooks", "diy-gift-basket-ideas"],
     "category": "Birthday gifts",
     "title": "Birthday Gifts for Mom That Fit Her Everyday Life",
-    "description": "Choose a birthday gift for Mom around her interests, the space she has and the time you can share.",
+    "description": "Plan a garden visit for two, choose a reading light or pick tools for her plants. Start with something Mom has mentioned lately.",
     "intro": "Start with a detail from an ordinary conversation: something she wants to learn, a place she wants to visit, or a small inconvenience she mentions. Do not assume she wants another kitchen appliance simply because she cooks.",
     "sections": [
       {
@@ -359,7 +359,7 @@ const additionalBirthdayArticles: readonly Article[] = [
     seeAlso: ["gifts-for-someone-who-doesnt-want-anything", "birthday-gifts-for-minimalists", "birthday-gifts-for-coffee-lovers"],
     "category": "Birthday gifts",
     "title": "Birthday Gifts for Dad Who Says He Wants Nothing",
-    "description": "Respect Dad’s request while finding a low-clutter gesture, a shared experience or a genuinely useful gift.",
+    "description": "If Dad says he wants nothing for his birthday, try a walk on his favorite route or a game together. Here’s how to respect his wishes.",
     "intro": "When Dad says he wants nothing, ask whether he prefers no gifts at all or simply does not want you to spend much. Respect a clear no. You can still wish him a happy birthday without presenting something he has to store.",
     "sections": [
       {
@@ -403,8 +403,8 @@ const additionalBirthdayArticles: readonly Article[] = [
     coverAlt: "Coastal snapshots in a lavender envelope with pressed daisies",
     seeAlso: ["valentines-day-gifts-under-50", "birthday-gifts-for-long-distance-friends", "last-minute-birthday-gifts"],
     "category": "Birthday gifts",
-    "title": "Birthday Gift Ideas for Your Girlfriend, From Small Surprises to Experiences",
-    "description": "Find birthday gifts for a girlfriend based on her interests, your shared memories and a comfortable budget.",
+    "title": "Birthday Gift Ideas for Your Girlfriend",
+    "description": "Turn a favorite photo into a keepsake or plan a drawing class together. Choose a birthday surprise around her hobbies and your shared memories.",
     "intro": "The best starting point is a preference she has actually expressed. Think about a book she wants, a hobby she makes time for, or an outing you have discussed, rather than treating flowers or jewelry as compulsory.",
     "sections": [
       {
@@ -448,8 +448,8 @@ const additionalBirthdayArticles: readonly Article[] = [
     coverAlt: "Leather tray with a key ring and a pair of headphones",
     seeAlso: ["birthday-gifts-for-gamers", "valentines-day-gifts-under-50", "birthday-gifts-for-coffee-lovers"],
     "category": "Birthday gifts",
-    "title": "Birthday Gift Ideas for Your Boyfriend Based on What He Enjoys",
-    "description": "Find useful, personal or experience-based birthday gifts for your boyfriend without guessing tech compatibility or size.",
+    "title": "Birthday Gift Ideas for Your Boyfriend by Interest",
+    "description": "Plan a dinner you can cook together or choose a gaming gift that works with his setup. See what to check before buying accessories or tickets.",
     "intro": "A good birthday gift does not have to be a gadget. Look at how he spends his free time and whether he would prefer a physical gift, a shared plan or a chance to choose something himself.",
     "sections": [
       {
@@ -493,8 +493,8 @@ const additionalBirthdayArticles: readonly Article[] = [
     coverAlt: "Two cones with rainbow sprinkles on a picnic cloth",
     seeAlso: ["thoughtful-gifts-for-long-distance-friends", "birthday-gifts-under-25", "diy-gift-basket-ideas"],
     "category": "Birthday gifts",
-    "title": "Birthday Gifts for Your Best Friend on a Realistic Budget",
-    "description": "Celebrate a close friend with a meaningful birthday gift, a shared plan or a small package suited to their interests.",
+    "title": "Birthday Gift Ideas for Your Best Friend",
+    "description": "Start with an inside joke, a favorite outing or a hobby. Make a photo keepsake or pick a small gift your best friend will use.",
     "intro": "Think of something your friend would recognize as coming from you: a joke you both understand, a shared tradition or an interest you know well. A close friendship is not a reason to spend beyond your means.",
     "sections": [
       {
@@ -583,8 +583,8 @@ const additionalBirthdayArticles: readonly Article[] = [
     coverAlt: "Wrapped present packed in confetti for mailing",
     seeAlso: ["thoughtful-gifts-for-long-distance-friends", "birthday-gifts-for-best-friend", "last-minute-birthday-gifts"],
     "category": "Birthday gifts",
-    "title": "Birthday Gifts for Long-Distance Friends That Are Easy to Send",
-    "description": "Find mail-friendly, digital and local birthday gift ideas for a friend who lives far away.",
+    "title": "Birthday Gifts for Long-Distance Friends",
+    "description": "Mail a photo, send a digital gift or arrange something local. Check delivery dates, country restrictions and currency before you send it.",
     "intro": "A gift that arrives on time and is easy to receive may be better than an elaborate surprise. Confirm the delivery address and country without making the recipient share information they are uncomfortable giving.",
     "sections": [
       {
@@ -808,8 +808,8 @@ const additionalBirthdayArticles: readonly Article[] = [
     coverAlt: "Ribbon and striped tissue paper in a pickup bag at a shop",
     seeAlso: ["last-minute-birthday-gifts", "birthday-gifts-for-coworkers-under-25", "birthday-gifts-under-25"],
     "category": "Birthday gifts",
-    "title": "Same-Day Birthday Gifts When You Cannot Wait for Shipping",
-    "description": "Find birthday gifts available through local pickup, digital delivery and small personal gestures.",
+    "title": "Same-Day Birthday Gifts for Pickup or Delivery",
+    "description": "Need a birthday gift today? Try a bakery pickup, a book on hold or a digital voucher. Check pickup windows and redemption terms before paying.",
     "intro": "If the birthday is today, delivery reliability matters more than a huge selection. Start by checking the recipient’s location and your own schedule. Same-day availability varies, so verify the retailer’s actual pickup or delivery promise before paying.",
     "sections": [
       {

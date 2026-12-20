@@ -111,10 +111,18 @@ const referralRewards = [
   { referrals: 25, reward: "$25 Premium Mystery Gift", emoji: "👑" },
 ];
 
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Giftly",
+  alternateName: "Giftly.site",
+  url: "https://www.giftly.site/",
+};
+
 const guideLinks = [
   { href: "/gifts", title: "Browse gifts", description: "Explore curated product ideas and save favorites without an account.", emoji: "🛍️" },
   { href: "/christmas-gift-ideas", title: "Christmas gifts", description: "Holiday ideas for family, friends and gift exchanges.", emoji: "🎄" },
-  { href: "/birthday-gift-ideas", title: "Birthday gifts", description: "Personal presents for every kind of celebration.", emoji: "🎂" },
+  { href: "/birthday-gift-ideas", title: "Birthday gift ideas", description: "Compare 12 gifts for a friend, partner, Mom or Dad on three budgets.", emoji: "🎂" },
   { href: "/gifts-for-him", title: "Gifts for him", description: "Hobby, tech and everyday gift inspiration.", emoji: "🎁" },
   { href: "/gifts-for-her", title: "Gifts for her", description: "Creative, useful and personal gift ideas.", emoji: "💝" },
   { href: "/gifts-under-25", title: "Gifts under $25", description: "Thoughtful choices for a smaller budget.", emoji: "💵" },
@@ -660,6 +668,7 @@ export default function Home() {
   if (!user || checkingSession) {
     return (
       <main className="relative min-h-screen overflow-hidden bg-[#fcf8f2] text-[#292d28]">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }} />
         {/* decorative background */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_15%,#e9eddf,transparent_38%),radial-gradient(circle_at_90%_10%,#f7e3d7,transparent_35%)]" />
 
@@ -677,25 +686,26 @@ export default function Home() {
               🎁
             </div>
 
-            <h1 className="mt-5 font-serif text-4xl font-normal leading-[1.08] tracking-tight text-[#224b40] md:text-6xl">
+            <p className="mt-5 text-xs font-bold uppercase tracking-[.18em] text-[#8c4053]">Giftly · Free gift finder</p>
+            <h1 className="mt-3 font-serif text-4xl font-normal leading-[1.08] tracking-tight text-[#224b40] md:text-6xl">
               Find a gift that feels like <span className="italic text-[#8c4053]">them.</span>
             </h1>
 
             <p className="mt-3 text-base leading-7 text-[#49544a] md:text-lg">
-              Browse thoughtful gift ideas by occasion and budget, or use the Gift Finder
-              to narrow down your choices by age and interests.
+              Choose their age, interests and your budget to get gift ideas for them.
+              You can also <Link href="/gifts" className="font-semibold text-[#224b40] underline underline-offset-4">browse gifts</Link> and save a shortlist without signing up.
             </p>
 
             <nav aria-label="Popular gift guides" className="mt-5 flex flex-wrap justify-center gap-2 text-sm font-semibold lg:justify-start">
-              <Link className="rounded-full bg-[#224b40] px-4 py-3 text-white hover:bg-[#356153]" href="/birthday-gift-ideas">Birthday gifts</Link>
+              <Link className="rounded-full bg-[#224b40] px-4 py-3 text-white hover:bg-[#356153]" href="/birthday-gift-ideas">Birthday gift ideas</Link>
               <Link className="rounded-full border border-[#9eafa1] bg-white/80 px-4 py-3 text-[#224b40]" href="/christmas-gift-ideas">Christmas gifts</Link>
               <Link className="rounded-full border border-[#9eafa1] bg-white/80 px-4 py-3 text-[#224b40]" href="/gifts-under-25">Under $25</Link>
             </nav>
-            <p className="mt-5 text-sm leading-6 text-[#596258]">Read the guides for free. For personalized matches, sign in or continue as a guest.</p>
+            <p className="mt-5 text-sm leading-6 text-[#596258]">For personal recommendations, <a href="#gift-finder-access" className="font-semibold text-[#224b40] underline underline-offset-4">try the finder as a guest</a> or sign in.</p>
           </div>
 
           {/* Right: auth card */}
-          <div id="gift-finder-access" className="w-full max-w-md flex-1 scroll-mt-6">
+          <div id="gift-finder-access" data-nosnippet="" className="w-full max-w-md flex-1 scroll-mt-6">
             <div className="rounded-3xl border border-[#dedbd2] bg-white p-7 shadow-[0_18px_60px_-32px_#50605055] md:p-9">
               <div className="text-center">
                 <h2 className="text-2xl font-bold text-[#292d28] md:text-3xl">

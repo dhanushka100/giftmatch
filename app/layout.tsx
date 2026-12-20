@@ -4,8 +4,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SiteAdsterraBanner } from "./_components/site-adsterra-banner";
 
-const title = "Giftly | Free Gift Finder and Birthday Gift Ideas";
-const description = "Find gifts by recipient, hobby and budget. Browse birthday ideas, Christmas gifts and picks under $25, or use Giftly’s free gift finder as a guest.";
+const title = "Giftly | Free Gift Finder by Interest, Age and Budget";
+const description = "Match gifts to their hobbies and your budget. Use Giftly’s free gift finder as a guest, browse birthday ideas or save a shortlist without signing up.";
 const images = ["/guides/journal.webp"];
 
 export const metadata: Metadata = {

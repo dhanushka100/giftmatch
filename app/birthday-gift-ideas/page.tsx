@@ -3,8 +3,40 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { articles } from "../blog/articles";
 
-const title = "Birthday Gift Ideas by Recipient, Budget and Hobby | Giftly";
-const description = "Find birthday gifts for friends, partners and parents. Start with a $25 budget, a favorite hobby or a same-day plan you can pull off today.";
+const budgets = [
+  {
+    limit: 15,
+    ideas: [
+      ["Best friend", "An inside-joke postcard", "Print a photo from a trip that went sideways. Write the part you still laugh about on the back and mail it."],
+      ["Partner", "A replay of your first date", "Pick up a snack you shared that day and make a playlist of songs you both remember."],
+      ["Mom", "A family recipe in your handwriting", "Copy a favorite recipe onto a card. Bring the first batch of cookies or a slice of the cake with it."],
+      ["Dad", "A walk with a coffee stop", "Mark a favorite route on a paper map, fill a flask and pick up two pastries on the way."],
+    ],
+  },
+  {
+    limit: 30,
+    ideas: [
+      ["Best friend", "A mystery book swap", "Choose a secondhand book you think they’ll love. Wrap it in paper with three clues and tuck a café invitation inside."],
+      ["Partner", "A pizza tasting for two", "Buy dough and toppings for two small pizzas. Each of you gets to invent one and name it after a shared memory."],
+      ["Mom", "A windowsill herb pair", "Choose two herbs she cooks with, check the sunlight in her kitchen and pot them in containers with drainage trays."],
+      ["Dad", "A game-night snack flight", "Choose three versions of his favorite snack. Number the bowls, draw up a scorecard and put the game on together."],
+    ],
+  },
+  {
+    limit: 60,
+    ideas: [
+      ["Best friend", "A pottery afternoon", "Check a local studio’s fee for two, including glazing and firing. If it runs high, try air-dry clay at home and make each other a ring dish."],
+      ["Partner", "A surprise matinee", "Pick a film they’ve mentioned and offer two dates. Leave room for their favorite cinema snack before booking the seats."],
+      ["Mom", "A garden visit with lunch", "Look up admission for two and plan the route. Pack her favorite sandwiches so she can enjoy the day without hosting."],
+      ["Dad", "A family photo restoration", "Scan a faded family photo, keep the original safe and price a restored print and frame. Add a note with the names and year."],
+    ],
+  },
+] as const;
+
+const ideaCount = budgets.reduce((sum, budget) => sum + budget.ideas.length, 0);
+const heading = `${ideaCount} birthday gift ideas for $15, $30 or $60`;
+const title = `${ideaCount} Birthday Gift Ideas for $15, $30 or $60 | Giftly`;
+const description = "Pick a birthday gift for your best friend, partner, mom or dad. Compare three budgets, from a photo postcard to a pottery date, or find a gift for today.";
 const images = [{ url: "/guides/birthday.webp", alt: "Birthday cake with striped candles and colorful sprinkles", width: 612, height: 408 }];
 export const metadata: Metadata = {
   title, description,
@@ -14,57 +46,6 @@ export const metadata: Metadata = {
 };
 
 export default function BirthdayGiftIdeas() {
-  const gifts = [
-    {
-      title: "Birthday Gifts for Him",
-      href: "/gifts-for-him",
-      action: "Browse gifts by his hobbies",
-      emoji: "👨",
-      description:
-        "Start with something he does each week. A compact phone stand can help with work calls, or a gift card can suit his gaming platform. For device accessories, check the model before ordering.",
-    },
-    {
-      title: "Birthday Gifts for Her",
-      href: "/gifts-for-her",
-      action: "Browse gifts for her",
-      emoji: "👩",
-      description:
-        "If she’s mentioned wanting to learn a craft, choose a starter kit with everything needed for one project. For a keepsake, print a photo from an experience you shared and write a note about that day.",
-    },
-    {
-      title: "Birthday Gifts for Friends",
-      href: "/blog/birthday-gifts-for-long-distance-friends",
-      action: "Send a birthday gift across the miles",
-      emoji: "🎉",
-      description:
-        "Choose something to share, such as a short board game for your next gathering or a voucher to a café you both like. Match the game to the usual group size and the time you’ll have together.",
-    },
-    {
-      title: "Birthday Gifts for Parents",
-      href: "/blog/birthday-gifts-for-mom",
-      action: "Birthday ideas for Mom",
-      emoji: "❤️",
-      description:
-        "Think of a small project you can finish for them. Print and frame a family photo, put together a windowsill planter or arrange a visit. Check whether they have space to store or use a physical gift.",
-    },
-    {
-      title: "Birthday Gifts Under $25",
-      href: "/blog/birthday-gifts-under-25",
-      action: "See sample birthday budgets",
-      emoji: "🎁",
-      description:
-        "Pair a book from a secondhand shop with a bookmark and a note about why you picked it. For a mailed gift, reserve part of the budget for postage and packaging.",
-    },
-    {
-      title: "Last-Minute Birthday Gifts",
-      href: "/blog/last-minute-birthday-gifts",
-      action: "Make a personal gift tonight",
-      emoji: "⚡",
-      description:
-        "Try a local pickup or a digital voucher for a place close to the recipient. Check opening hours and the redemption terms before paying, and include a concrete idea for how they can use it.",
-    },
-  ];
-
   return (
     <main className="min-h-screen bg-[#fcf8f2] text-[#224b40]">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
@@ -77,41 +58,48 @@ export default function BirthdayGiftIdeas() {
       </nav>
 
       <GuideHero
-        title="Birthday gifts by person and budget"
-        intro="Choose a gift by what they love, how much you want to spend or how soon you’ll see them. Have just a few hours? Start with a local pickup or a plan for two."
+        title={heading}
+        intro="Choose a budget to see four gifts you can put together for a best friend, a partner, Mom or Dad. Need something today? Try a pickup or a digital gift."
         photo="birthday"
         alt="Birthday cake with striped candles and colorful sprinkles"
-        shortcuts={[["Under $25", "/blog/birthday-gifts-under-25"], ["For a friend", "/blog/birthday-gifts-for-best-friend"], ["Needed today", "/blog/same-day-birthday-gifts"]]}
+        shortcuts={[
+          ...budgets.map(({ limit }) => ["$" + limit + " ideas", "#budget-" + limit] as const),
+          ["Needed today", "/blog/same-day-birthday-gifts"],
+        ]}
       />
 
-      <section className="mx-auto max-w-6xl px-6 py-12">
-        <h2 className="mb-8 text-center text-3xl font-black">
-          Start with the birthday person
+      <section aria-labelledby="by-budget" className="mx-auto max-w-6xl px-5 py-10 sm:px-6">
+        <h2 id="by-budget" className="font-serif text-3xl tracking-tight md:text-4xl">
+          What would they enjoy?
         </h2>
-
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {gifts.map((gift) => (
-            <article
-              key={gift.title}
-              className="rounded-2xl border border-[#dedbd2] bg-white p-6"
-            >
-              <div className="mb-4 text-4xl">
-                {gift.emoji}
-              </div>
-
-              <h3 className="text-xl font-bold">
-                {gift.title}
+        <p className="mt-3 max-w-2xl leading-7 text-[#405149]">
+          Treat each amount as a spending limit in US dollars. Check local prices and leave room for tax, wrapping or delivery.
+        </p>
+        <div className="mt-6 grid items-start gap-5 md:grid-cols-3">
+          {budgets.map(({ limit, ideas }) => (
+            <section key={limit} id={"budget-" + limit}
+              className="scroll-mt-4 overflow-hidden rounded-2xl border border-[#dedbd2] bg-white target:ring-2 target:ring-[#8c4053]">
+              <h3 className="bg-[#e8eee4] px-5 py-4 font-serif text-2xl">
+                Up to ${limit}
               </h3>
-
-              <p className="mt-3 leading-7 text-[#405149]">
-                {gift.description}
-              </p>
-              <Link href={gift.href} className="mt-4 inline-block font-semibold text-[#8c4053] underline underline-offset-4">
-                {gift.action} →
-              </Link>
-            </article>
+              <ul className="divide-y divide-[#e6e5dc] px-5">
+                {ideas.map(([person, gift, plan]) => (
+                  <li key={person} className="py-5">
+                    <p className="text-xs font-bold uppercase tracking-[.14em] text-[#8c4053]">{person}</p>
+                    <h4 className="mt-1 text-lg font-bold leading-6">{gift}</h4>
+                    <p className="mt-2 leading-6 text-[#405149]">{plan}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
         </div>
+        <nav aria-label="More birthday ideas" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-semibold text-[#8c4053] underline underline-offset-4">
+          <Link href="/blog/birthday-gifts-under-25">Birthday gifts under $25</Link>
+          <Link href="/blog/birthday-gifts-for-best-friend">Gifts for a best friend</Link>
+          <Link href="/blog/last-minute-birthday-gifts">Last-minute ideas</Link>
+          <Link href="/gift-budget-planner">Plan your own budget</Link>
+        </nav>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-12">
@@ -125,12 +113,12 @@ export default function BirthdayGiftIdeas() {
           ))}
         </div>
         <div className="mt-6 flex flex-wrap gap-5 text-[#405149] underline">
-          <Link href="/gifts-under-25">Gifts under $25</Link><Link href="/gifts-for-him">Gifts for him</Link><Link href="/gifts-for-her">Gifts for her</Link><Link href="/gift-budget-planner">Gift budget planner</Link>
+          <Link href="/gifts-under-25">Gifts under $25</Link><Link href="/gifts-for-him">Gifts for him</Link><Link href="/gifts-for-her">Gifts for her</Link><Link href="/christmas-gift-ideas">Christmas gifts</Link><Link href="/gift-budget-planner">Gift budget planner</Link>
         </div>
       </section>
       <section className="mx-auto max-w-5xl px-6 py-12">
         <h2 className="text-3xl font-black">
-          What can you do with $15, $30 or $60?
+          How to turn one café memory into three birthday plans
         </h2>
         <p className="mt-5 leading-8 text-[#405149]">
           Suppose your friend keeps talking about a café you used to visit. Here are three ways to use that memory. Treat the amounts as spending limits in US dollars and check local prices.
@@ -152,19 +140,19 @@ export default function BirthdayGiftIdeas() {
           {[
             [
               "What are thoughtful birthday gifts?",
-              "Personalized gifts, useful tech accessories, hobby kits and memorable experiences are thoughtful options.",
+              "Think of the last small thing they told you about. If they miss a café where you used to meet, bring their usual order and a note suggesting a date to go back.",
             ],
             [
               "What are good birthday gifts under $25?",
-              "Books, mugs, chocolates, notebooks and small personalized accessories are affordable choices. Prices vary by retailer.",
+              "Set aside $5 for wrapping and tax. Use the remaining $20 for a secondhand book with a handwritten bookmark or a small bag of coffee in their usual roast.",
             ],
             [
               "What should I buy someone who has everything?",
-              "Consider experience gifts, handmade presents, personalized keepsakes or a thoughtful handwritten letter.",
+              "Offer a plan with two possible dates, such as a picnic at their favorite park. Bring the food and handle cleanup so the gift gives them time off.",
             ],
             [
               "Is Giftly free to use?",
-              "You can explore the Giftly gift finder using the Continue as Guest option without creating an account.",
+              "Yes. You can read every guide for free and use the gift finder by choosing Continue as Guest.",
             ],
           ].map(([question, answer]) => (
             <details
@@ -185,14 +173,14 @@ export default function BirthdayGiftIdeas() {
 
       <section className="mx-auto max-w-5xl px-6 py-16 text-center">
         <h2 className="text-3xl font-black">
-          Explore More Gift Ideas
+          Still deciding?
         </h2>
 
         <Link
-          href="/christmas-gift-ideas"
+          href="/gifts"
           className="mt-6 inline-block rounded-xl bg-green-700 text-white px-6 py-4 font-bold"
         >
-          🎄 Christmas Gift Ideas 2026 →
+          Browse gifts and save a shortlist →
         </Link>
 
         <div>
