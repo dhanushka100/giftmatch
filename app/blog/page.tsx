@@ -17,12 +17,13 @@ export const metadata: Metadata = {
 const shortcuts = [
   ["Birthday gifts", "/birthday-gift-ideas"],
   ["Christmas", "/christmas-gift-ideas"],
+  ["Valentine’s gifts under $50", "/blog/valentines-day-gifts-under-50"],
   ["Under $25", "/gifts-under-25"],
   ["For him", "/gifts-for-him"],
   ["For her", "/gifts-for-her"],
   ["Budget planner", "/gift-budget-planner"],
 ];
-const highlights = ["last-minute-christmas-gifts", "birthday-gifts-under-25", "diy-gift-basket-ideas"];
+const highlights = ["valentines-day-gifts-under-50", "birthday-gifts-under-25", "last-minute-birthday-gifts", "last-minute-christmas-gifts"];
 
 export default function Blog() {
   const priority = (slug: string) => highlights.includes(slug) ? highlights.indexOf(slug) : highlights.length;
