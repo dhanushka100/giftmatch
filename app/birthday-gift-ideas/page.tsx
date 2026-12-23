@@ -36,8 +36,8 @@ const budgets = [
 
 const ideaCount = budgets.reduce((sum, budget) => sum + budget.ideas.length, 0);
 const heading = `${ideaCount} birthday gift ideas for $15, $30 or $60`;
-const title = `${ideaCount} Birthday Gift Ideas for $15, $30 or $60 | Giftly`;
-const description = "Pick a birthday gift for your best friend, partner, mom or dad. Compare three budgets, from a photo postcard to a pottery date, or find a gift for today.";
+const title = `${ideaCount} Thoughtful Birthday Gifts for Friends & Family | Giftly`;
+const description = "Find thoughtful birthday gift ideas for friends, partners, mom and dad. Compare $15, $30 and $60 budgets, plus affordable and last-minute ideas.";
 const images = [{ url: "/guides/birthday.webp", alt: "Birthday cake with striped candles and colorful sprinkles", width: 612, height: 408 }];
 export const metadata: Metadata = {
   title, description,
@@ -98,6 +98,10 @@ export default function BirthdayGiftIdeas() {
         <nav aria-label="More birthday ideas" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-semibold text-[#8c4053] underline underline-offset-4">
           <Link href="/blog/birthday-gifts-under-25">Birthday gifts under $25</Link>
           <Link href="/blog/birthday-gifts-for-best-friend">Gifts for a best friend</Link>
+          <Link href="/blog/birthday-gifts-for-mom">Birthday gifts for mom</Link>
+          <Link href="/blog/birthday-gifts-for-dad-who-wants-nothing">Birthday gifts for dad</Link>
+          <Link href="/blog/birthday-gifts-for-girlfriend">Birthday gifts for a girlfriend</Link>
+          <Link href="/blog/birthday-gifts-for-boyfriend">Birthday gifts for a boyfriend</Link>
           <Link href="/blog/last-minute-birthday-gifts">Last-minute ideas</Link>
           <Link href="/gift-budget-planner">Plan your own budget</Link>
         </nav>
