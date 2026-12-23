@@ -3,10 +3,11 @@
 import type { User } from "@supabase/supabase-js";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AdsterraNativeBanner } from "./_components/adsterra-native-banner";
 import { GiftAffiliateLink } from "./_components/gift-affiliate-link";
 import { GiftShare } from "./_components/gift-share";
+import { QuickPicks } from "./_components/quick-picks";
 import { ResetPasswordForm } from "./_components/reset-password-form";
 import { articles } from "./blog/articles";
 import { giftImageUrl, giftPath, httpsUrl } from "@/lib/gifts";
@@ -131,12 +132,23 @@ const guideLinks = [
   { href: "/blog", title: "Giftly Journal", description: "Gift guides, DIY projects and practical shopping tips.", photo: "journal" },
 ] as const;
 
+function Wordmark() {
+  return (
+    <span className="inline-flex items-center gap-2 font-serif text-[2rem] font-semibold leading-none tracking-[-.055em] text-[#214b3e] sm:text-4xl">
+      <svg aria-hidden="true" className="size-8 text-[#96495b] sm:size-9" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M18 12C8 12 5 8 7 5c2-3 8-1 11 7Zm0 0c10 0 13-4 11-7-2-3-8-1-11 7ZM5 19v12h26V19M3 12h30v7H3zM18 12v19"/>
+      </svg>
+      <span>Giftly<span className="text-[#96495b]">.</span></span>
+    </span>
+  );
+}
+
 function GiftGuideGrid({ dashboard = false, dark = false }: { dashboard?: boolean; dark?: boolean }) {
   const theme = dark
     ? "border-purple-900/50 bg-[#15101d] text-purple-50 hover:border-pink-500"
     : dashboard
       ? "border-pink-100 bg-white text-slate-900 hover:border-pink-500"
-      : "border-[#dedbd2] bg-white text-[#224b40] hover:border-[#224b40]";
+      : "border-[#dedbd2] bg-white text-[#224b40] hover:border-[#789487]";
 
   return (
     <nav aria-label="Gift guides and tools" className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
@@ -144,6 +156,7 @@ function GiftGuideGrid({ dashboard = false, dark = false }: { dashboard?: boolea
         <Link
           key={guide.href}
           href={guide.href}
+          prefetch={false}
           className={`group min-w-0 overflow-hidden rounded-2xl border transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 ${theme}`}
         >
           <div className="overflow-hidden">
@@ -236,13 +249,15 @@ export default function Home() {
   const [user, setUser] = useState<User | null>(null);
   const [recoveryUserId, setRecoveryUserId] = useState<string | null>(null);
   const [checkingSession, setCheckingSession] = useState(true);
-  const [authMode, setAuthMode] = useState<"login" | "signup" | "forgot">(
-    "signup"
-  );
+  const account = useRef<HTMLDialogElement>(null);
+  const enteringAsGuest = useRef(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"login" | "signup" | "forgot">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
   const [guestLoading, setGuestLoading] = useState(false);
+  const [guestError, setGuestError] = useState("");
   const [googleLoading, setGoogleLoading] = useState(false);
   const [authMessage, setAuthMessage] = useState("");
   const [referralRequired, setReferralRequired] = useState(false);
@@ -334,24 +349,48 @@ export default function Home() {
   }
 
   useEffect(() => {
+    if (accountOpen && !checkingSession && !user) account.current?.showModal();
+  }, [accountOpen, checkingSession, user]);
+
+  useEffect(() => {
+    if (isGuest && enteringAsGuest.current) {
+      enteringAsGuest.current = false;
+      const finder = document.getElementById("finder");
+      finder?.focus({ preventScroll: true });
+      finder?.scrollIntoView({ block: "start" });
+    }
+  }, [isGuest]);
+
+  useEffect(() => {
     const storageKey = "giftmatch_pending_referral";
-    // OAuth errors may be returned in the query string or hash.
-    // Do not display raw provider errors or alter successful auth tokens.
-    const callbackQuery = new URLSearchParams(window.location.search);
-    const callbackHash = new URLSearchParams(window.location.hash.slice(1));
-    if (window.sessionStorage.getItem("giftly_google_signin") === "1") {
-      window.sessionStorage.removeItem("giftly_google_signin");
-      if (callbackQuery.has("error") || callbackHash.has("error") ||
-          callbackQuery.has("error_code") || callbackHash.has("error_code")) {
+    const query = new URLSearchParams(window.location.search);
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    const referralCode = query.get("ref")?.trim().toUpperCase();
+
+    // Keep browsing available even when the browser blocks storage.
+    try {
+      if (referralCode) localStorage.setItem(storageKey, referralCode);
+    } catch { /* The referral can still be applied during this visit. */ }
+
+    function handleInitialSession(signedIn: boolean) {
+      let googleFailed = false;
+      try {
+        if (sessionStorage.getItem("giftly_google_signin") === "1") {
+          sessionStorage.removeItem("giftly_google_signin");
+          googleFailed = [query, hash].some(params => params.has("error") || params.has("error_code"));
+        }
+      } catch { /* Session storage is optional for the quick finder. */ }
+      if (signedIn) return;
+      if (referralCode) {
+        setReferralRequired(true);
+        setAuthMode("signup");
+      }
+      if (googleFailed) {
         setAuthMessage("Google sign-in could not be completed. Please try again or use your email.");
       }
-    }
-    const ref = new URLSearchParams(window.location.search).get("ref");
-    const referralCode = ref?.trim().toUpperCase();
-    if (referralCode) {
-      localStorage.setItem(storageKey, referralCode);
-      setReferralRequired(true);
-      setAuthMode("signup");
+      if (referralCode || googleFailed || window.location.hash === "#gift-finder-access") {
+        setAccountOpen(true);
+      }
     }
 
     let timer: number | undefined;
@@ -359,14 +398,17 @@ export default function Home() {
     let revision = 0;
 
     async function loadProfile(id: string, currentRevision: number) {
-      const pendingReferral = localStorage.getItem(storageKey);
+      let pendingReferral: string | null;
+      try { pendingReferral = localStorage.getItem(storageKey); }
+      catch { pendingReferral = referralCode ?? null; }
       if (pendingReferral) {
         const { error } = await supabase.rpc("register_referral", {
           ref_code: pendingReferral,
         });
-        if (!error && revision === currentRevision &&
-            localStorage.getItem(storageKey) === pendingReferral) {
-          localStorage.removeItem(storageKey);
+        if (!error && revision === currentRevision) {
+          try {
+            if (localStorage.getItem(storageKey) === pendingReferral) localStorage.removeItem(storageKey);
+          } catch { /* No persisted code to clear. */ }
         }
       }
 
@@ -391,9 +433,15 @@ export default function Home() {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
       const currentUser = session?.user ?? null;
+      if (event === "INITIAL_SESSION") handleInitialSession(Boolean(currentUser));
       setUser(currentUser);
       setCheckingSession(false);
-      if (currentUser) setReferralRequired(false);
+      if (currentUser) {
+        setReferralRequired(false);
+        setAccountOpen(false);
+        setPassword("");
+        setTermsAccepted(false);
+      }
       if (event === "PASSWORD_RECOVERY" && currentUser) {
         setRecoveryUserId(currentUser.id);
       } else if (!currentUser) {
@@ -546,7 +594,7 @@ export default function Home() {
     // in place instead of creating a brand new account — this preserves
     // the guest's user id, referral attribution, and any data tied to it.
     if (authMode === "signup" && isGuest) {
-      const { data, error } = await supabase.auth.updateUser({
+      const { error } = await supabase.auth.updateUser({
         email,
         password,
       });
@@ -598,6 +646,7 @@ export default function Home() {
       setAuthMessage("Please accept the Terms of Service and Privacy Policy to continue with Google.");
       return;
     }
+    setGuestError("");
     setGoogleLoading(true);
     setAuthMessage("");
     try {
@@ -617,7 +666,7 @@ export default function Home() {
       }
       window.location.assign(data.url);
     } catch {
-      window.sessionStorage.removeItem("giftly_google_signin");
+      try { window.sessionStorage.removeItem("giftly_google_signin"); } catch { /* Storage is blocked. */ }
       setAuthMessage("Google sign-in could not be started. Please try again or use your email.");
     } finally {
       setGoogleLoading(false);
@@ -628,17 +677,21 @@ export default function Home() {
   // temporary, anonymous Supabase session (Authentication → Providers →
   // Anonymous Sign-Ins must be enabled in the Supabase dashboard).
   async function handleGuestLogin() {
+    if (checkingSession || authLoading || guestLoading || googleLoading) return;
+    enteringAsGuest.current = true;
     setGuestLoading(true);
+    setGuestError("");
     setAuthMessage("");
 
-    const { error } = await supabase.auth.signInAnonymously();
-
-    if (error) {
-      setAuthMessage(error.message);
+    try {
+      const { error } = await supabase.auth.signInAnonymously();
+      if (error) throw error;
+    } catch {
+      enteringAsGuest.current = false;
+      setGuestError("Guest access is unavailable. You can still use the quick finder or browse gifts.");
+    } finally {
+      setGuestLoading(false);
     }
-    // On success, onAuthStateChange fires and sets the user for us.
-
-    setGuestLoading(false);
   }
 
   async function handleForgotPassword() {
@@ -692,67 +745,65 @@ export default function Home() {
     );
   }
 
-  /* ------------------------------------------------------------------ */
-  /* GATE: while we check for an existing session, show a quiet loader   */
-  /* ------------------------------------------------------------------ */
-  /* ------------------------------------------------------------------ */
-  /* GATE: no user yet → the login/signup page is the entire experience  */
-  /* ------------------------------------------------------------------ */
+  // Recovery takes priority over both home views.
   if (recoveryUserId && recoveryUserId === userId) {
     return <ResetPasswordForm recoveryUserId={recoveryUserId} />;
   }
 
   if (!user || checkingSession) {
     return (
-      <main className="relative min-h-screen overflow-hidden bg-[#fcf8f2] text-[#292d28]">
+      <main className="min-h-screen bg-[#fcf8f2] text-[#292d28]">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }} />
-        {/* decorative background */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_15%,#e9eddf,transparent_38%),radial-gradient(circle_at_90%_10%,#f7e3d7,transparent_35%)]" />
-
-        <header className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-b border-[#dedbd2] px-5 py-5">
-          <Link href="/" className="whitespace-nowrap text-2xl font-bold text-[#224b40]">🎁 Gift<span className="text-[#8c4053]">ly</span></Link>
-          <nav aria-label="Public resources" className="flex flex-wrap items-center justify-end gap-3 text-sm font-semibold text-[#49544a]">
-            <a href="#public-resources" className="underline underline-offset-4">Gift guides &amp; tools</a>
-            <Link href="/blog" className="rounded-full border border-[#224b40]/30 px-3 py-2 hover:bg-white">Journal</Link>
-          </nav>
-        </header>
-        <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-center gap-7 px-5 py-8 lg:flex-row lg:items-stretch lg:gap-16 lg:py-14">
-          {/* Left: brand panel */}
-          <div className="flex max-w-md flex-1 flex-col justify-center text-center lg:text-left">
-            <Image
-              src="/guides/gift-finder.webp"
-              alt="Three wrapped gifts with a pink satin bow and fresh flowers"
-              width={900}
-              height={600}
-              unoptimized
-              loading="eager"
-              fetchPriority="high"
-              className="aspect-[2/1] w-full rounded-3xl object-cover"
-            />
-
-            <p className="mt-5 text-xs font-bold uppercase tracking-[.18em] text-[#8c4053]">Giftly · Free gift finder</p>
-            <h1 className="mt-3 font-serif text-4xl font-normal leading-[1.08] tracking-tight text-[#224b40] md:text-6xl">
-              Find a gift that feels like <span className="italic text-[#8c4053]">them.</span>
-            </h1>
-
-            <p className="mt-3 text-base leading-7 text-[#49544a] md:text-lg">
-              Choose their age, interests and your budget to get gift ideas for them.
-              You can also <Link href="/gifts" className="font-semibold text-[#224b40] underline underline-offset-4">browse gifts</Link> and save a shortlist without signing up.
-            </p>
-
-            <nav aria-label="Popular gift guides" className="mt-5 flex flex-wrap justify-center gap-2 text-sm font-semibold lg:justify-start">
-              <Link className="rounded-full bg-[#224b40] px-4 py-3 text-white hover:bg-[#356153]" href="/birthday-gift-ideas">Birthday gift ideas</Link>
-              <Link className="rounded-full border border-[#9eafa1] bg-white/80 px-4 py-3 text-[#224b40]" href="/christmas-gift-ideas">Christmas gifts</Link>
-              <Link className="rounded-full border border-[#9eafa1] bg-white/80 px-4 py-3 text-[#224b40]" href="/gifts-under-25">Under $25</Link>
+        <header className="border-b border-[#e5dfd4]">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3.5 sm:px-8 sm:py-5 lg:px-12">
+            <Link href="/" className="flex" aria-label="Giftly home"><Wordmark /></Link>
+            <nav aria-label="Public resources" className="flex items-center gap-5 text-sm font-semibold text-[#314e43] lg:gap-9">
+              <Link href="/gifts" prefetch={false} className="hidden hover:underline sm:block">Browse gifts</Link>
+              <a href="#public-resources" className="py-3 hover:underline"><span className="hidden sm:inline">Gift guides</span><span className="sm:hidden">Guides</span></a>
+              <Link href="/gift-budget-planner" className="hidden hover:underline md:block">Budget planner</Link>
+              <Link href="/blog" className="hidden hover:underline sm:block">Journal</Link>
             </nav>
-            <p className="mt-5 text-sm leading-6 text-[#596258]">For personal recommendations, <a href="#gift-finder-access" className="font-semibold text-[#224b40] underline underline-offset-4">try the finder as a guest</a> or sign in.</p>
+            <button type="button" aria-haspopup="dialog" aria-controls="gift-finder-access"
+              onClick={() => {
+                setAuthMode("login");
+                setAuthMessage("");
+                setGuestError("");
+                setAccountOpen(true);
+              }}
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[#879c8e] px-4 text-sm font-semibold text-[#214b3e] hover:bg-[#e7ede6] sm:px-5">
+              <svg aria-hidden="true" className="hidden size-[18px] min-[360px]:block" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                <circle cx="10" cy="6" r="3.5" /><path d="M3 17c0-6 14-6 14 0" />
+              </svg>
+              Sign in
+            </button>
           </div>
+        </header>
+        <QuickPicks>
+          <span>Want to filter by age and interests? </span>
+          <button type="button" onClick={handleGuestLogin}
+            disabled={checkingSession || authLoading || guestLoading || googleLoading}
+            className="cursor-pointer font-semibold whitespace-nowrap text-[#224b40] underline underline-offset-4 disabled:opacity-60">
+            {guestLoading ? "Opening…" : "Continue as guest"}
+          </button>
+          {guestError && !accountOpen && <p role="status" className="mt-2 text-[#8c4053]">{guestError}</p>}
+        </QuickPicks>
 
-          {/* Right: auth card */}
-          <div id="gift-finder-access" data-nosnippet="" className="w-full max-w-md flex-1 scroll-mt-6">
-            <div className="rounded-3xl border border-[#dedbd2] bg-white p-7 shadow-[0_18px_60px_-32px_#50605055] md:p-9">
+        <dialog id="gift-finder-access" data-nosnippet="" ref={account} aria-labelledby="account-heading"
+          className="m-auto max-h-[92dvh] w-[min(28rem,92vw)] max-w-none overscroll-contain rounded-3xl bg-white text-[#292d28] shadow-2xl backdrop:bg-[#182d26]/55"
+          onClose={() => {
+            setAccountOpen(false);
+            setPassword("");
+            setTermsAccepted(false);
+            setAuthMessage("");
+            setGuestError("");
+          }}>
+            <div data-nosnippet="" className="p-6 sm:p-8">
+              <button type="button" onClick={() => account.current?.close()} aria-label="Close account window"
+                className="absolute top-2 right-2 grid size-11 cursor-pointer place-items-center rounded-full text-2xl text-[#224b40] hover:bg-[#e7ede6]">
+                <span aria-hidden="true">×</span>
+              </button>
               <div className="text-center">
-                <h2 className="text-2xl font-bold text-[#292d28] md:text-3xl">
+                <h2 id="account-heading" className="px-5 font-serif text-3xl text-[#224b40]">
                   {authMode === "signup"
                     ? "Create your account"
                     : authMode === "forgot"
@@ -763,15 +814,16 @@ export default function Home() {
                 <p className="mt-2 text-sm text-[#596258]">
                   {authMode === "forgot"
                     ? "Enter your email and we'll send you a reset link."
-                    : referralRequired
+                    : referralRequired && authMode === "signup"
                     ? "A referral link brought you here. You can read our guides without signing up."
                     : authMode === "signup"
                     ? "Sign up to start finding perfect gifts."
-                    : "Login to continue to Giftly."}
+                    : "Sign in to access your Giftly account."}
                 </p>
               </div>
 
               <form className="mt-7 space-y-4" onSubmit={(event) => {
+                setGuestError("");
                 event.preventDefault();
                 if (checkingSession || authLoading || guestLoading || googleLoading) return;
                 if (authMode === "forgot") void handleForgotPassword();
@@ -810,6 +862,7 @@ export default function Home() {
                       onClick={() => {
                         setAuthMode("forgot");
                         setAuthMessage("");
+                        setGuestError("");
                       }}
                       className="text-sm font-bold text-[#8c4053] hover:text-[#643040]"
                     >
@@ -851,9 +904,9 @@ export default function Home() {
                   </label>
                 )}
 
-                {authMessage && (
+                {(authMessage || (accountOpen && guestError)) && (
                   <div role="status" className="rounded-xl bg-[#e7ede6] p-3 text-sm text-[#49544a]">
-                    {authMessage}
+                    {authMessage || guestError}
                   </div>
                 )}
 
@@ -872,7 +925,7 @@ export default function Home() {
                     ? "Create Account"
                     : authMode === "forgot"
                     ? "Send Reset Link"
-                    : "Login"}
+                    : "Sign in"}
                 </button>
 
                 {/* Continue as Guest — anonymous Supabase session, no email required */}
@@ -908,7 +961,7 @@ export default function Home() {
                 )}
               </form>
 
-              <div className="mt-6 text-center text-sm text-[#596258]">
+              <div className="mt-5 text-center text-sm text-[#596258]">
                 {authMode === "signup" ? (
                   <>
                     Already have an account?{" "}
@@ -916,10 +969,11 @@ export default function Home() {
                       onClick={() => {
                         setAuthMode("login");
                         setAuthMessage("");
+                        setGuestError("");
                       }}
                       className="font-black text-[#8c4053]"
                     >
-                      Login
+                      Sign in
                     </button>
                   </>
                 ) : authMode === "forgot" ? (
@@ -929,19 +983,21 @@ export default function Home() {
                       onClick={() => {
                         setAuthMode("login");
                         setAuthMessage("");
+                        setGuestError("");
                       }}
                       className="font-black text-[#8c4053]"
                     >
-                      Back to login
+                      Back to sign in
                     </button>
                   </>
                 ) : (
                   <>
-                    Don't have an account?{" "}
+                    New to Giftly?{" "}
                     <button
                       onClick={() => {
                         setAuthMode("signup");
                         setAuthMessage("");
+                        setGuestError("");
                       }}
                       className="font-black text-[#8c4053]"
                     >
@@ -951,20 +1007,42 @@ export default function Home() {
                 )}
               </div>
             </div>
-          </div>
-        </div>
-        <footer id="public-resources" className="relative mx-auto max-w-6xl scroll-mt-6 border-t border-[#dedbd2] px-5 py-10 text-[#292d28]">
-          <h2 className="text-xl font-bold text-[#292d28]">Free gift guides and tools</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-[#49544a]">You can read these public resources without an account. Start with your budget after wrapping, tax and delivery: a $25 total with $5 in extra costs leaves $20 for the gift. Choose around a hobby, an everyday need or a shared memory.</p>
-          <div className="mt-6">
+        </dialog>
+        <section id="public-resources" aria-labelledby="guides-heading" className="scroll-mt-3 border-y border-[#dedbd2] bg-[#f1f2ea]">
+          <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12 lg:px-12">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <h2 id="guides-heading" className="font-serif text-3xl tracking-tight text-[#214b3e] sm:text-4xl">Gift guides &amp; tools</h2>
+              <Link href="/gifts" prefetch={false} className="py-2 text-sm font-semibold text-[#224b40] underline underline-offset-4">Browse all gifts</Link>
+            </div>
             <GiftGuideGrid />
           </div>
-          <section aria-label="Public gift articles" className="mt-6">
-            <h3 className="font-bold text-[#292d28]">Read our gift guides</h3>
-            <ul className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
-              {articles.map(article => <li key={article.slug}><Link className="block rounded-xl border border-[#dedbd2] bg-white p-3 font-medium text-[#224b40] hover:underline" href={"/blog/" + article.slug}>{article.title}</Link></li>)}
-            </ul>
-          </section>
+        </section>
+        <section aria-labelledby="journal-title" className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12 lg:px-12">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="journal-title" className="font-serif text-3xl tracking-tight text-[#214b3e] sm:text-4xl">From the journal</h2>
+            <Link href="/blog" className="py-2 text-sm font-semibold text-[#224b40] underline underline-offset-4">All articles</Link>
+          </div>
+          {[...new Set(articles.map(article => article.category))].map(category => {
+            const group = articles.filter(article => article.category === category);
+            return (
+              <details key={category} className="group border-t border-[#dedbd2] last:border-b">
+                <summary className="flex cursor-pointer list-none items-center gap-3 py-5 font-semibold text-[#224b40]">
+                  {category}
+                  <span className="text-sm font-normal text-[#596258]">({group.length})</span>
+                  <span aria-hidden="true" className="ml-auto text-2xl font-normal group-open:rotate-45">+</span>
+                </summary>
+                <ul className="grid gap-x-6 pb-5 text-sm sm:grid-cols-2">
+                  {group.map(article => (
+                    <li key={article.slug}>
+                      <Link prefetch={false} className="block py-3 text-[#224b40] underline-offset-4 hover:underline" href={"/blog/" + article.slug}>{article.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            );
+          })}
+        </section>
+        <footer className="mx-auto max-w-7xl px-5 pb-10 sm:px-8 lg:px-12">
           <p className="mt-5 max-w-3xl text-sm leading-6 text-[#596258]">Some product links are affiliate links. Giftly may earn a commission on qualifying purchases. Check the retailer for prices and availability.</p>
           <nav aria-label="About and legal" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#596258] underline"><Link href="/about">About Giftly</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link></nav>
         </footer>
@@ -992,7 +1070,7 @@ export default function Home() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
-          <button
+          <button aria-label="Giftly home"
             onClick={() =>
               window.scrollTo({
                 top: 0,
@@ -1001,34 +1079,11 @@ export default function Home() {
             }
             className="flex items-center gap-2"
           >
-            <div
-              className={`flex h-10 w-10 items-center justify-center rounded-xl text-xl shadow-lg ${
-                isHalloween
-                  ? "bg-gradient-to-br from-orange-500 to-purple-700"
-                  : "bg-gradient-to-br from-pink-500 to-purple-600"
-              }`}
-            >
-              {isHalloween ? "🎃" : "🎁"}
-            </div>
-
-            <div
-              className={`text-xl font-black tracking-tight ${
-                isHalloween ? "text-white" : ""
-              }`}
-            >
-              Gift
-              <span
-                className={
-                  isHalloween ? "text-orange-500" : "text-pink-600"
-                }
-              >
-                ly
-              </span>
-            </div>
+            {isHalloween ? <span className="text-xl font-black text-orange-500">🎃 Giftly</span> : <Wordmark />}
           </button>
 
           <div
-            className={`hidden items-center gap-7 text-sm font-bold md:flex ${
+            className={`hidden items-center gap-5 text-sm font-bold lg:flex ${
               isHalloween ? "text-purple-200" : "text-slate-600"
             }`}
           >
@@ -1056,7 +1111,7 @@ export default function Home() {
                 onClick={() => {
                   logout();
                 }}
-                className="hidden rounded-full bg-yellow-500/20 px-4 py-2 text-xs font-black text-yellow-500 md:block"
+                className="hidden rounded-full bg-yellow-100 px-4 py-2 text-xs font-black text-yellow-900 lg:block"
                 title="You're browsing as a guest. Log out to create a full account."
               >
                 Guest Mode
@@ -1065,7 +1120,7 @@ export default function Home() {
 
             <button
               onClick={logout}
-              className={`hidden rounded-full px-4 py-2 text-xs font-black md:block ${
+              className={`hidden rounded-full px-4 py-2 text-xs font-black lg:block ${
                 isHalloween
                   ? "bg-purple-950 text-purple-200"
                   : "bg-slate-100 text-slate-600"
@@ -1074,7 +1129,7 @@ export default function Home() {
               Logout
             </button>
 
-            <button
+            <button aria-label="Explore mystery gifts"
               onClick={() =>
                 document.getElementById("mystery")?.scrollIntoView({
                   behavior: "smooth",
@@ -1090,12 +1145,12 @@ export default function Home() {
               <span className="hidden md:inline">🎁 Mystery Gift</span>
             </button>
 
-            {/* Mobile menu toggle — only visible below md */}
+            {/* Mobile menu toggle */}
             <button
               onClick={() => setMobileMenuOpen((open) => !open)}
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
-              className={`flex h-10 w-10 items-center justify-center rounded-full text-lg font-black transition md:hidden ${
+              className={`flex h-10 w-10 items-center justify-center rounded-full text-lg font-black transition lg:hidden ${
                 isHalloween
                   ? "bg-purple-950 text-white"
                   : "bg-slate-100 text-slate-700"
@@ -1115,10 +1170,14 @@ export default function Home() {
                 : "bg-yellow-50 text-yellow-800"
             }`}
           >
-            You're browsing as a guest — referrals & rewards need a full
-            account.{" "}
+            Guest mode. Rewards need an account.{" "}
             <button
-              onClick={logout}
+              onClick={async () => {
+                await logout();
+                setAuthMode("signup");
+                setAuthMessage("");
+                setAccountOpen(true);
+              }}
               className="underline underline-offset-2"
             >
               Create one now
@@ -1129,7 +1188,7 @@ export default function Home() {
         {/* Mobile dropdown menu */}
         {mobileMenuOpen && (
           <div
-            className={`border-t px-5 py-4 md:hidden ${
+            className={`border-t px-5 py-4 lg:hidden ${
               isHalloween
                 ? "border-purple-900/40 bg-[#0b0812]"
                 : "border-slate-200 bg-white"
@@ -1191,6 +1250,13 @@ export default function Home() {
         )}
       </nav>
 
+      {!isHalloween && (
+        <QuickPicks>
+          <span>Filter by age and interests. </span>
+          <a href="#finder" className="font-semibold whitespace-nowrap text-[#224b40] underline underline-offset-4">Open the full finder</a>
+        </QuickPicks>
+      )}
+
       {/* DASHBOARD GUIDE DIRECTORY */}
       <section id="gift-guides" aria-labelledby="dashboard-guides-heading" className="mx-auto max-w-7xl scroll-mt-40 px-5 pb-4 pt-8 md:px-8 md:pt-12">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
@@ -1204,117 +1270,15 @@ export default function Home() {
         <GiftGuideGrid dashboard dark={isHalloween} />
       </section>
 
-      {/* HERO */}
-      <section
-        className={`relative overflow-hidden px-5 pb-24 pt-20 md:pb-32 md:pt-28 ${
-          isHalloween
-            ? "bg-[radial-gradient(circle_at_20%_20%,rgba(124,58,237,.25),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(249,115,22,.2),transparent_30%),#08060d]"
-            : "bg-[radial-gradient(circle_at_20%_20%,rgba(236,72,153,.12),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(124,58,237,.12),transparent_30%)]"
-        }`}
-      >
-        {isHalloween && (
-          <>
-            <div className="pointer-events-none absolute left-5 top-10 text-5xl opacity-70">
-              👻
-            </div>
-
-            <div className="pointer-events-none absolute right-8 top-20 text-5xl opacity-70">
-              🎃
-            </div>
-
-            <div className="pointer-events-none absolute bottom-10 left-10 text-3xl opacity-40">
-              🕸️
-            </div>
-
-            <div className="pointer-events-none absolute bottom-16 right-10 text-3xl opacity-40">
-              🦇
-            </div>
-          </>
-        )}
-
-        <div className="relative mx-auto max-w-5xl text-center">
-          <div
-            className={`mb-6 inline-flex rounded-full border px-5 py-2 text-sm font-black ${
-              isHalloween
-                ? "border-orange-500/30 bg-purple-950/50 text-orange-400"
-                : "border-pink-200 bg-white text-pink-600 shadow-sm"
-            }`}
-          >
-            {isHalloween
-              ? "🎃 Spooky gifts + mystery surprises"
-              : "✨ Smart gifts + mystery surprises"}
+      {isHalloween && (
+        <section className="bg-[#140d21] px-5 py-16 text-center">
+          <h1 className="text-4xl font-black text-orange-400 sm:text-6xl">Halloween gift ideas</h1>
+          <div className="mt-7 flex flex-wrap justify-center gap-4 font-bold">
+            <a href="#finder" className="rounded-xl bg-orange-600 px-5 py-3 text-white">Find a Halloween gift</a>
+            <a href="#mystery" className="rounded-xl border border-purple-700 px-5 py-3 text-purple-100">Explore mystery gifts</a>
           </div>
-
-          <h1
-            className={`text-4xl font-black leading-[1.1] tracking-tight sm:text-5xl md:text-7xl ${
-              isHalloween ? "text-white" : ""
-            }`}
-          >
-            Find personalized gift ideas they'll
-            <span
-              className={`block bg-clip-text text-transparent ${
-                isHalloween
-                  ? "bg-gradient-to-r from-orange-400 via-purple-500 to-fuchsia-500"
-                  : "bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600"
-              }`}
-            >
-              actually love. 🎁
-            </span>
-          </h1>
-
-          <p
-            className={`mx-auto mt-7 max-w-2xl text-base leading-7 md:text-xl ${
-              isHalloween ? "text-purple-200" : "text-slate-600"
-            }`}
-          >
-            Find thoughtful gifts, discover mystery surprises, and invite
-            friends to unlock exclusive rewards.
-          </p>
-
-          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <button
-              onClick={() =>
-                document.getElementById("finder")?.scrollIntoView({
-                  behavior: "smooth",
-                })
-              }
-              className={`rounded-2xl px-8 py-4 font-black text-white shadow-xl transition hover:-translate-y-1 ${
-                isHalloween
-                  ? "bg-gradient-to-r from-orange-600 to-purple-700"
-                  : "bg-gradient-to-r from-pink-600 to-purple-600"
-              }`}
-            >
-              Find My Perfect Gift →
-            </button>
-
-            <button
-              onClick={() =>
-                document.getElementById("mystery")?.scrollIntoView({
-                  behavior: "smooth",
-                })
-              }
-              className={`rounded-2xl border-2 px-8 py-4 font-black transition hover:-translate-y-1 ${
-                isHalloween
-                  ? "border-purple-700 bg-purple-950/40 text-white"
-                  : "border-purple-200 bg-white text-purple-700"
-              }`}
-            >
-              🎁 Explore Mystery Gifts
-            </button>
-          </div>
-
-          <div
-            className={`mt-12 flex flex-wrap justify-center gap-6 text-sm font-bold ${
-              isHalloween ? "text-purple-300" : "text-slate-500"
-            }`}
-          >
-            <span>✓ Personalized matches</span>
-            <span>✓ Every budget</span>
-            <span>✓ Mystery rewards</span>
-            <span>✓ Referral bonuses</span>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* MYSTERY GIFTS */}
       <section
@@ -1541,7 +1505,7 @@ export default function Home() {
                   isHalloween ? "text-purple-300" : "text-slate-500"
                 }`}
               >
-                Guest sessions don't get a referral link. Sign up with an
+                Guest sessions don’t get a referral link. Sign up with an
                 email to get your code and start earning mystery gifts.
               </p>
 
@@ -1831,7 +1795,8 @@ export default function Home() {
       {/* FINDER */}
       <section
         id="finder"
-        className={`scroll-mt-20 px-5 pb-24 ${
+        tabIndex={-1}
+        className={`scroll-mt-40 outline-none px-5 pb-24 ${
           isHalloween ? "bg-[#08060d]" : ""
         }`}
       >
@@ -1962,7 +1927,7 @@ export default function Home() {
                       isHalloween ? "text-white" : ""
                     }`}
                   >
-                    What's the occasion?
+                    What’s the occasion?
                   </h2>
 
                   <p
@@ -1972,7 +1937,7 @@ export default function Home() {
                         : "mt-1 text-sm text-slate-500"
                     }
                   >
-                    Pick the moment you're celebrating.
+                    Pick the moment you’re celebrating.
                   </p>
                 </div>
               </div>
@@ -2087,7 +2052,7 @@ export default function Home() {
                       isHalloween ? "text-white" : ""
                     }`}
                   >
-                    What's their age range?{" "}
+                    What’s their age range?{" "}
                     <span className="text-sm font-bold text-slate-400">
                       (optional)
                     </span>
@@ -2144,7 +2109,7 @@ export default function Home() {
                       isHalloween ? "text-white" : ""
                     }`}
                   >
-                    What's your budget?
+                    What’s your budget?
                   </h2>
 
                   <p

@@ -4,8 +4,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SiteAdsterraBanner } from "./_components/site-adsterra-banner";
 
-const title = "Giftly | Free Gift Finder by Interest, Age and Budget";
-const description = "Match gifts to their hobbies and your budget. Use Giftly’s free gift finder as a guest, browse birthday ideas or save a shortlist without signing up.";
+const title = "Giftly | Free Gift Finder by Recipient and Budget";
+const description = "Find three gift ideas for a friend, partner, parent or coworker under $15, $25 or $50. No sign-up needed. Browse gift guides or filter by age and interests.";
 const images = [{
   url: "/guides/gift-finder.webp",
   alt: "Three wrapped gifts with a pink satin bow and fresh flowers",
