@@ -124,6 +124,7 @@ const guideLinks = [
   { href: "/gifts", title: "Browse gifts", description: "Explore curated product ideas and save favorites without an account.", photo: "diy-gift-basket-ideas" },
   { href: "/christmas-gift-ideas", title: "Christmas gifts", description: "Holiday ideas for family, friends and gift exchanges.", photo: "christmas-gifts-that-feel-expensive" },
   { href: "/blog/valentines-day-gifts-under-50", title: "Valentine’s gifts under $50", description: "Plan a thoughtful gift for February 14 without overspending.", photo: "valentines-day-gifts-under-50" },
+  { href: "/housewarming-gifts-under-50", title: "Housewarming gifts under $50", description: "Find practical new-home gifts by budget and make a shortlist.", photo: "diy-gift-basket-ideas" },
   { href: "/birthday-gift-ideas", title: "Birthday gift ideas", description: "Compare 12 gifts for a friend, partner, Mom or Dad on three budgets.", photo: "birthday" },
   { href: "/gifts-for-him", title: "Gifts for him", description: "Hobby, tech and everyday gift inspiration.", photo: "for-him" },
   { href: "/gifts-for-her", title: "Gifts for her", description: "Creative, useful and personal gift ideas.", photo: "for-her" },
