@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 
 const shortcuts = [
   ["Birthday gifts", "/birthday-gift-ideas"],
+  ["Housewarming under $50", "/housewarming-gifts-under-50"],
   ["Christmas", "/christmas-gift-ideas"],
   ["Valentine’s gifts under $50", "/blog/valentines-day-gifts-under-50"],
   ["Under $25", "/gifts-under-25"],
