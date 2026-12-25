@@ -898,7 +898,7 @@ const seasonalArticles: readonly Article[] = [
     seeAlso: ["birthday-gifts-for-girlfriend", "birthday-gifts-for-boyfriend", "thoughtful-gifts-for-long-distance-friends"],
     "category": "Holiday gifts",
     "title": "Valentine’s Day Gifts Under $50 for 2027",
-    "description": "Plan a thoughtful Valentine’s Day gift for February 14, 2027, without exceeding your budget.",
+    "description": "Try 12 thoughtful Valentine’s Day gift plans for February 14, 2027. Filter by $15, $25 or $50 and copy a checklist with room for extras.",
     "intro": "A Valentine’s Day gift can be small and still personal. Agree on expectations if you are unsure about spending or surprises, and decide whether the $50 budget includes a meal, delivery or wrapping.",
     "sections": [
       {
@@ -915,7 +915,7 @@ const seasonalArticles: readonly Article[] = [
       },
       {
         "heading": "Set a total spending limit",
-        "body": "Reserve money for transport, tax or shipping before choosing the item. Check checkout totals and delivery dates rather than trusting a sale banner. A handwritten note costs little and lets you explain the meaning behind the choice."
+        "body": ["Reserve money for transport, tax or shipping before choosing the item. Check checkout totals and delivery dates rather than trusting a sale banner. A handwritten note costs little and lets you explain the meaning behind the choice.", "For example, with $25 total, reserve $5 before shopping and use at most $20 for the gift. If delivery costs $8, reduce the gift cap to $17 instead; the planner’s reserve is a starting point, not a quote."]
       }
     ],
     "related": [
