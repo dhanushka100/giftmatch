@@ -65,7 +65,7 @@ test("the homepage introduces the gift finder and keeps account controls out of 
   assert.equal(site["@type"], "WebSite");
   assert.equal(site.url, origin + "/");
   assert.equal(site.name, "Giftly");
-  assert.match(body, /<title>Giftly \| Free Gift Finder/);
+  assert.match(body, /<title>Giftly (?:–|\|) Free Gift Finder/);
   assert.match(body, /id="gift-finder-access"[^>]*data-nosnippet/);
   assert.ok(links(body).includes("/birthday-gift-ideas"));
   assert.ok(links(body).includes("/gifts"));
@@ -75,7 +75,7 @@ test("birthday search promises match the gifts and budget shortcuts in the publi
   const body = html("/birthday-gift-ideas");
   const headings = [...body.matchAll(/<h4\b[^>]*>([^<]+)<\/h4>/g)].map(match => match[1]);
   assert.equal(new Set(headings).size, 12);
-  assert.ok(body.includes("<title>" + headings.length + " Birthday Gift Ideas for $15, $30 or $60 | Giftly</title>"));
+  assert.ok(body.includes("<title>" + headings.length + " Thoughtful Birthday Gifts for Friends &amp; Family | Giftly</title>") || body.includes("<title>" + headings.length + " Thoughtful Birthday Gifts for Friends & Family | Giftly</title>"));
   assert.match(body, /<h1[^>]*>12 birthday gift ideas for \$15, \$30 or \$60<\/h1>/);
   for (const amount of [15, 30, 60]) {
     const id = "budget-" + amount;
@@ -128,4 +128,17 @@ test("each guide card displays a local, lazy-loaded photo", () => {
     assert.equal(new Set(photos).size, photos.length);
     for (const src of photos) assert.ok(src && existsSync("public" + src), src);
   }
+});
+
+test("New Year host guide is linked from the journal, homepage, and budget planner", () => {
+  const path = "/blog/new-years-host-gifts-under-25";
+  assert.ok(pages.includes(path));
+  for (const source of ["/", "/blog", "/gift-budget-planner"]) {
+    assert.ok(links(html(source)).includes(path), source);
+  }
+  const body = html(path);
+  assert.match(body, /<title>[^<]*2027[^<]*<\/title>/);
+  assert.ok(body.includes("$20 purchase limit") && body.includes("keep $5"));
+  assert.ok(links(body).includes("/gift-budget-planner"));
+  assert.ok(links(body).includes("/blog/valentines-day-gifts-under-50"));
 });

@@ -5,7 +5,7 @@ import { articles } from "./articles";
 import { JournalGrid } from "./journal-grid";
 
 const title = "Gift Guides by Occasion, Interest and Budget | Giftly Journal";
-const description = "Find birthday gifts, Christmas ideas and DIY projects. Search by recipient or hobby, compare sample budgets and learn how to wrap a gift.";
+const description = "Find birthday gifts, New Year’s host gifts, Valentine’s plans, Christmas ideas and DIY projects. Search by recipient or hobby, compare sample budgets and learn how to wrap a gift.";
 const cover = "/guides/journal.webp";
 export const metadata: Metadata = {
   title, description,
@@ -18,13 +18,14 @@ const shortcuts = [
   ["Birthday gifts", "/birthday-gift-ideas"],
   ["Housewarming under $50", "/housewarming-gifts-under-50"],
   ["Christmas", "/christmas-gift-ideas"],
+  ["New Year’s host gifts under $25", "/blog/new-years-host-gifts-under-25"],
   ["Valentine’s gifts under $50", "/blog/valentines-day-gifts-under-50"],
   ["Under $25", "/gifts-under-25"],
   ["For him", "/gifts-for-him"],
   ["For her", "/gifts-for-her"],
   ["Budget planner", "/gift-budget-planner"],
 ];
-const highlights = ["valentines-day-gifts-under-50", "birthday-gifts-under-25", "last-minute-birthday-gifts", "last-minute-christmas-gifts"];
+const highlights = ["new-years-host-gifts-under-25", "valentines-day-gifts-under-50", "birthday-gifts-under-25", "last-minute-birthday-gifts", "last-minute-christmas-gifts"];
 
 export default function Blog() {
   const priority = (slug: string) => highlights.includes(slug) ? highlights.indexOf(slug) : highlights.length;

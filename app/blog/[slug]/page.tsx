@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { articles } from "../articles";
 import { GuideCard } from "../guide-card";
 import { WrappingDiagram } from "./wrapping-diagram";
+import { ValentineFinder } from "./valentine-finder";
 
 type Props = { params: Promise<{ slug: string }> };
 const bySlug = new Map(articles.map(guide => [guide.slug, guide]));
@@ -55,7 +56,7 @@ export default async function Article({ params }: Props) {
     if (!guide || guide === article) throw new Error("Invalid guide link from " + slug + " to " + key);
     return guide;
   });
-  const seasonal = slug.startsWith("valentines-") || slug.startsWith("mothers-");
+  const seasonal = slug.startsWith("valentines-") || slug.startsWith("mothers-") || slug.startsWith("new-years-");
   const hub = article.category === "Birthday gifts"
     ? { href: "/birthday-gift-ideas", label: "Birthday gift ideas" }
     : article.category === "Holiday gifts" && !seasonal
@@ -92,6 +93,7 @@ export default async function Article({ params }: Props) {
           </header>
           <div className="mx-auto max-w-2xl">
             {article.intro && <p className="mb-7 text-lg leading-8">{article.intro}</p>}
+            {slug === "valentines-day-gifts-under-50" && <ValentineFinder />}
             <nav aria-label="On this page" className="mb-4 rounded-2xl border border-[#dfdcd1] bg-white p-6">
               <h2 className="font-bold text-[#224b40]">In this guide</h2>
               <ol className="mt-3 list-decimal space-y-2 pl-5 marker:text-[#8c4053]">

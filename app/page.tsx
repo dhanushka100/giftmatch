@@ -123,8 +123,9 @@ const website = {
 const guideLinks = [
   { href: "/gifts", title: "Browse gifts", description: "Explore curated product ideas and save favorites without an account.", photo: "diy-gift-basket-ideas" },
   { href: "/christmas-gift-ideas", title: "Christmas gifts", description: "Holiday ideas for family, friends and gift exchanges.", photo: "christmas-gifts-that-feel-expensive" },
-  { href: "/blog/valentines-day-gifts-under-50", title: "Valentine’s gifts under $50", description: "Plan a thoughtful gift for February 14 without overspending.", photo: "valentines-day-gifts-under-50" },
-  { href: "/housewarming-gifts-under-50", title: "Housewarming gifts under $50", description: "Find practical new-home gifts by budget and make a shortlist.", photo: "diy-gift-basket-ideas" },
+  { href: "/blog/new-years-host-gifts-under-25", title: "New Year’s host gifts under $25", description: "Last-minute pickup, next-morning breakfast and thank-you ideas for 2027.", photo: "new-years-host-gifts-under-25" },
+  { href: "/blog/valentines-day-gifts-under-50", title: "Valentine’s gifts under $50", description: "Compare 12 plans for February 14, with budget filters and copyable checklists.", photo: "valentines-day-gifts-under-50" },
+  { href: "/housewarming-gifts-under-50", title: "Housewarming gifts under $50", description: "Find practical new-home gifts by budget and make a shortlist.", photo: "housewarming-under-50" },
   { href: "/birthday-gift-ideas", title: "Birthday gift ideas", description: "Compare 12 gifts for a friend, partner, Mom or Dad on three budgets.", photo: "birthday" },
   { href: "/gifts-for-him", title: "Gifts for him", description: "Hobby, tech and everyday gift inspiration.", photo: "for-him" },
   { href: "/gifts-for-her", title: "Gifts for her", description: "Creative, useful and personal gift ideas.", photo: "for-her" },
@@ -744,7 +745,7 @@ export default function Home() {
 
             <nav aria-label="Popular gift guides" className="mt-5 flex flex-wrap justify-center gap-2 text-sm font-semibold lg:justify-start">
               <Link className="rounded-full bg-[#224b40] px-4 py-3 text-white hover:bg-[#356153]" href="/birthday-gift-ideas">Birthday gift ideas</Link>
-              <Link className="rounded-full border border-[#9eafa1] bg-white/80 px-4 py-3 text-[#224b40]" href="/christmas-gift-ideas">Christmas gifts</Link>
+              <Link className="rounded-full border border-[#9eafa1] bg-white/80 px-4 py-3 text-[#224b40]" href="/blog/valentines-day-gifts-under-50#valentine-finder">Valentine’s gift planner</Link>
               <Link className="rounded-full border border-[#9eafa1] bg-white/80 px-4 py-3 text-[#224b40]" href="/gifts-under-25">Under $25</Link>
             </nav>
             <p className="mt-5 text-sm leading-6 text-[#596258]">For personal recommendations, <a href="#gift-finder-access" className="font-semibold text-[#224b40] underline underline-offset-4">try the finder as a guest</a> or sign in.</p>
