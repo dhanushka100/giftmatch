@@ -56,7 +56,7 @@ export default async function Article({ params }: Props) {
     if (!guide || guide === article) throw new Error("Invalid guide link from " + slug + " to " + key);
     return guide;
   });
-  const seasonal = slug.startsWith("valentines-") || slug.startsWith("mothers-");
+  const seasonal = slug.startsWith("valentines-") || slug.startsWith("mothers-") || slug.startsWith("new-years-");
   const hub = article.category === "Birthday gifts"
     ? { href: "/birthday-gift-ideas", label: "Birthday gift ideas" }
     : article.category === "Holiday gifts" && !seasonal

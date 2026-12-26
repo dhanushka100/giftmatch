@@ -852,6 +852,44 @@ const additionalBirthdayArticles: readonly Article[] = [
 
 const seasonalArticles: readonly Article[] = [
   {
+    slug: "new-years-host-gifts-under-25",
+    category: "Holiday gifts",
+    title: "New Year’s Host Gifts Under $25: Last-Minute Ideas for 2027",
+    description: "Bring a useful New Year’s Eve or New Year’s Day host gift for under $25. Choose an easy pickup, a next-morning breakfast or a thank-you after the party.",
+    coverAlt: "Illustration of a green gift box, sparkling juice and two glasses on a festive table",
+    intro: "A host gift is a thank-you, not another dish the host needs to serve. For the evening of December 31, 2026, or a January 1, 2027 gathering, choose something that can sit quietly on the counter until the guests leave. If the host asked you not to bring anything, respect that. Here are three ways to say thanks without adding work or exceeding a $25 total.",
+    seeAlso: ["diy-gift-basket-ideas", "easy-gift-wrapping-ideas", "valentines-day-gifts-under-50"],
+    sections: [
+      {
+        heading: "Tonight: pick up something that can stay sealed",
+        body: ["If you have one stop on the way, pick a bottle of sparkling apple juice or a pair of drinks the host already likes. Check the label for dietary preferences and avoid assuming they drink alcohol. Add a short card that says it is for another day, so they do not need to find room on tonight’s table.", "A sealed packet of good crackers or a small box of chocolates also travels well. If you're unsure about allergies, choose a non-food gift, such as a pair of washable napkins in a neutral color."],
+        items: ["Suggested $15 total: up to $12 for drinks or a small snack, with $3 left for tax and a card.", "Suggested $25 total: up to $20 for the gift, with $5 left for tax, a bag or other extras."],
+      },
+      {
+        heading: "January 1: bring a breakfast that requires no hosting",
+        body: ["If the host will be cleaning up on New Year’s morning, offer a drop-off time before you buy anything. A sealed bakery box with two pastries, tea or a bag of their everyday coffee can cover breakfast after a busy evening. Check bakery hours, storage instructions and ingredients before ordering. Skip chilled foods if you cannot keep them at a safe temperature.", "For someone who prefers to cook, make a small shelf-stable breakfast bag: their usual oats, a jar of jam or a favorite tea. You don’t need all three. Use the actual register total to decide how much fits, not a printed price estimate."],
+      },
+      {
+        heading: "After the party: send a thank-you rather than a surprise",
+        body: ["A note on January 2 works just as well when you had no time to shop or the host asked guests not to bring anything. Mention one thing they did, like introducing people who didn’t know each other or making a quiet place for children to play.", "If you want to return the favor, offer two dates for coffee or breakfast and say that you’ll cover the bill. Check the menu or agree on a place within your budget before booking; a personal invitation alone is enough if money is tight."],
+      },
+      {
+        heading: "A simple $25 budget before you leave",
+        body: "Start with a $20 purchase limit and keep $5 for estimated tax, packaging or transport. If you expect $8 in extras, reduce the purchase limit to $17. These are planning caps, not live store prices. A clean reused gift bag and a handwritten card leave more money for the gift.",
+        items: ["Verify the shop’s holiday hours and pickup confirmation.", "For food, keep the label and check allergies with the host.", "Do not count on the host serving your gift immediately.", "Write one specific thank-you on the card."],
+      },
+      {
+        heading: "What if the invitation says no gifts?",
+        body: "Skip the purchase. Arrive at the agreed time, offer help only if the host wants it and send a thank-you the next day. If you were asked to bring a particular dish, that contribution is enough; there is no need to buy a second gift.",
+      },
+    ],
+    related: [
+      { href: "/gift-budget-planner", label: "Calculate a gift budget including extras" },
+      { href: "/gifts-under-25", label: "Explore more gifts under $25" },
+      { href: "/housewarming-gifts-under-50", label: "Practical gifts for a new home" },
+    ],
+  },
+  {
     "slug": "white-elephant-gifts-under-25",
     coverAlt: "Striped and dotted presents ready for a gift exchange",
     seeAlso: ["secret-santa-gifts-for-coworkers", "thoughtful-christmas-gifts-under-25", "easy-gift-wrapping-ideas"],
@@ -895,7 +933,7 @@ const seasonalArticles: readonly Article[] = [
   {
     "slug": "valentines-day-gifts-under-50",
     coverAlt: "Heart-shaped jam cookies in a pink box",
-    seeAlso: ["birthday-gifts-for-girlfriend", "birthday-gifts-for-boyfriend", "thoughtful-gifts-for-long-distance-friends"],
+    seeAlso: ["birthday-gifts-for-girlfriend", "thoughtful-gifts-for-long-distance-friends", "new-years-host-gifts-under-25"],
     "category": "Holiday gifts",
     "title": "Valentine’s Day Gifts Under $50 for 2027",
     "description": "Try 12 thoughtful Valentine’s Day gift plans for February 14, 2027. Filter by $15, $25 or $50 and copy a checklist with room for extras.",
