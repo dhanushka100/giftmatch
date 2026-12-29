@@ -122,7 +122,6 @@ const website = {
 
 const guideLinks = [
   { href: "/gifts", title: "Browse gifts", description: "Explore curated product ideas and save favorites without an account.", photo: "diy-gift-basket-ideas" },
-  { href: "/christmas-gift-ideas", title: "Christmas gifts", description: "Holiday ideas for family, friends and gift exchanges.", photo: "christmas-gifts-that-feel-expensive" },
   { href: "/blog/new-years-host-gifts-under-25", title: "New Year’s host gifts under $25", description: "Last-minute pickup, next-morning breakfast and thank-you ideas for 2027.", photo: "new-years-host-gifts-under-25" },
   { href: "/blog/valentines-day-gifts-under-50", title: "Valentine’s gifts under $50", description: "Compare 12 plans for February 14, with budget filters and copyable checklists.", photo: "valentines-day-gifts-under-50" },
   { href: "/housewarming-gifts-under-50", title: "Housewarming gifts under $50", description: "Find practical new-home gifts by budget and make a shortlist.", photo: "housewarming-under-50" },
@@ -130,6 +129,7 @@ const guideLinks = [
   { href: "/gifts-for-him", title: "Gifts for him", description: "Hobby, tech and everyday gift inspiration.", photo: "for-him" },
   { href: "/gifts-for-her", title: "Gifts for her", description: "Creative, useful and personal gift ideas.", photo: "for-her" },
   { href: "/gifts-under-25", title: "Gifts under $25", description: "Thoughtful choices for a smaller budget.", photo: "under-25" },
+  { href: "/christmas-gift-ideas", title: "Christmas gifts", description: "Holiday ideas for family, friends and gift exchanges.", photo: "christmas-gifts-that-feel-expensive" },
   { href: "/gift-budget-planner", title: "Budget planner", description: "Calculate spending per recipient after extra costs.", photo: "secret-santa-gifts-for-coworkers" },
   { href: "/blog", title: "Giftly Journal", description: "Gift guides, DIY projects and practical shopping tips.", photo: "journal" },
 ] as const;
@@ -745,6 +745,7 @@ export default function Home() {
 
             <nav aria-label="Popular gift guides" className="mt-5 flex flex-wrap justify-center gap-2 text-sm font-semibold lg:justify-start">
               <Link className="rounded-full bg-[#224b40] px-4 py-3 text-white hover:bg-[#356153]" href="/birthday-gift-ideas">Birthday gift ideas</Link>
+              <Link className="rounded-full border border-[#9eafa1] bg-white/80 px-4 py-3 text-[#224b40]" href="/blog/new-years-host-gifts-under-25">New Year’s host gifts</Link>
               <Link className="rounded-full border border-[#9eafa1] bg-white/80 px-4 py-3 text-[#224b40]" href="/blog/valentines-day-gifts-under-50#valentine-finder">Valentine’s gift planner</Link>
               <Link className="rounded-full border border-[#9eafa1] bg-white/80 px-4 py-3 text-[#224b40]" href="/gifts-under-25">Under $25</Link>
             </nav>
@@ -773,6 +774,17 @@ export default function Home() {
                     : "Login to continue to Giftly."}
                 </p>
               </div>
+
+              {authMode !== "forgot" && (
+                <button
+                  type="button"
+                  onClick={handleGuestLogin}
+                  disabled={checkingSession || authLoading || guestLoading || googleLoading}
+                  className="mt-7 w-full rounded-xl border-2 border-[#224b40] bg-transparent py-4 font-black text-[#49544a] transition hover:bg-[#e7ede6] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {guestLoading ? "Please wait..." : "👤 Continue as Guest"}
+                </button>
+              )}
 
               <form className="mt-7 space-y-4" onSubmit={(event) => {
                 event.preventDefault();
@@ -899,14 +911,6 @@ export default function Home() {
                       {googleLoading ? "Connecting to Google..." : "Continue with Google"}
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={handleGuestLogin}
-                      disabled={checkingSession || authLoading || guestLoading || googleLoading}
-                      className="w-full rounded-xl border-2 border-[#224b40] bg-transparent py-4 font-black text-[#49544a] transition hover:bg-[#e7ede6] disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      {guestLoading ? "Please wait..." : "👤 Continue as Guest"}
-                    </button>
                   </>
                 )}
               </form>
