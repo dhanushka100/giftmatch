@@ -25,7 +25,7 @@ const shortcuts = [
   ["For her", "/gifts-for-her"],
   ["Budget planner", "/gift-budget-planner"],
 ];
-const highlights = ["new-years-host-gifts-under-25", "valentines-day-gifts-under-50", "birthday-gifts-under-25", "last-minute-birthday-gifts", "last-minute-christmas-gifts"];
+const highlights = ["new-years-host-gifts-under-25", "valentines-day-gifts-under-50", "last-minute-valentines-day-gifts", "birthday-gifts-under-25", "last-minute-birthday-gifts"];
 
 export default function Blog() {
   const priority = (slug: string) => highlights.includes(slug) ? highlights.indexOf(slug) : highlights.length;

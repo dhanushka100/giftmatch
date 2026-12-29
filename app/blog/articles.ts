@@ -852,6 +852,48 @@ const additionalBirthdayArticles: readonly Article[] = [
 
 const seasonalArticles: readonly Article[] = [
   {
+    slug: "last-minute-valentines-day-gifts",
+    category: "Holiday gifts",
+    title: "Last-Minute Valentine’s Gifts: What to Do on February 14",
+    description: "Running late for Valentine’s Day 2027? Choose a gift by the time you have left, from a quick pickup to a plan you can write in a card today.",
+    coverAlt: "Illustration of a sealed pink envelope, a small red gift box and paper hearts",
+    intro: "Valentine’s Day falls on Sunday, February 14, 2027, so check weekend hours before you set out. Start with how much time you have, then pick one thing you can actually finish.",
+    seeAlso: ["valentines-day-gifts-under-50", "last-minute-birthday-gifts", "easy-gift-wrapping-ideas"],
+    sections: [
+      {
+        heading: "A few hours left: make one confirmed stop",
+        body: "Choose a place you can reach without rushing, and check its Sunday hours first. For an online pickup, wait for the ready message before you leave.",
+        items: [
+          "A bakery box with two things they like, after checking ingredients and allergies.",
+          "A paperback from an author they already read, with a note inside the cover.",
+          "A printed photo from a day you both remember, if the photo counter confirms a pickup time.",
+        ],
+      },
+      {
+        heading: "Under an hour: send something digital",
+        body: "A gift card or a booking for something they already enjoy can work when you add your own message. Check that it can be used where they live, read the expiry and refund terms, and confirm when the email will arrive.",
+      },
+      {
+        heading: "No time to shop: write a specific invitation",
+        body: "Name what you will do, offer two dates and say what you will cover. A clear plan is easier to keep than a vague promise.",
+        items: [
+          "“I’ll cook the pasta you like. Friday the 19th or Saturday the 20th?”",
+          "“Coffee and a long walk, my treat. Which weekend suits you?”",
+          "For long distance: “Let’s watch the same film and call afterward. What night works for you?”",
+        ],
+      },
+      {
+        heading: "Make it feel planned",
+        body: "Write two sentences: one memory you value and one thing you are looking forward to. Fold the note into an envelope or wrap the item in paper you already have. If delivery will be late, tell them honestly and give the card on the day.",
+      },
+    ],
+    related: [
+      { href: "/blog/diy-gift-basket-ideas", label: "Put together a small DIY gift basket" },
+      { href: "/blog/gifts-for-someone-who-doesnt-want-anything", label: "For someone who says they don’t want anything" },
+      { href: "/gift-budget-planner", label: "Plan your gift budget" },
+    ],
+  },
+  {
     slug: "new-years-host-gifts-under-25",
     category: "Holiday gifts",
     title: "New Year’s Host Gifts Under $25: Last-Minute Ideas for 2027",
@@ -933,7 +975,7 @@ const seasonalArticles: readonly Article[] = [
   {
     "slug": "valentines-day-gifts-under-50",
     coverAlt: "Heart-shaped jam cookies in a pink box",
-    seeAlso: ["birthday-gifts-for-girlfriend", "thoughtful-gifts-for-long-distance-friends", "new-years-host-gifts-under-25"],
+    seeAlso: ["last-minute-valentines-day-gifts", "thoughtful-gifts-for-long-distance-friends", "new-years-host-gifts-under-25"],
     "category": "Holiday gifts",
     "title": "Valentine’s Day Gifts Under $50 for 2027",
     "description": "Try 12 thoughtful Valentine’s Day gift plans for February 14, 2027. Filter by $15, $25 or $50 and copy a checklist with room for extras.",
@@ -957,6 +999,8 @@ const seasonalArticles: readonly Article[] = [
       }
     ],
     "related": [
+      { "href": "/blog/diy-gift-basket-ideas", "label": "DIY gift basket ideas" },
+      { "href": "/blog/gifts-for-someone-who-doesnt-want-anything", "label": "Gifts for someone who doesn’t want anything" },
       {
         "href": "/gifts",
         "label": "Browse curated gifts"
